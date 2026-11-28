@@ -55,8 +55,7 @@ setSprint.OnServerEvent:Connect(function(player: Player, held: unknown)
 	s.wants = held
 end)
 
--- Agacharse (MovementController): el servidor solo lo publica en el atributo Crouching (lo leen MonsterService para el oído de los
--- enemigos y los demás clientes para el volumen de los pasos). Agachado no se corre. Se limpia al reaparecer.
+-- Agacharse publica Crouching para el movimiento y el volumen de los pasos.
 local lastStance: { [Player]: number } = {}
 setStance.OnServerEvent:Connect(function(player: Player, crouching: unknown)
 	if type(crouching) ~= "boolean" then

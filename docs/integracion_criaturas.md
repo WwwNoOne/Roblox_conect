@@ -1,5 +1,7 @@
 # Integración de criaturas 2.5D y Screamer 2D (T05)
 
+> **Histórico (2026-11-28).** El prototipo 2.5D y su implementación se retiraron. La dirección vigente de enemigos y oleadas está en el [GDD](../game_designs/GDD.md). Los archivos retirados se pueden consultar en Git hasta el commit `92c2faa`.
+
 > **Fecha:** 2026-11-26 · **Estado:** Implementado, revisado y probado en Play con 1 cliente (ver §4). Los `.rbxmx` ya están en `ServerStorage.GameAssets.Creatures`. Pendiente: pruebas con 2+ clientes.
 >
 > **Rama de trabajo:** `backrooms-cleanup` (worktree `Roblox_conect-backrooms`, desde donde sirve Rojo). No editar en el worktree de `main`.
@@ -15,9 +17,9 @@ En `assets_build/exports/creatures/` se revisaron los 3 modelos entregados por C
 
 | Modelo | Archivo | Categoría (`Category`) | Grilla | IDs en uso |
 | :--- | :--- | :--- | :--- | :--- |
-| `creature_agresivo_01` | [creature_agresivo_01.rbxmx](../assets_build/exports/creatures/creature_agresivo_01.rbxmx) | `Aggressive` | `4×4`, `12` FPS | Cuerpo `125416395009712`, Ojos `92079012147493` (`LightInfluence=0`), Billboard `9.5×9.5`, `StudsOffset.Y=0.2` |
-| `creature_acosador_01` | [creature_acosador_01.rbxmx](../assets_build/exports/creatures/creature_acosador_01.rbxmx) | `Stalker` | `4×4`, `12` FPS | Cuerpo `72237757733107`, Ojos `85458595523316` (`LightInfluence=0`), Billboard `8.5×8.5`, `StudsOffset.Y=-0.42` |
-| `creature_acechador_01` | [creature_acechador_01.rbxmx](../assets_build/exports/creatures/creature_acechador_01.rbxmx) | `Ambusher` | `4×4`, `12` FPS | Cuerpo `117589415294503`, Screamer `85806574415851` (`4×4`, `12` frames), Billboard `7.5×7.5`, `StudsOffset.Y=-1.05` |
+| `creature_agresivo_01` | `creature_agresivo_01.rbxmx` | `Aggressive` | `4×4`, `12` FPS | Cuerpo `125416395009712`, Ojos `92079012147493` (`LightInfluence=0`), Billboard `9.5×9.5`, `StudsOffset.Y=0.2` |
+| `creature_acosador_01` | `creature_acosador_01.rbxmx` | `Stalker` | `4×4`, `12` FPS | Cuerpo `72237757733107`, Ojos `85458595523316` (`LightInfluence=0`), Billboard `8.5×8.5`, `StudsOffset.Y=-0.42` |
+| `creature_acechador_01` | `creature_acechador_01.rbxmx` | `Ambusher` | `4×4`, `12` FPS | Cuerpo `117589415294503`, Screamer `85806574415851` (`4×4`, `12` frames), Billboard `7.5×7.5`, `StudsOffset.Y=-1.05` |
 
 Todos cumplen el contrato de [docs/criaturas.md](criaturas.md) (`Root` `2×8×2`, `AlwaysOnTop = false`, `LightInfluence = 1` en cuerpo y `0` en ojos, `ScaleType = Fit`).
 
@@ -44,7 +46,7 @@ Todos cumplen el contrato de [docs/criaturas.md](criaturas.md) (`Root` `2×8×2`
   * `MapNav.ComputeNavMeshPath(...)` consulta `PathfindingService` respetando paredes y puertas cerradas (`Workspace.RunObjectives`).
 * **[HidingHandlers.server.luau](../src/ServerScriptService/Services/HidingHandlers.server.luau):**
   * Ampliado `isHideVolume` para aceptar tanto `Escondite` como `HideSpot` (en `Level_1.rbxmx` los volúmenes se llaman `HideSpot` dentro de carpetas `Escondite01..06`).
-* **[MonsterService.server.luau](../src/ServerScriptService/Services/MonsterService.server.luau):**
+* **`MonsterService.server.luau`:**
   * Construye `MapNav.Build(map)` al entrar en estado `"Level"` y limpia con `MapNav.Clear()` al salir.
   * **Carga híbrida de plantillas:** busca primero en `ServerStorage.GameAssets.Creatures`, `Plantillas`, `Workspace.Creatures` o `Assets.Find`; si los `.rbxmx` aún no se importaron en Studio, `buildFallbackTemplate` genera el modelo 2.5D exacto con los IDs de `Config.Monster.Species`.
   * Etiqueta todos los monstruos con `"ProcCreature"` (para `CameraFxClient` y `CreatureFxClient`) y añade `EyeLight` (`PointLight`) y `AuraParticles` si no existen en `Root`.
@@ -57,7 +59,7 @@ Todos cumplen el contrato de [docs/criaturas.md](criaturas.md) (`Root` `2×8×2`
     * `stepAmbusher`: elige esquinas o `HideSpot` (sin repetir ni empalmarse con otro Acechador), espera inmóvil; al acercarse un jugador (o estar en el `HideSpot` vigilado), lo saca si estaba escondido, dispara `CreatureScreamer`, aplica `30` de daño (`PlayerHit`), hace `AmbushStrike` y huye (`Flee -> Cooldown`).
 
 ### 2.3 Efectos y animación en cliente (`StarterPlayer/StarterPlayerScripts`)
-* **[CreatureFxClient.client.luau](../src/StarterPlayer/StarterPlayerScripts/CreatureFxClient.client.luau)** *(nuevo)*:
+* **`CreatureFxClient.client.luau`** *(nuevo)*:
   * Anima `BodyBillboard.Sprite` y `EyesBillboard.Eyes` usando `SpriteCols`, `SpriteRows`, `AnimFps` y el atributo `Estado` (fila `0..3`).
   * Aplica trucos 2.5D: balanceo vertical/lateral (`StudsOffset` y `Rotation`) proporcional a la velocidad real, espasmos en `Windup`/`Lunge`/`AmbushStrike`, sombra local proyectada al suelo (`CreatureFloorShadow`) y soporte de susurro 3D (`Config.Sfx.CreatureWhisper`).
   * Escucha `CreatureScreamer` y renderiza el **screamer 2D animado**: flash inicial, sprite sheet animado (`ScreamerFrames`), escala con rebote, aberración cromática (capas rojo/cian vibrando), franjas de estática, viñeta y audio con respaldo automático si faltan sonidos propios en `Workspace.sonidos`.

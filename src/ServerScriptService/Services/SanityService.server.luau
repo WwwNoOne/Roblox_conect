@@ -3,7 +3,7 @@
 --   * dentro del ascensor recupera ElevatorRegen;
 --   * en oscuridad total (sector sin energía, linterna apagada y ninguna luz tenue de circuito principal cerca) pierde DarkDrain;
 --   * por debajo de Threshold respira agitado: ruido real (Noise) que las criaturas pueden oír.
--- Ver morir a un aliado cerca resta WitnessLoss. El screamer y mirar al Acosador llaman a Sanity.Add desde MonsterService.
+-- Ver morir a un aliado cerca resta WitnessLoss.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 

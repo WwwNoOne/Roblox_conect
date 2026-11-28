@@ -64,16 +64,15 @@ Implementadas las 3 categorías 2.5D (ver [criaturas.md](docs/criaturas.md) e [i
 
 ## Siguiente sesión
 
-1. Probar con 4 clientes (y una caja fuerte con 2); criaturas con 2+ clientes.
-2. Criaturas sin probar: `Noise.Emitted` → `Investigate` del Agresivo, olfateo de escondites, Acechador vigilando una taquilla ocupada.
-3. Los cuatro sonidos `Criatura_*` ya usan efectos propios y cargaron en el cliente. Queda probarlos en una ronda con las criaturas activas, quitar `Config.Monster.Debug` antes de publicar y borrar las 7 criaturas oceánicas de `ServerStorage.GameAssets.Creatures`.
+1. Probar con 4 clientes (y una caja fuerte con 2).
+2. Prototipar el combate y las oleadas según el GDD.
+3. Revisar por separado las plantillas oceánicas antiguas.
 4. ~~Ruido de `Turning`~~ (hecho 26/11): el rig usa `AnimationConstraint`, con `C0` de solo lectura; `Turning` escribía `C0` cada frame, fallaba y nunca giraba el cuerpo. Ahora escribe `Attachment0.CFrame` (o `C0` si es `Motor6D`): 0 errores, giro de cadera de 21° al moverse de lado.
 5. `assets_build/*Movement System.rbxm` y `legacy/` quedan en `.gitignore` (decisión del 26/11).
-6. ~~Integrar las variantes de Codex~~ (hecho 26/11): SujetoFeliz y Acosador del Tramo Final en `MonsterService` (campo `Behavior`), probados con 1 cliente; ver `docs/integracion_criaturas.md` §5. Probados también con 2 clientes (26/11). `Config.Monster.PerLevel = 5` para pruebas: bajarlo antes de publicar.
-7. **Guardar el place en Studio**: ascensor del lobby movido y plantillas nuevas en `GameAssets.Creatures`.
-8. **Salidas y entradas simultáneas** (hecho 26/11): dos personajes teletransportados al mismo punto se solapaban y uno caía al vacío. `ElevatorService` (`freeSpot`), `Runs` (`spreadCFrame` en la vuelta al lobby y al subir rezagados) y `BoardingService` (`clearDoorway`) reparten ahora a cada jugador en un hueco distinto. Probado con 2 clientes saliendo en el mismo segundo (6 ms de diferencia).
-9. **`Workspace.zona`**: pieza suelta de 700×1×700, visible y con colisión, a altura 49,5. Atraviesa el Nivel 1 a la altura de la cabeza y bloquea a los jugadores. Ningún script la usa. Borrarla o moverla (decisión del usuario).
-10. Retocar los mapas generados: zonas sueltas en la red de criaturas (Pantano: 340 de 2150 puntos) y piezas duplicadas (Pantano 764, Mansión 430, Escuela 151, Centro comercial 14). Ver `docs/niveles_generados.md`, «Pendiente de retocar».
+6. **Guardar el place en Studio**: ascensor del lobby movido.
+7. **Salidas y entradas simultáneas** (hecho 26/11): dos personajes teletransportados al mismo punto se solapaban y uno caía al vacío. `ElevatorService` (`freeSpot`), `Runs` (`spreadCFrame` en la vuelta al lobby y al subir rezagados) y `BoardingService` (`clearDoorway`) reparten ahora a cada jugador en un hueco distinto. Probado con 2 clientes saliendo en el mismo segundo (6 ms de diferencia).
+8. **`Workspace.zona`**: pieza suelta de 700×1×700, visible y con colisión, a altura 49,5. Atraviesa el Nivel 1 a la altura de la cabeza y bloquea a los jugadores. Ningún script la usa. Borrarla o moverla (decisión del usuario).
+9. Retocar los mapas generados: zonas sueltas en la red de criaturas (Pantano: 340 de 2150 puntos) y piezas duplicadas (Pantano 764, Mansión 430, Escuela 151, Centro comercial 14). Ver `docs/niveles_generados.md`, «Pendiente de retocar».
 
 ## Entregas
 
@@ -82,10 +81,10 @@ Implementadas las 3 categorías 2.5D (ver [criaturas.md](docs/criaturas.md) e [i
 | Reutilizable | Submarino transitable A01 v2 → renombrar a **Ascensor** (ver tabla en el manifiesto) | Codex |
 | Reutilizable | Tesoros small/medium/large (A03) | Codex |
 | Por revisar | Kits de salas y pasillos industriales como base liminal | Codex |
-| Pendiente | `Level_1` liminal, `Parada`, `machine_comm`, `puzzle_door`, `puzzle_chest`, `creature_agresivo_01`, `creature_acosador_01`, `creature_acechador_01` (2.5D + sprites, ver `docs/criaturas.md`) | Codex |
+| Pendiente | `Level_1` liminal, `Parada`, `machine_comm`, `puzzle_door`, `puzzle_chest` | Codex |
 | Hecho (sin probar) | Retirar agua/oxígeno/presión/casco del código; correr | Claude |
 | Hecho | Puertas con panel de interruptores (`Puerta*`) | Claude |
-| Pendiente | Máquinas de comunicación y criaturas (T05: 3 categorías 2.5D + screamer 2D) | Claude |
+| Pendiente | Máquinas de comunicación | Claude |
 | Por definir | Tipos de puzzle extra, reparación de máquinas, condición de victoria, temáticas de niveles 2+ | Usuario |
 
 ## Pulido de mapas (Codex, 26/11/2026)
@@ -102,8 +101,12 @@ Implementadas las 3 categorías 2.5D (ver [criaturas.md](docs/criaturas.md) e [i
 - Propuesta pendiente de diseño/implementación: [docs/propuesta_tesoros.md](docs/propuesta_tesoros.md).
 
 
-## Prueba de criaturas del 28/11/2026
+## Prueba histórica de criaturas del 28/11/2026
 
 - Las cinco plantillas 2.5D usan un desplazamiento vertical en coordenadas del mundo. El balanceo del cliente se aplica sobre ese encuadre. Las nueve imágenes cargaron en Studio.
-- Una ronda de Nivel 1 confirmó que `Config.Monster.Enabled = false` impide las apariciones. Claude debe coordinar la reactivación con el rediseño de energía.
-- En una prueba controlada, el cliente recibió cinco clones etiquetados en tiempo de ejecución sin crear su sombra ni el bucle del Acechador. Al volver a aplicar `ProcCreature` en el cliente con los descendientes disponibles, se activaron ambos y arrancó la animación. Al reactivar las criaturas, reproducir con los modelos reales y comprobar si `setupTrack` recibe el modelo antes que `Root` o los billboards. El evento real `CreatureScreamer` sí reprodujo las tres capas y el sonido de 0,94 s en el cliente.
+- Una ronda de Nivel 1 confirmó que `Config.Monster.Enabled = false` impide las apariciones. Después de esta prueba se retiró el prototipo.
+- En una prueba controlada, el cliente recibió cinco clones etiquetados en tiempo de ejecución sin crear su sombra ni el bucle del Acechador. Al volver a aplicar `ProcCreature` en el cliente con los descendientes disponibles, se activaron ambos y arrancó la animación. El evento real `CreatureScreamer` sí reprodujo las tres capas y el sonido de 0,94 s en el cliente.
+
+## Retirada del prototipo 2.5D (28/11/2026)
+
+Se retiraron Agresivo, Acosador, Acechador, SujetoFeliz y Acosador del Tramo Final. Salieron del proyecto sus modelos, sprites, sonidos propios, la IA, el screamer, la música de persecución y la alucinación que reutilizaba al Acosador. Se conservaron los marcadores y el diagnóstico de navegación de los mapas, la música ambiental y los efectos de cordura independientes. El [GDD](game_designs/GDD.md) define el próximo prototipo de combate y oleadas.

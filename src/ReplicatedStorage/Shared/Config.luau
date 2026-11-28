@@ -48,175 +48,11 @@ local Run = table.freeze({
 	}),
 })
 
--- Enemigos 2.5D del laberinto (MonsterService + CreatureFxClient; ver docs/criaturas.md).
--- Categorías: Aggressive (perseguidor letal), Stalker (observa desde lejos; huye si lo miras o delata si lo ignoras),
--- Ambusher (espera en esquinas/escondites, lanza screamer 2D, baja vida y huye).
--- Los jugadores caminan a Sprint.WalkSpeed (16) y corren a Sprint.Speed (34).
-local Monster = table.freeze({
-	-- Criaturas desactivadas (2026-11-28) mientras se implementa el rediseño de energía y se pulen. true = vuelven a aparecer.
-	Enabled = false,
-	Length = 8, -- alto de referencia del modelo 2.5D (Root 2x8x2)
-	KeepModelScale = true, -- respeta la escala de las plantillas 2.5D de Codex
-	BodyRadius = 2.0, -- radio de la esfera de colisión contra paredes y puertas
-	HeadOffset = 0, -- desplazamiento de la vista desde Root (ya está centrado a mitad de altura)
-	CenterHeight = 4, -- altura del centro de Root sobre el suelo
-	NavGridSpacing = 10, -- separación (studs) de la malla de puntos de navegación que MapNav añade sobre el suelo
-	WaypointRadius = 3, -- distancia a la que da por alcanzado un punto del camino
-	PatrolSpeed = 14, -- studs/s patrullando
-	ChaseSpeed = 27, -- persiguiendo (el sprint del jugador es 34, caminar 16)
-	FrenzyBonus = 0.08, -- +8% de velocidad tras FrenzySeconds persiguiendo sin parar
-	FrenzySeconds = 6,
-	Accel = 55, -- studs/s² al acelerar
-	Brake = 70, -- studs/s² al frenar
-	TurnRate = 10, -- giro suave (mayor = gira más rápido)
-	Carrot = 0.35, -- punto de mira del camino: velocidad x esto, en studs por delante
-	-- Detección
-	SightRange = 80, -- vista con línea de visión (la lámpara encendida lo multiplica)
-	LampSightMultiplier = 1.5,
-	HearRange = 14, -- te oye a esta distancia aunque no te vea (no si estás escondido)
-	NoiseRange = 34, -- si vas corriendo (Sprint) haces ruido y te oye desde esta distancia
-	HiddenRange = 5, -- escondido solo te encuentra si está pegado a tu caja...
-	DiscoverSeconds = 2.5, -- ...y si se queda así este tiempo te descubre (te saca de la caja)
-	HiddenLoseSeconds = 1.5,
-	LoseSeconds = 4,
-	SearchSeconds = 10,
-	LingerRadius = 45,
-	SearchSpeedMul = 1.2,
-	AvoidRadius = 85,
-	AlertRadius = 160,
-	LeadSeconds = 0.45,
-	-- Ataque del Agresivo (zarpazo letal en tres fases)
-	AttackStart = 12,
-	WindupSeconds = 0.28,
-	LungeSpeed = 48,
-	LungeSeconds = 0.38,
-	HitRadius = 5.5,
-	AttackDamage = 100, -- si atrapa al jugador lo mata
-	RecoverSeconds = 0.7,
-	AttackCooldown = 1.0,
-	HitGap = 0.8,
-	StuckSeconds = 1.5,
-	FirstDelay = 8, -- segundos desde el inicio del nivel hasta el primer enemigo
-	MinSpawnDistance = 65, -- aparece al menos a esta distancia del Ascensor
-	-- Acosador (Stalker)
-	StalkSpeed = 18,
-	StalkMinDist = 32,
-	StalkMaxDist = 85,
-	StalkLookDot = 0.72, -- coseno del cono de mirada del jugador para considerarlo "visto"
-	StalkBanishSeconds = 1.6, -- tiempo mirándolo/alumbrándolo para ahuyentarlo
-	StalkAlertSeconds = 5.5, -- tiempo observándote sin que lo mires antes de delatar tu posición
-	StalkTooClose = 20, -- si te acercas demasiado también huye
-	StalkCooldown = 12,
-	-- Acechador (Ambusher)
-	AmbushMoveSpeed = 20,
-	AmbushFleeSpeed = 30,
-	AmbushRange = 10.5, -- distancia de emboscada en esquina o pasillo
-	AmbushHideSpotRange = 8.5, -- distancia si está oculto junto a un HideSpot
-	AmbushDamage = 30, -- baja vida sin matar directo (salvo vida crítica)
-	AmbushScreamerSeconds = 0.95,
-	AmbushCooldown = 16,
-	AmbushRelocateSeconds = 35, -- si nadie pasa en este tiempo, cambia de esquina/escondite
-	Debug = true,
-	-- Cuántos enemigos salen por nivel (pruebas: 5 = salen todas las especies, incluidas las variantes de Codex).
-	PerLevel = 5,
-	SpawnStagger = 8, -- segundos entre la aparición de un enemigo y el siguiente
-	-- Especies 2.5D de Codex (assets_build/exports/creatures/ -> ServerStorage.GameAssets.Creatures).
-	-- Si aún no se importan los .rbxmx en Studio, MonsterService construye el modelo 2.5D con estos mismos IDs.
-	Species = table.freeze({
-		table.freeze({
-			Name = "Agresivo",
-			TemplateName = "creature_agresivo_01",
-			Category = "Aggressive",
-			Weight = 1,
-			AttackDamage = 100,
-			BodyImage = "rbxassetid://125416395009712",
-			EyesImage = "rbxassetid://92079012147493",
-			SpriteCols = 4,
-			SpriteRows = 4,
-			AnimFps = 12,
-			BillboardSize = Vector2.new(9.5, 9.5),
-			StudsOffset = Vector3.new(0, 0.2, 0),
-			LightColor = Color3.fromRGB(255, 110, 60),
-		}),
-		table.freeze({
-			Name = "Acosador",
-			TemplateName = "creature_acosador_01",
-			Category = "Stalker",
-			Weight = 1,
-			BodyImage = "rbxassetid://72237757733107",
-			EyesImage = "rbxassetid://85458595523316",
-			SpriteCols = 4,
-			SpriteRows = 4,
-			AnimFps = 10,
-			BillboardSize = Vector2.new(8.5, 8.5),
-			StudsOffset = Vector3.new(0, -0.42, 0),
-			LightColor = Color3.fromRGB(185, 225, 255),
-		}),
-		table.freeze({
-			Name = "Acechador",
-			TemplateName = "creature_acechador_01",
-			Category = "Ambusher",
-			Weight = 1,
-			BodyImage = "rbxassetid://117589415294503",
-			ScreamerImage = "rbxassetid://85806574415851",
-			SpriteCols = 4,
-			SpriteRows = 4,
-			AnimFps = 12,
-			ScreamerCols = 4,
-			ScreamerRows = 4,
-			ScreamerFrames = 12,
-			BillboardSize = Vector2.new(7.5, 7.5),
-			StudsOffset = Vector3.new(0, -1.05, 0),
-			LightColor = Color3.fromRGB(220, 175, 85),
-		}),
-		-- Variante agresiva (docs/criaturas.md §2.4): aparece lejos y observa quieta a un jugador. Si este la mira fijo
-		-- FelizGazeSeconds seguidos, embiste; si aparta la vista (o nunca la mira) antes, desaparece.
-		table.freeze({
-			Name = "SujetoFeliz",
-			TemplateName = "sujetoFeliz",
-			Category = "Aggressive",
-			Behavior = "SujetoFeliz",
-			Weight = 1,
-			BodyImage = "rbxassetid://90487424687754",
-			SpriteCols = 4,
-			SpriteRows = 4,
-			AnimFps = 12,
-			BillboardSize = Vector2.new(6.5, 6.5),
-			StudsOffset = Vector3.new(0, 0.5, 0),
-			LightColor = Color3.fromRGB(235, 225, 200),
-			FelizAppearMin = 50, -- studs: distancia de aparición respecto al objetivo
-			FelizAppearMax = 90,
-			FelizInitialWindow = 5, -- s: si el objetivo no la mira en este tiempo, desaparece
-			FelizGazeSeconds = 3, -- s de mirada continua para que embista
-			FelizLookAwaySeconds = 0.6, -- s mirando a otro lado (tras haberla mirado) para que desaparezca
-			FelizLookDot = 0.9, -- coseno del cono de "mirar directamente" (~25°)
-			FelizChargeSpeed = 44, -- studs/s de la embestida (más que el sprint, 34)
-			FelizChargeMaxSeconds = 8, -- si no alcanza al objetivo en este tiempo, desaparece
-			FelizRespawnMin = 18, -- s ocultas antes de volver a aparecer
-			FelizRespawnMax = 32,
-		}),
-		-- Variante del Acosador (docs/criaturas.md §2.5): acecha como el Acosador y, a FinalPhaseSeconds del final del nivel,
-		-- persigue despacio y sin descanso al jugador más cercano hasta que termina el nivel. Mirarlo ya no lo ahuyenta.
-		table.freeze({
-			Name = "AcosadorFinal",
-			TemplateName = "creature_acosador_final_01",
-			Category = "Stalker",
-			Behavior = "FinalPursuit",
-			Weight = 1,
-			BodyImage = "rbxassetid://103015054361096",
-			EyesImage = "rbxassetid://88928650877582",
-			SpriteCols = 4,
-			SpriteRows = 4,
-			AnimFps = 12,
-			BillboardSize = Vector2.new(9, 9),
-			StudsOffset = Vector3.new(0, 0.5, 0),
-			LightColor = Color3.fromRGB(230, 235, 255),
-			FinalPhaseSeconds = 30, -- s restantes del nivel en que empieza la persecución
-			FinalChaseSpeed = 6, -- studs/s (caminar son 16: se le esquiva, pero no se rinde)
-			FinalSpawnMinDist = 40, -- si estaba oculto, aparece al menos a esta distancia del objetivo
-			FinalAttackDamage = 100, -- si te alcanza, mata
-		}),
-	}),
+-- Parámetros de la herramienta de conectividad MapNav.
+local MapNavigation = table.freeze({
+	CenterHeight = 4,
+	BodyRadius = 2.0,
+	GridSpacing = 10,
 })
 
 -- Esconderse (Hiding + HidingHandlers): cada volumen `Escondite` del laberinto (la caja industrial de cada pieza) lleva un
@@ -512,18 +348,13 @@ local Sanity = table.freeze({
 	ElevatorRegen = 1.5, -- /s dentro del ascensor
 	WitnessLoss = 20, -- ver morir a un aliado
 	WitnessRange = 70,
-	ScreamerLoss = 15,
-	StareDrain = 4, -- /s mirando fijamente al Acosador
 	Threshold = 40, -- por debajo: alucinaciones, respiración agitada y efectos de pantalla
 	BreathEvery = { 7, 13 }, -- segundos entre respiraciones agitadas (ruido real)
 	BreathNoiseRadius = 22,
-	HallucinationEvery = { 9, 20 }, -- segundos entre siluetas, pasos falsos o golpes (solo locales)
-	SilhouetteImage = "rbxassetid://72237757733107", -- silueta 2.5D (cuerpo del Acosador teñido de negro)
-	SilhouetteSeconds = 7, -- se disipa sola; antes si la alumbras o te acercas
+	HallucinationEvery = { 9, 20 }, -- segundos entre pasos falsos y golpes (solo locales)
 	-- Sonidos (prefijos de Workspace.sonidos, ver Shared/Sfx). Provisionales hasta audio propio (Codex).
 	Sounds = table.freeze({
 		Breath = "Heartbeat", -- respiración agitada (el ruido real lo emite el servidor)
-		Whisper = "Criatura_Susurro",
 		Knock = "sonido_spontaneo_variante1",
 		Steps = "sonido_spontaneo",
 	}),
@@ -645,7 +476,6 @@ local Movement = table.freeze({
 	CrouchKey = Enum.KeyCode.C,
 	CrouchPadKey = Enum.KeyCode.ButtonB,
 	CrouchCameraDrop = 1.6, -- studs que baja la cámara
-	CrouchHearFactor = 0.5, -- multiplica el HearRange de los enemigos (MonsterService)
 	CrouchHeadroom = 2.2, -- studs libres sobre la cabeza necesarios para levantarse
 	CrouchIdleAnim = "", -- [PENDIENTE] animación propia de agachado en reposo (la del pack es de otro creador y Roblox la bloquea)
 	CrouchWalkAnim = "", -- [PENDIENTE] andar agachado; vacío = se usa la de reposo
@@ -748,7 +578,6 @@ local SafeZone = table.freeze({
 })
 
 -- Impacto y temblor de cámara (CameraFxClient). Impacto: sacudida corta + destello rojo cuando un enemigo te golpea (remoto PlayerHit).
--- Tensión: temblor leve y continuo que crece cuando un enemigo te persigue o te rastrea cerca, y un pulso al empezar su zarpazo.
 -- Los ángulos son radianes de giro de la cámara (0,01 rad ~ 0,6 grados).
 local CameraFx = table.freeze({
 	ImpactSeconds = 0.55,
@@ -758,15 +587,6 @@ local CameraFx = table.freeze({
 	FlashColor = Color3.fromRGB(190, 20, 20),
 	FlashTransparency = 0.55, -- transparencia inicial del destello (0 = opaco); se desvanece sola
 	FlashSeconds = 0.45,
-	TensionRange = 70, -- studs: un enemigo agresivo más cerca que esto empieza a hacer temblar la cámara
-	TensionAngle = 0.0045, -- temblor máximo continuo (enemigo pegado a ti en persecución)
-	TensionFrequency = 7,
-	TensionSmoothing = 3, -- suavizado al subir/bajar la tensión
-	SearchWeight = 0.5, -- peso de un enemigo que rastrea (Search/Investigate) respecto a uno que persigue
-	PatrolWeight = 0.2, -- y de uno que patrulla a menos de PatrolRange
-	PatrolRange = 28,
-	WindupPulseAngle = 0.014, -- pulso al empezar su zarpazo (Windup)
-	WindupPulseSeconds = 0.3,
 })
 
 -- Indicador del ascensor (ElevatorMarker.client): rombo con la distancia, o flecha al borde de la pantalla si está fuera de vista.
@@ -780,10 +600,6 @@ local ElevatorMarker = table.freeze({
 -- Prefijos de nombre (sin distinguir mayúsculas) de los sonidos en Workspace.sonidos. Ver Shared/Sfx.
 local Sfx = table.freeze({
 	Impact = "Impacto", -- sonido del golpe de un enemigo (añadir un Sound cuyo nombre empiece por esto a Workspace.sonidos; opcional)
-	CreatureRoar = "Criatura_Rugido",
-	CreatureAlert = "Criatura_Alerta",
-	CreatureWhisper = "Criatura_Susurro",
-	CreatureScreamer = "Criatura_Screamer",
 	-- Ascensor. Prefijos completos para no mezclar p. ej. Avanzar_1 con otros.
 	ElevatorEnter = "entrar", -- un jugador entra por la puerta
 	ElevatorExit = "Salir", -- un jugador sale por la puerta
@@ -912,6 +728,6 @@ return table.freeze({
 	Rescue = Rescue,
 	Hiding = Hiding,
 	LevelAtmosphere = LevelAtmosphere,
-	Monster = Monster,
+	MapNavigation = MapNavigation,
 	Upgrades = Upgrades,
 })

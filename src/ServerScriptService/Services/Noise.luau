@@ -1,6 +1,5 @@
 --!strict
--- Ruidos del mundo (generadores, cajas fuertes...) que atraen a las criaturas. Quien emite llama a Noise.Emit; MonsterService (T05)
--- se suscribirá a Noise.Emitted cuando las criaturas vuelvan a moverse sobre los mapas fijos.
+-- Señal compartida de ruidos del mundo, como generadores y cajas fuertes.
 local Noise = {}
 
 local emitted = Instance.new("BindableEvent")

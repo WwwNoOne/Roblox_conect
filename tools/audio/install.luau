@@ -8,6 +8,8 @@ local function folder(parent,name)
 end
 local bank=folder(root,'Audio_Analogico')
 local music=root:FindFirstChild('Musica_background') or Instance.new('Folder');music.Name='Musica_background';music.Parent=root
+local retiredTrack=music:FindFirstChild('Persecucion_Frenetica')
+if retiredTrack and retiredTrack:IsA('Sound') then retiredTrack:Destroy() end
 local groups={}
 for name,gain in {Threat=.55,Shock=.42,Environment=.18,Music=.8,Guide=1,Elevator=.65} do
  local n='Analog_'..name;local g=SS:FindFirstChild(n) or Instance.new('SoundGroup');g.Name=n;g.Volume=gain;g.Parent=SS;groups[name]=g
@@ -18,10 +20,6 @@ local function sound(parent,name,id,vol,group,loop)
 end
 local rows={
  {'Impacto','140635119444127',.4,'Threat'},
- {'Criatura_Rugido','83829582530995',.55,'Threat'},
- {'Criatura_Alerta','90891776697684',.45,'Threat'},
- {'Criatura_Screamer','132717434939728',.6,'Shock'},
- {'Criatura_Susurro','116988699989352',.2,'Threat'},
  {'Ambiente_Instalacion','4860560167',.15,'Environment'},
  {'Tuberia_Gemido','92922627936971',.25,'Environment'},
  {'Generador_Pista','9116279339',.4,'Guide'},
@@ -37,7 +35,6 @@ for _,r in rows do sound(bank,r[1],r[2],r[3],r[4]) end
 for _,name in {'Lobby','Nivel(1)','Nivel(2)','Pendiente(2)'} do
  local s=sound(music,name,'135975888586873',.22,'Music',true);s:SetAttribute('MixGain',if name=='Lobby' then .45 else .7)
 end
-sound(music,'Persecucion_Frenetica','88275367596456',.32,'Music',true)
 local static=bank.Ambiente_Instalacion
 local eq=Instance.new('EqualizerSoundEffect');eq.LowGain=-16;eq.MidGain=-8;eq.HighGain=-18;eq.Parent=static
 local ids={'9112796599','9112810051','9125446564','9125446564','4860560167','9125446564'}
@@ -61,4 +58,4 @@ for i=1,6 do
  end
 end
 local probe=game.ServerStorage:FindFirstChild('AudioProbe_Analog');if probe then probe:Destroy() end
-return {aliases=#rows,music=5,emitters=emitters}
+return {aliases=#rows,music=4,emitters=emitters}

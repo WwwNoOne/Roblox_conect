@@ -34,7 +34,7 @@ Valores de prueba en `Config.Inventory`, `Config.LampBattery`, `Config.Loot`, `C
 ## Cordura
 * `Sanity.luau` + `SanityService`: atributo `Sanity` (0–100). Pierde 1/s en oscuridad total, es decir, sector sin energía, linterna apagada y ninguna luz tenue de circuito principal a 18 studs (en Level_1 sin energía, unas 147 de 187 zonas). Pierde 20 al ver morir a un aliado cerca, 15 por screamer y 4/s mirando al Acosador. Recupera 1,5/s en el ascensor. Por sí sola no mata.
 * Por debajo de 40: respiración agitada cada 7–13 s. Es **ruido real** (`Noise`) que pueden oír las criaturas.
-* `SanityFx.client` (solo local): viñeta violeta que late, leve desenfoque y desfase de color. Alucinaciones cada 9–20 s: silueta 2.5D que se disipa al alumbrarla o al acercarse, pasos, golpes o susurros (sonidos provisionales de `Workspace.sonidos`, en `Config.Sanity.Sounds`).
+* `SanityFx.client` (solo local): viñeta violeta que late, leve desenfoque y desfase de color. El cliente comprueba cada 9–20 s si reproduce pasos falsos o golpes (prefijos en `Config.Sanity.Sounds`). La silueta del Acosador y su susurro se retiraron junto con el prototipo 2.5D.
 * HUD: barra CORDURA sobre la estamina («ESTABLE» con el escudo de las pastillas).
 
 ## Verificado en Play (1 cliente)

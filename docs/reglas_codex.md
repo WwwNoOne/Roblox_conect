@@ -18,7 +18,6 @@ Contrato entre el trabajo de mapas, ambientación y sonido (Codex) y el código 
   - textos de `Hiding` (`PromptText`, `ObjectText`).
   
   Sin añadir ni quitar claves, sin cambiar `Run.Stages` (orden, nombres de mapa, cuotas) ni `LevelSeconds`.
-- Hoy quedan valores de prueba que **no** se tocan: `Monster.PerLevel = 5` y `Monster.Debug`. Se ajustan antes de publicar.
 
 ## 3. Construcción de mapas
 
@@ -56,7 +55,6 @@ Contrato entre el trabajo de mapas, ambientación y sonido (Codex) y el código 
 - Un `BasePart` llamado `Escondite` dentro del mueble (taquilla, armario, arbusto): invisible (`Transparency = 1`), sin colisión ni `CanQuery`, del tamaño de un jugador (la taquilla usa 2,6 × 6 × 2). El jugador queda anclado en su centro. En el generador, `common.hide_volume`.
 - Atributos: `Kind` = `Locker` o `Bush` (elige la vista desde dentro), `Label` = texto del aviso («Taquilla», «Armario», «Arbusto»).
 - **La cara −Z del volumen (`LookVector`) mira hacia fuera** (la puerta de la taquilla, el claro del arbusto): el jugador mira en esa dirección.
-- Delante de cada escondite, a menos de 14 studs, debe haber suelo transitable (ahí espera el Acechador).
 
 ### Piezas, luces y rendimiento
 
@@ -74,13 +72,12 @@ Contrato entre el trabajo de mapas, ambientación y sonido (Codex) y el código 
 - Los efectos se buscan por **prefijo de nombre** en `Workspace.sonidos` (lista en `Config.Sfx`, p. ej. `Impacto`). La música, en `Workspace.sonidos.Musica_background`, con los nombres de `Config.Audio.Music.Levels`. No renombrar los existentes.
 - Sonidos ambientales de un nivel (goteo, viento, zumbidos): `Sound` dentro de una pieza del propio mapa. Así se cargan y descargan con él.
 - Subir audio por Open Cloud (MCP `roblox-opencloud`) y comprobar que el id carga en Studio. Hoy fallan dos ids archivados: `rbxassetid://481217914` y `rbxassetid://481218268`.
-- Los cuatro efectos `Criatura_*` tienen fuentes y duraciones en [sonido_analogico.md](sonido_analogico.md).
 
 ## 6. Ascensor, lobby y criaturas
 
 - Ascensor (`Workspace.Inicial.Elevator`): no renombrar `Gate`, `Door`, `DoorOpen`, `DoorClosed`, `EntryPoint`, `ExitPoint`, `InteriorZone`, `InsidePrompt`, `OutsidePrompt`, `Frame`, `Equipment` (`SellStation`, `ShopStation`), `StatusGauge`, `StatusLight`.
 - Lobby: la puerta del ascensor está en la pared norte (`NorthWall_West` + `NorthWall_Lintel`). No tapar el paso del spawn a la puerta.
-- Criaturas: plantillas en `ServerStorage.GameAssets.Creatures` con el nombre de `TemplateName` de `Config.Monster.Species`. Imágenes de sprites como `Image`, nunca `Decal`.
+- Enemigos: el contrato de modelos del próximo prototipo se definirá en el [GDD](../game_designs/GDD.md).
 
 ## 7. Comprobar un mapa antes de darlo por bueno
 

@@ -8,7 +8,7 @@
 >
 > **Ajustes tras las pruebas (2026-11-28):** reloj a 0 = derrota; se baja con una palanca en la cabina (sin botón Avanzar); la Estación de Control va integrada en la cabina; la batería de la cabina empieza al 50 % y cada generador reparado la llena; el radar es un holograma 3D con filtro por plantas. El pantano (antiguo `Level_2`) se retiró y los niveles se renumeraron en orden (§3).
 >
-> **Nueva dirección de enemigos (2026-11-28).** Se aprueba como objetivo de diseño un survival horror cooperativo de acción con combate y oleadas. El combate, las oleadas y su balance están pendientes de prototipo. En la versión actual, las criaturas están desactivadas para recorrer los mapas. Los mapas, los generadores y los sistemas existentes siguen disponibles para esas pruebas.
+> **Nueva dirección de enemigos (2026-11-28).** Se aprueba como objetivo de diseño un survival horror cooperativo de acción con combate y oleadas. El combate, las oleadas y su balance están pendientes de prototipo. Se retiraron del proyecto las cinco criaturas 2.5D del prototipo y su lógica. La versión actual permite recorrer los mapas sin esas criaturas. Los mapas, los generadores y los sistemas existentes siguen disponibles para esas pruebas.
 >
 > Las secciones marcadas **[POR DEFINIR]** se detallarán más adelante. No implementarlas hasta que se definan.
 
@@ -34,7 +34,7 @@ Rotación actual de prueba: `Level_1 → Parada → Level_2 → Parada → Level
 ### Movimiento y cámara
 * PC: `WASD` mover, `Shift` **correr** (con estamina), `Espacio` saltar, `E` interactuar, `F` linterna. Mobile: joystick táctil + botones.
 * **Primera persona fija:** sin zoom, cuerpo visible (brazos, manos, torso, piernas) pero sin cabeza; puntito central; el cursor se libera solo en menús (tienda, panel del Ascensor) o con `Alt` izquierdo.
-* **Sprint con estamina:** mantener `Shift`; la estamina se gasta al correr y se recupera tras una pausa; al vaciarse queda agotado hasta recuperar un mínimo. **Correr hace ruido.** Las criaturas del prototipo anterior podían detectarlo. **[POR DEFINIR]** Qué roles reaccionan al ruido en el nuevo combate.
+* **Sprint con estamina:** mantener `Shift`; la estamina se gasta al correr y se recupera tras una pausa; al vaciarse queda agotado hasta recuperar un mínimo. **Correr hace ruido.** **[POR DEFINIR]** Qué roles reaccionan al ruido en el nuevo combate.
 * **Linterna** (`F`): luz portátil con batería; encenderla protege de la oscuridad. **[POR DEFINIR]** Qué enemigos del nuevo bestiario reaccionan a la luz.
 * **Eliminado:** nadar, oxígeno, agua de Terrain, flotación, niebla por profundidad, dash.
 
@@ -101,8 +101,8 @@ Cada nivel contiene `ElevatorDock`, `MachineSpawn`, marcadores de puzzles, `Crea
 * El rescate es opcional y comparte los 10 minutos del piso. El equipo puede completar los objetivos y bajar sin rescatar. Si el piso termina con compañeros todavía encerrados, mueren y pasan a espectador.
 
 ### Cordura
-* Medidor independiente de `Health`. En el diseño anterior se desgasta por oscuridad, muerte de aliados y encuentros con el Acosador y el Acechador. El apagón y la alerta pueden añadir presión. **[POR DEFINIR]** Cómo encajan la cordura y sus disparadores con las oleadas.
-* Por debajo del 40%, aparecen siluetas locales 2.5D que se disipan al alumbrarlas, pasos falsos y golpes lejanos. La respiración agitada sí emite ruido en el mundo. Su detección depende del comportamiento que se asigne a cada enemigo. La viñeta y la aberración cromática interfieren de forma leve con la calibración. La cordura por sí sola no causa muerte.
+* Medidor independiente de `Health`. Se desgasta por oscuridad y muerte de aliados. El apagón y la alerta pueden añadir presión. **[POR DEFINIR]** Cómo encajan la cordura y sus disparadores con las oleadas.
+* Por debajo del 40%, se oyen pasos falsos y golpes lejanos. La respiración agitada sí emite ruido en el mundo. Su detección depende del comportamiento que se asigne a cada enemigo. La viñeta y la aberración cromática interfieren de forma leve con la calibración. La cordura por sí sola no causa muerte.
 * Recuperación lenta y gratuita en el Ascensor o inmediata con pastillas. **[POR DEFINIR]** ritmos de desgaste y recuperación, y cómo limitar la acumulación de efectos.
 
 ### Inventario rápido
@@ -132,7 +132,7 @@ Cada enemigo necesita una silueta reconocible y una función jugable. Estas func
 | Secuestrador | Inmoviliza o separa temporalmente a un jugador | Rescatar o cubrir al compañero |
 | Jefe | Usa ataques y comportamientos propios | Coordinarse en encuentros que marquen el progreso del descenso |
 
-Para el primer prototipo se puede reutilizar un enemigo básico y unas pocas variantes diferenciadas. **[POR DEFINIR]** El inventario de modelos disponibles y sus funciones definitivas. La [guía de criaturas 2.5D](../docs/criaturas.md) conserva el diseño y los assets previos del Agresivo, Acosador, Acechador, SujetoFeliz y Acosador del Tramo Final como referencia para posible reutilización.
+Para el primer prototipo se puede reutilizar un enemigo básico y unas pocas variantes diferenciadas. **[POR DEFINIR]** El inventario de modelos disponibles y sus funciones definitivas. El [registro del prototipo 2.5D](../docs/criaturas.md) documenta las cinco criaturas retiradas.
 
 ### Combate armado y cooperación
 

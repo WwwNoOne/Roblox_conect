@@ -2,7 +2,7 @@
 -- Efectos locales de la cordura baja (GDD §3 «Cordura», Config.Sanity). Solo visuales y sonoros en este cliente; no alimentan la IA
 -- (la respiración agitada sí es ruido real, pero ese lo emite SanityService en el servidor):
 --   * por debajo de Threshold: viñeta violeta que late, leve desenfoque y desfase de color (molestan un poco en la calibración);
---   * alucinaciones cada HallucinationEvery s: silueta 2.5D que se disipa al alumbrarla o acercarse, pasos falsos, golpes o susurros;
+--   * alucinaciones cada HallucinationEvery s: pasos falsos o golpes;
 --   * respiración agitada cuando el servidor marca BreathAt.
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
@@ -104,65 +104,12 @@ local function behind(dist: number): Vector3
 	return (back + side).Unit * dist
 end
 
-type Silhouette = { part: BasePart, gui: BillboardGui, image: ImageLabel, born: number, fading: boolean }
-local silhouette: Silhouette? = nil
-
-local function spawnSilhouette()
-	local root = rootOf()
-	local camera = workspace.CurrentCamera
-	if not root or not camera or silhouette then
-		return
-	end
-	-- En el borde del campo de visión, a media distancia, sobre el suelo.
-	local look = Vector3.new(camera.CFrame.LookVector.X, 0, camera.CFrame.LookVector.Z)
-	look = if look.Magnitude > 0.01 then look.Unit else Vector3.zAxis
-	local angle = math.rad(rng:NextNumber(25, 40)) * (if rng:NextNumber() < 0.5 then -1 else 1)
-	local dir = CFrame.Angles(0, angle, 0):VectorToWorldSpace(look)
-	local dist = rng:NextNumber(22, 38)
-	local params = RaycastParams.new()
-	params.FilterDescendantsInstances = { player.Character :: Model, spots }
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	local wall = workspace:Raycast(root.Position, dir * dist, params)
-	if wall then
-		dist = math.max(8, (wall.Position - root.Position).Magnitude - 3)
-	end
-	local base = root.Position + dir * dist
-	local floor = workspace:Raycast(base + Vector3.new(0, 4, 0), Vector3.new(0, -20, 0), params)
-	local ground = if floor then floor.Position else base - Vector3.new(0, 3, 0)
-	local part = Instance.new("Part")
-	part.Anchored = true
-	part.CanCollide = false
-	part.CanQuery = false
-	part.CanTouch = false
-	part.Transparency = 1
-	part.Size = Vector3.new(1, 1, 1)
-	part.Position = ground + Vector3.new(0, 4, 0)
-	part.Parent = spots
-	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromScale(4, 8)
-	bb.LightInfluence = 0
-	bb.AlwaysOnTop = false
-	bb.Parent = part
-	local img = Instance.new("ImageLabel")
-	img.BackgroundTransparency = 1
-	img.Size = UDim2.fromScale(1, 1)
-	img.Image = S.SilhouetteImage
-	img.ImageColor3 = Color3.new(0, 0, 0)
-	img.ImageTransparency = 0.15
-	img.Parent = bb
-	silhouette = { part = part, gui = bb, image = img, born = os.clock(), fading = false }
-end
-
 local function hallucinate()
 	local roll = rng:NextNumber()
-	if roll < 0.4 then
-		spawnSilhouette()
-	elseif roll < 0.65 then
+	if roll >= 0.4 and roll < 0.65 then
 		soundAt(S.Sounds.Steps, behind(rng:NextNumber(10, 18)), 0.7)
-	elseif roll < 0.85 then
+	elseif roll >= 0.65 and roll < 0.85 then
 		soundAt(S.Sounds.Knock, behind(rng:NextNumber(30, 50)), 0.8)
-	else
-		soundAt(S.Sounds.Whisper, behind(4), 0.5)
 	end
 end
 
@@ -198,27 +145,4 @@ RunService.RenderStepped:Connect(function(dt)
 	grade.TintColor = Color3.new(1 + shift, 1 - math.abs(shift) * 0.5, 1 - shift)
 	grade.Saturation = -0.35 * strength
 	grade.Contrast = 0.1 * strength
-
-	-- Silueta: se disipa si la alumbras, te acercas o pasa su tiempo.
-	local sil = silhouette
-	if sil then
-		local root = rootOf()
-		local camera = workspace.CurrentCamera
-		local age = now - sil.born
-		local toIt = if root then sil.part.Position - root.Position else Vector3.zero
-		local lit = false
-		if camera and player:GetAttribute("LampOn") == true and toIt.Magnitude > 0 then
-			lit = camera.CFrame.LookVector:Dot(toIt.Unit) > math.cos(math.rad(Config.LampAngle * 0.6))
-		end
-		if not sil.fading and (lit or toIt.Magnitude < 12 or age > S.SilhouetteSeconds or not inLevel()) then
-			sil.fading = true
-		end
-		if sil.fading then
-			sil.image.ImageTransparency += dt * 2.5
-			if sil.image.ImageTransparency >= 1 then
-				sil.part:Destroy()
-				silhouette = nil
-			end
-		end
-	end
 end)

@@ -21,62 +21,6 @@
           <float name="Volume">0.4</float>
         </Properties>
       </Item>
-      <Item class="Sound" referent="4">
-        <Properties>
-          <string name="Name">Criatura_Rugido</string>
-          <bool name="Looped">false</bool>
-          <float name="xmlRead_MaxDistance_3">90</float>
-          <float name="EmitterSize">8</float>
-          <token name="RollOffMode">3</token>
-          <Ref name="SoundGroup">3</Ref>
-          <Content name="AudioContent">
-            <uri>rbxassetid://83829582530995</uri>
-          </Content>
-          <float name="Volume">0.55</float>
-        </Properties>
-      </Item>
-      <Item class="Sound" referent="5">
-        <Properties>
-          <string name="Name">Criatura_Alerta</string>
-          <bool name="Looped">false</bool>
-          <float name="xmlRead_MaxDistance_3">90</float>
-          <float name="EmitterSize">8</float>
-          <token name="RollOffMode">3</token>
-          <Ref name="SoundGroup">3</Ref>
-          <Content name="AudioContent">
-            <uri>rbxassetid://90891776697684</uri>
-          </Content>
-          <float name="Volume">0.45</float>
-        </Properties>
-      </Item>
-      <Item class="Sound" referent="6">
-        <Properties>
-          <string name="Name">Criatura_Screamer</string>
-          <bool name="Looped">false</bool>
-          <float name="xmlRead_MaxDistance_3">90</float>
-          <float name="EmitterSize">8</float>
-          <token name="RollOffMode">3</token>
-          <Ref name="SoundGroup">7</Ref>
-          <Content name="AudioContent">
-            <uri>rbxassetid://132717434939728</uri>
-          </Content>
-          <float name="Volume">0.6</float>
-        </Properties>
-      </Item>
-      <Item class="Sound" referent="8">
-        <Properties>
-          <string name="Name">Criatura_Susurro</string>
-          <bool name="Looped">false</bool>
-          <float name="xmlRead_MaxDistance_3">90</float>
-          <float name="EmitterSize">8</float>
-          <token name="RollOffMode">3</token>
-          <Ref name="SoundGroup">3</Ref>
-          <Content name="AudioContent">
-            <uri>rbxassetid://116988699989352</uri>
-          </Content>
-          <float name="Volume">0.2</float>
-        </Properties>
-      </Item>
       <Item class="Sound" referent="10">
         <Properties>
           <string name="Name">Ambiente_Instalacion</string>
@@ -288,20 +232,6 @@
             <uri>rbxassetid://135975888586873</uri>
           </Content>
           <float name="Volume">0.22</float>
-        </Properties>
-      </Item>
-      <Item class="Sound" referent="29">
-        <Properties>
-          <string name="Name">Persecucion_Frenetica</string>
-          <bool name="Looped">true</bool>
-          <float name="xmlRead_MaxDistance_3">90</float>
-          <float name="EmitterSize">8</float>
-          <token name="RollOffMode">3</token>
-          <Ref name="SoundGroup">25</Ref>
-          <Content name="AudioContent">
-            <uri>rbxassetid://88275367596456</uri>
-          </Content>
-          <float name="Volume">0.32</float>
         </Properties>
       </Item>
     </Item>

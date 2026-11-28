@@ -1,11 +1,5 @@
 --!strict
--- Impacto y temblor de cámara para dar suspenso (Config.CameraFx).
---   * Impacto: cuando un enemigo te golpea (remoto PlayerHit) la cámara se sacude con fuerza un instante, hay un destello rojo y suena
---     Config.Sfx.Impact si existe un sonido con ese nombre.
---   * Tensión: temblor leve y continuo que sube cuanto más cerca está un enemigo que te persigue (o rastrea / merodea muy cerca), y un
---     pulso cuando empieza su zarpazo (Windup), tu aviso para esquivar.
--- Solo gira la cámara unos grados (no mueve su posición ni toca el FOV) después de que el script de cámara de Roblox la coloque.
-local CollectionService = game:GetService("CollectionService")
+-- Sacudida y destello al recibir daño (Config.CameraFx).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -53,41 +47,6 @@ playerHit.OnClientEvent:Connect(function(damage: unknown)
 	Sfx.Play(Config.Sfx.Impact)
 end)
 
--- ===== Tensión por enemigos cercanos =====
-local lastState: { [Instance]: string } = {}
-local tension = 0 -- 0..1 suavizado
-
-local function threatNow(): number
-	local best = 0
-	for _, model in CollectionService:GetTagged("ProcCreature") do
-		if model:IsA("Model") and model:IsDescendantOf(workspace) then
-			local state = model:GetAttribute("Estado")
-			if type(state) == "string" and state ~= "Hidden" then
-				local distance = (model:GetPivot().Position - (workspace.CurrentCamera :: Camera).CFrame.Position).Magnitude
-				-- pulso al empezar su zarpazo
-				if state == "Windup" and lastState[model] ~= "Windup" and distance < C.TensionRange then
-					addShake(C.WindupPulseAngle, C.WindupPulseSeconds, 30)
-				end
-				lastState[model] = state
-				local weight = 0
-				local range = C.TensionRange
-				if state == "Chase" or state == "Windup" or state == "Lunge" or state == "Recover" then
-					weight = 1
-				elseif state == "Search" or state == "Investigate" then
-					weight = C.SearchWeight
-				elseif state == "Patrol" then
-					weight, range = C.PatrolWeight, C.PatrolRange
-				end
-				if weight > 0 and distance < range then
-					local proximity = 1 - distance / range
-					best = math.max(best, weight * proximity * proximity)
-				end
-			end
-		end
-	end
-	return best
-end
-
 -- ===== Aplicar sobre la cámara =====
 RunService:BindToRenderStep("CameraFx", Enum.RenderPriority.Camera.Value + 3, function(dt)
 	local now = os.clock()
@@ -105,17 +64,6 @@ RunService:BindToRenderStep("CameraFx", Enum.RenderPriority.Camera.Value + 3, fu
 			ry += math.noise(s.seed, t, 1) * 2 * s.angle * envelope
 			rz += math.noise(0, s.seed, t) * 2 * s.angle * envelope * 0.6
 		end
-	end
-
-	local inRun = player:GetAttribute("InRun") == true
-	local target = if inRun then threatNow() else 0
-	tension += (target - tension) * math.min(1, dt * C.TensionSmoothing)
-	if tension > 0.002 then
-		local t = now * C.TensionFrequency
-		local angle = C.TensionAngle * tension
-		rx += math.noise(t, 11.1, 0) * 2 * angle
-		ry += math.noise(22.2, t, 0) * 2 * angle
-		rz += math.noise(0, 33.3, t) * 2 * angle * 0.5
 	end
 
 	local camera = workspace.CurrentCamera -- se resuelve cada cuadro: Roblox puede recrearla

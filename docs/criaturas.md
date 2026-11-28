@@ -1,5 +1,7 @@
 # Criaturas y guía de creación (Backrooms Coop)
 
+> **Histórico (2026-11-28).** El prototipo 2.5D y su implementación se retiraron. La dirección vigente de enemigos y oleadas está en el [GDD](../game_designs/GDD.md). Los archivos retirados se pueden consultar en Git hasta el commit `92c2faa`.
+
 > **Estado:** Aprobado para prototipo y pruebas en `Level_1` (2026-11-26).
 > **Referencias:** [GDD](../game_designs/GDD.md) · [Manifiesto de modelos](../creation_models.md) · [Plan (T05)](plan.md) · [Directivas de Codex](../Docs/CODEX.md)
 

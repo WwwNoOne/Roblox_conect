@@ -10,7 +10,7 @@ Implementa el bucle de la revisión del GDD del 28/11/2026: el avance depende de
 * **Alerta:** al completar la energía requerida, aviso «¡ALERTA!…» y las luces encendidas laten en rojo hasta que el ascensor baja. `Runs.AlertStarted` queda listo para que las criaturas pasen a búsqueda activa cuando vuelvan.
 * **Evacuación:** cualquier vivo dentro del ascensor baja en cuanto hay energía, sin cuenta atrás. Quien siga fuera sube a bordo (`Config.Run.BoardStragglers`), provisional hasta el rescate. En el último nivel (Level_5), evacuar gana la partida (`Evacuated`). Se retiró la baliza (`BeaconService`).
 * **Reloj:** 10 min por piso. Al llegar a 0 se pierde la partida (`TimeUp`), decisión del 28/11/2026.
-* **Criaturas desactivadas:** `Config.Monster.Enabled = false` (no aparecen ni se construye la navegación). Ponerlo a `true` las devuelve.
+* **Criaturas 2.5D retiradas (2026-11-28).** El nuevo combate y las oleadas se especifican en el [GDD](../game_designs/GDD.md).
 
 ## Inventario rápido y linterna (28/11/2026)
 * `Config.Inventory`: 4 ranuras. La **linterna ocupa la ranura 1** desde el principio. Las demás quedan vacías para las utilidades, que siguen por decidir en el GDD.
