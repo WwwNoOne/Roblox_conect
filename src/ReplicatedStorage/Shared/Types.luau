@@ -21,7 +21,8 @@ export type SafeOpen = { label: string, numbers: number, steps: number, step: nu
 export type DoorOpen = { label: string, lights: { boolean }, presses: number, budget: number, lockedUntil: number }
 
 -- Level = explorando (puerta abierta); Stopover = en la Parada (puerta cerrada); Descending = viaje sellado.
-export type ShopItem = { id: string, name: string, level: number, maxLevel: number, price: number? }
+-- kind "Upgrade": mejora del equipo (level/maxLevel); "Consumable": va al inventario de quien compra.
+export type ShopItem = { id: string, kind: string, name: string, level: number, maxLevel: number, price: number? }
 export type ShopState = { money: number, items: { ShopItem } }
 
 export type RunState = "Lobby" | "Descending" | "Level" | "Stopover" | "Won" | "Lost"

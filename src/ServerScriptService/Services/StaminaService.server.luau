@@ -114,8 +114,18 @@ while true do
 	local now = os.clock()
 	for player, s in states do
 		do
+			-- Adrenalina (InventoryService): StaminaRefill llena la barra; FreeSprintUntil (os.clock) corre sin gastar.
+			if player:GetAttribute("StaminaRefill") == true then
+				player:SetAttribute("StaminaRefill", nil)
+				s.stamina = P.StaminaMax
+				s.exhausted = false
+			end
+			local freeUntil = player:GetAttribute("FreeSprintUntil")
+			local free = type(freeUntil) == "number" and now < freeUntil
 			local running = s.wants and not s.exhausted and canSprint(player)
-			if running then
+			if running and free then
+				s.lastSprintAt = now
+			elseif running then
 				s.stamina = math.max(0, s.stamina - P.DrainPerSecond * dt)
 				s.lastSprintAt = now
 				if s.stamina <= 0 then

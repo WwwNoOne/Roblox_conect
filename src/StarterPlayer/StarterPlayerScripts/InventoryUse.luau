@@ -1,10 +1,9 @@
 --!strict
--- Usar la ranura n del inventario rápido (atributo Inventory del Player, lo valida el servidor). Lo llaman el teclado (1..Slots) y
--- el toque en la ranura (SurvivalHud). Linterna: enciende o apaga (igual que F).
+-- Acciones del inventario rápido (las valida InventoryService). Las llaman SurvivalHud (teclas 1..N, clic, G y toque en la ranura).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local toggleLamp = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("ToggleLamp") :: RemoteEvent
+local inventoryAction = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("InventoryAction") :: RemoteFunction
 local player = Players.LocalPlayer
 
 local InventoryUse = {}
@@ -14,12 +13,32 @@ function InventoryUse.Items(): { string }
 	return if type(raw) == "string" then string.split(raw, ",") else {}
 end
 
-function InventoryUse.Use(slot: number)
-	local id = InventoryUse.Items()[slot]
-	if id == "Linterna" then
-		toggleLamp:FireServer()
-	end
-	-- Resto de utilidades: por definir en el GDD.
+function InventoryUse.Held(): number
+	local s = player:GetAttribute("HeldSlot")
+	return if type(s) == "number" then s else 0
+end
+
+local function call(action: string, arg: any)
+	task.spawn(function()
+		local r = inventoryAction:InvokeServer(action, arg)
+		if r and not r.ok and r.err then
+			player:SetAttribute("InventoryError", r.err .. "|" .. tostring(os.clock()))
+		end
+	end)
+end
+
+-- Selecciona la ranura; volver a elegir la misma deja las manos vacías.
+function InventoryUse.Select(slot: number)
+	call("Select", if InventoryUse.Held() == slot then 0 else slot)
+end
+
+function InventoryUse.Use()
+	local camera = workspace.CurrentCamera
+	call("Use", if camera then camera.CFrame.LookVector else nil)
+end
+
+function InventoryUse.Drop()
+	call("Drop", nil)
 end
 
 return InventoryUse

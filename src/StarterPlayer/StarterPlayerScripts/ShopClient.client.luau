@@ -1,5 +1,5 @@
 --!strict
--- Panel de tienda del ascensor (provisional; la UI final es de Codex).
+-- Panel de tienda del ascensor (provisional; la UI final es de Codex). Consumibles (van a tu inventario) y mejoras del equipo.
 -- Teclado: 1, 2, 3... activan los botones por orden y X cierra (en PC, además, el panel libera el cursor: FirstPersonClient).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -20,7 +20,8 @@ gui.Parent = player:WaitForChild("PlayerGui")
 local frame = Instance.new("Frame")
 frame.AnchorPoint = Vector2.new(0.5, 0.5)
 frame.Position = UDim2.fromScale(0.5, 0.5)
-frame.Size = UDim2.fromOffset(340, 300)
+frame.Size = UDim2.fromOffset(380, 0)
+frame.AutomaticSize = Enum.AutomaticSize.Y
 frame.BackgroundColor3 = Color3.fromRGB(10, 30, 50)
 frame.BackgroundTransparency = 0.1
 frame.Parent = gui
@@ -29,7 +30,7 @@ local layout = Instance.new("UIListLayout")
 layout.Padding = UDim.new(0, 6)
 layout.Parent = frame
 local pad = Instance.new("UIPadding")
-pad.PaddingTop, pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 10), UDim.new(0, 10), UDim.new(0, 10)
+pad.PaddingTop, pad.PaddingLeft, pad.PaddingRight, pad.PaddingBottom = UDim.new(0, 10), UDim.new(0, 10), UDim.new(0, 10), UDim.new(0, 10)
 pad.Parent = frame
 
 local function label(text: string): TextLabel
@@ -77,9 +78,14 @@ local function render(state: Types.ShopState)
 	end
 	label(string.format("Fondo común: $%d", state.money))
 	for _, item in state.items do
-		local text = if item.price
-			then string.format("%s  Nv %d/%d  ($%d)", item.name, item.level, item.maxLevel, item.price)
-			else string.format("%s  Nv %d/%d  (MAX)", item.name, item.level, item.maxLevel)
+		local text
+		if item.kind == "Consumable" then
+			text = string.format("%s  ($%d)", item.name, item.price or 0)
+		elseif item.price then
+			text = string.format("Mejora: %s  Nv %d/%d  ($%d)", item.name, item.level, item.maxLevel, item.price)
+		else
+			text = string.format("Mejora: %s  Nv %d/%d  (MAX)", item.name, item.level, item.maxLevel)
+		end
 		button(text, function()
 			local r = requestPurchase:InvokeServer(item.id)
 			if r and r.state then
@@ -103,6 +109,10 @@ local DIGITS = {
 	[Enum.KeyCode.Three] = 3,
 	[Enum.KeyCode.Four] = 4,
 	[Enum.KeyCode.Five] = 5,
+	[Enum.KeyCode.Six] = 6,
+	[Enum.KeyCode.Seven] = 7,
+	[Enum.KeyCode.Eight] = 8,
+	[Enum.KeyCode.Nine] = 9,
 }
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or not gui.Enabled then

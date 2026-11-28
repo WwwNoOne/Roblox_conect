@@ -18,6 +18,7 @@ local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
+local Sanity = require(script.Parent:WaitForChild("Sanity"))
 local Assets = require(script.Parent:WaitForChild("Assets"))
 local LevelState = require(script.Parent:WaitForChild("LevelState"))
 local MapNav = require(script.Parent:WaitForChild("MapNav"))
@@ -962,6 +963,7 @@ local function stepStalker(m: Monster, dt: number, now: number)
 			local dotLimit = if entry.player:GetAttribute("LampOn") == true then m.k.StalkLookDot - 0.08 else m.k.StalkLookDot
 			if ed <= m.k.StalkMaxDist * 1.15 and hasLineOfSight(m, entry.root) and isPlayerLookingAt(entry.player, entry.root, m.pos, dotLimit) then
 				lookedAt = true
+				Sanity.Add(entry.player, -Config.Sanity.StareDrain * dt) -- mirar fijamente al Acosador desgasta la cordura
 				break
 			end
 		end
@@ -1030,6 +1032,7 @@ local function pickAmbushSpot(m: Monster): MapNav.AmbushSpot?
 end
 
 local function triggerScreamer(m: Monster, player: Player)
+	Sanity.Add(player, -Config.Sanity.ScreamerLoss)
 	creatureScreamer:FireClient(player, {
 		image = m.k.ScreamerImage or m.k.BodyImage or "",
 		cols = m.k.ScreamerCols or 4,

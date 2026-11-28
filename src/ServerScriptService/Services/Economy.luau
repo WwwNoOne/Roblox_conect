@@ -1,14 +1,17 @@
 --!strict
--- Tienda de la Parada con el fondo común. Todo ocurre en el servidor, sin yields,
--- así que cada operación es atómica frente a solicitudes simultáneas.
+-- Tienda de la Parada con el fondo común (GDD §3 «Economía de partida»). Mejoras del equipo (Config.Economy.Shop) y consumibles
+-- (Config.Inventory.Items con Price, van al inventario de quien compra). Todo en el servidor, sin yields: cada operación es
+-- atómica frente a solicitudes simultáneas.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
+local Inventory = require(script.Parent:WaitForChild("Inventory"))
 
-export type Result = { ok: boolean, err: string?, earned: number?, state: Types.ShopState? }
+export type Result = { ok: boolean, err: string?, state: Types.ShopState? }
 
 local Economy = {}
 
@@ -23,23 +26,44 @@ function Economy.ShopState(player: Player): Types.ShopState?
 		return nil
 	end
 	local items: { Types.ShopItem } = {}
+	local upgrades: { Types.ShopItem } = {}
 	for id, def in Config.Economy.Shop :: any do
 		local level = run.upgrades[id] or 0
-		table.insert(items, {
-			id = id,
-			name = def.Name,
-			level = level,
-			maxLevel = #def.Prices,
-			price = def.Prices[level + 1],
-		})
+		table.insert(upgrades, { id = id, kind = "Upgrade", name = def.Name, level = level, maxLevel = #def.Prices, price = def.Prices[level + 1], order = def.Order } :: any)
 	end
-	table.sort(items, function(a, b)
-		return a.id < b.id
+	table.sort(upgrades, function(a: any, b: any)
+		return (a.order or 99) < (b.order or 99)
 	end)
-	return {
-		money = run.money,
-		items = items,
-	}
+	local consumables: { Types.ShopItem } = {}
+	for id, def in Config.Inventory.Items :: any do
+		if def.Price then
+			table.insert(consumables, { id = id, kind = "Consumable", name = def.Name, level = 0, maxLevel = 0, price = def.Price })
+		end
+	end
+	table.sort(consumables, function(a, b)
+		return (a.price or 0) < (b.price or 0)
+	end)
+	for _, it in consumables do
+		table.insert(items, it)
+	end
+	for _, it in upgrades do
+		table.insert(items, it)
+	end
+	return { money = run.money, items = items }
+end
+
+-- Aplica una mejora a toda la tripulación.
+local function applyUpgrade(run: Runs.Run, id: string, level: number)
+	for _, userId in run.members do
+		local p = Players:GetPlayerByUserId(userId)
+		if p then
+			if id == "Slot" then
+				Inventory.SetCapacity(p, Config.Inventory.Slots + level)
+			elseif id == "Lamp" then
+				p:SetAttribute("Up_Lamp", level) -- LampClient
+			end
+		end
+	end
 end
 
 function Economy.Buy(player: Player, itemId: unknown): Result
@@ -47,11 +71,22 @@ function Economy.Buy(player: Player, itemId: unknown): Result
 	if not run or run.ended or run.state ~= "Stopover" then
 		return { ok = false, err = "NOT_AT_PARADA" }
 	end
-	if not aliveInside(player) then
+	if not aliveInside(player) or type(itemId) ~= "string" then
 		return { ok = false, err = "NOT_INSIDE" }
 	end
-	local def = if type(itemId) == "string" then (Config.Economy.Shop :: any)[itemId] else nil
-	if not def or type(itemId) ~= "string" then
+	local consumable = (Config.Inventory.Items :: any)[itemId]
+	if consumable and consumable.Price then
+		if run.money < consumable.Price then
+			return { ok = false, err = "NOT_ENOUGH_MONEY" }
+		end
+		if not Inventory.Add(player, itemId) then
+			return { ok = false, err = "INVENTORY_FULL" }
+		end
+		run.money -= consumable.Price
+		return { ok = true, state = Economy.ShopState(player) }
+	end
+	local def = (Config.Economy.Shop :: any)[itemId]
+	if not def then
 		return { ok = false, err = "UNKNOWN_ITEM" }
 	end
 	local level = run.upgrades[itemId] or 0
@@ -64,6 +99,7 @@ function Economy.Buy(player: Player, itemId: unknown): Result
 	end
 	run.money -= price
 	run.upgrades[itemId] = level + 1
+	applyUpgrade(run, itemId, level + 1)
 	return { ok = true, state = Economy.ShopState(player) }
 end
 

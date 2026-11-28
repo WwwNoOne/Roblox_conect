@@ -10,8 +10,11 @@ local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
-local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local PowerShared = require(Shared:WaitForChild("PowerShared"))
 local P = Config.Power
+local positionOf = PowerShared.LightPosition
 
 local grid = ReplicatedStorage:WaitForChild("PowerGrid", 60)
 local maps = workspace:WaitForChild("Maps", 60)
@@ -41,22 +44,6 @@ type Sector = { name: string, pos: Vector3, powered: boolean }
 local entries: { [Light]: Entry } = {}
 local sectors: { Sector } = {}
 local OFF_COLOR = Color3.fromRGB(40, 40, 38)
-
--- Hash estable por posición: todos los clientes eligen las mismas luces como circuito principal.
-local function hash(v: Vector3, salt: number): number
-	local x = math.sin(v.X * 12.9898 + v.Y * 37.719 + v.Z * 78.233 + salt) * 43758.5453
-	return x - math.floor(x)
-end
-
-local function positionOf(light: Light): Vector3?
-	local parent = light.Parent
-	if parent and parent:IsA("BasePart") then
-		return parent.Position
-	elseif parent and parent:IsA("Attachment") then
-		return parent.WorldPosition
-	end
-	return nil
-end
 
 local function isManaged(light: Light): boolean
 	local node: Instance? = light.Parent
@@ -94,8 +81,8 @@ local function track(inst: Instance)
 		light = inst,
 		base = inst.Brightness,
 		color = inst.Color,
-		main = hash(pos, 0) < P.MainCircuitFraction,
-		flicker = hash(pos, 1.7) < P.FlickerChance,
+		main = PowerShared.IsMain(pos),
+		flicker = PowerShared.Flickers(pos),
 		managed = isManaged(inst),
 		part = neon,
 		partColor = if neon then neon.Color else nil,

@@ -2,6 +2,7 @@
 -- Constantes compartidas (ver game_designs/GDD.md).
 -- Mejoras de la tienda (precios por nivel). Valores de prueba aprobados, no están en el GDD.
 local Upgrades = table.freeze({
+	Slot = table.freeze({ Name = "Ranura extra", Order = 1, Prices = { 120 } }), -- +1 ranura a cada miembro
 	Lamp = table.freeze({
 		Name = "Luz potente",
 		Order = 2,
@@ -402,7 +403,7 @@ local Objectives = table.freeze({
 		ProbesPerSecond = 14, -- límite de consultas del dial (cada número que se pasa)
 		LockoutSeconds = 2.5, -- bloqueo tras fijar un número incorrecto
 		NoiseRadius = 50,
-		Coins = 60, -- monedas al fondo común al abrirla (provisional hasta las monedas y suministros de la fase 2 del GDD)
+		Coins = 40, -- monedas al fondo común al abrirla; además deja un suministro (Config.Loot.SafeSupplyPool)
 		OpenSeconds = 1.6, -- duración de la animación de la puerta
 		HoldSeconds = 0.3,
 	}),
@@ -454,13 +455,79 @@ local Power = table.freeze({
 	AlertNotice = "¡ALERTA! Energía restablecida: vuelvan al ascensor",
 })
 
--- Inventario rápido (GDD §3; InventoryService + SurvivalHud). Ranuras por jugador, se usan con 1..Slots o tocando la ranura.
--- La linterna ocupa una ranura desde el principio; las demás quedan para las utilidades (por decidir en el GDD).
+-- Inventario rápido (GDD §3; Inventory + InventoryService + SurvivalHud). Las teclas 1..N SELECCIONAN la ranura: el objeto pasa a la
+-- mano (modelo GameAssets/Items/<Model>, o una pieza de color si no hay modelo). Clic izquierdo (o tocar la ranura ya elegida en
+-- móvil) USA el objeto; G lo suelta. F enciende/apaga la linterna (la pone en la mano). La linterna solo alumbra en la mano.
+-- Objetos y efectos: tabla de «Inventario rápido» del GDD (valores iniciales de balance; la lista de utilidades sigue en decisión).
 local Inventory = table.freeze({
 	Slots = 4, -- GDD: 3-4, capacidad base por definir
+	MaxSlots = 5, -- con la mejora «Ranura extra» de la Parada
 	StartItems = { "Linterna" }, -- en orden de ranura
+	UseCooldown = 0.4,
+	DropDistance = 3, -- studs delante del jugador
+	PickupDistance = 8, -- ProximityPrompt de los objetos en el suelo
 	Items = table.freeze({
-		Linterna = table.freeze({ Name = "Linterna", Code = "LUZ" }), -- Code: texto de la ranura si no hay icono
+		Linterna = table.freeze({ Name = "Linterna", Code = "LUZ", Model = "Linterna", Droppable = false }),
+		Pastillas = table.freeze({
+			Name = "Pastillas estabilizadoras", Code = "PST", Price = 60, Color = Color3.fromRGB(120, 200, 230),
+			SanityRestore = 50, ShieldSeconds = 45, -- recupera 50 % y bloquea la pérdida 45 s
+		}),
+		Botiquin = table.freeze({
+			Name = "Botiquín", Code = "MED", Price = 80, Color = Color3.fromRGB(220, 60, 50),
+			HealFraction = 0.6, UseSeconds = 3, NoiseRadius = 25, -- 3 s de aplicación con ruido leve
+		}),
+		Bateria = table.freeze({ Name = "Batería de repuesto", Code = "BAT", Price = 40, Color = Color3.fromRGB(230, 200, 60) }),
+		Adrenalina = table.freeze({
+			Name = "Adrenalina", Code = "ADR", Price = 70, Color = Color3.fromRGB(240, 140, 40),
+			FreeSprintSeconds = 8, SanityCost = 15, -- estamina al 100 %, 8 s sin consumo y -15 % de cordura al terminar
+		}),
+		Senuelo = table.freeze({
+			Name = "Señuelo sonoro", Code = "SEÑ", Price = 50, Color = Color3.fromRGB(150, 230, 120),
+			Seconds = 10, NoiseRadius = 90, NoiseEvery = 1, ThrowSpeed = 55, -- arrojadizo: ruido durante 10 s
+		}),
+	}),
+	HeldPose = table.freeze({ Raise = 80, PitchFollow = 0.6, Inward = 12 }), -- grados del brazo derecho con un objeto en la mano
+})
+
+-- Batería de la linterna (LampService): se gasta con la luz encendida; a 0 se apaga sola. La Batería de repuesto la llena.
+local LampBattery = table.freeze({
+	Seconds = 240, -- segundos de luz con la batería llena
+	LowFraction = 0.2, -- por debajo, la ranura avisa en rojo
+})
+
+-- Monedas liminales y suministros del mapa (LootService). Aparecen en los TreasureSpawn del mapa (provisional: el GDD aún no decide si
+-- se reutilizan). Las monedas se recogen al pasar cerca y van al fondo común; los suministros se recogen con E (ocupan ranura).
+local Loot = table.freeze({
+	CoinCount = 18,
+	CoinValue = { 5, 15 },
+	CoinRadius = 4.5, -- distancia de recogida automática
+	SupplyCount = 4,
+	SupplyPool = { "Bateria", "Bateria", "Pastillas", "Botiquin" },
+	SafeSupplyPool = { "Pastillas", "Botiquin", "Senuelo" }, -- una caja fuerte da monedas y uno de estos
+})
+
+-- Cordura (SanityService + SanityFx). Independiente de la vida; por sí sola no mata. Valores de prueba (GDD: ritmos por definir).
+local Sanity = table.freeze({
+	Max = 100,
+	DarkDrain = 1.0, -- /s en oscuridad total con la linterna apagada (sector sin energía y sin luz tenue cerca)
+	DimLightRadius = 18, -- una luz tenue de circuito principal a esta distancia ya no es oscuridad total
+	ElevatorRegen = 1.5, -- /s dentro del ascensor
+	WitnessLoss = 20, -- ver morir a un aliado
+	WitnessRange = 70,
+	ScreamerLoss = 15,
+	StareDrain = 4, -- /s mirando fijamente al Acosador
+	Threshold = 40, -- por debajo: alucinaciones, respiración agitada y efectos de pantalla
+	BreathEvery = { 7, 13 }, -- segundos entre respiraciones agitadas (ruido real)
+	BreathNoiseRadius = 22,
+	HallucinationEvery = { 9, 20 }, -- segundos entre siluetas, pasos falsos o golpes (solo locales)
+	SilhouetteImage = "rbxassetid://72237757733107", -- silueta 2.5D (cuerpo del Acosador teñido de negro)
+	SilhouetteSeconds = 7, -- se disipa sola; antes si la alumbras o te acercas
+	-- Sonidos (prefijos de Workspace.sonidos, ver Shared/Sfx). Provisionales hasta audio propio (Codex).
+	Sounds = table.freeze({
+		Breath = "Heartbeat", -- respiración agitada (el ruido real lo emite el servidor)
+		Whisper = "Criatura_Susurro",
+		Knock = "sonido_spontaneo_variante1",
+		Steps = "sonido_spontaneo",
 	}),
 })
 
@@ -470,8 +537,8 @@ local Economy = table.freeze({
 	-- retiraron el 2026-11-28. DefaultGlyph: icono por defecto de una ranura.
 	DefaultGlyph = "gauge",
 	StationUseDistance = 14, -- studs máx. a la estación (validación de remotos)
-	-- TODO(GDD): mejoras de la tienda por definir (hoy solo la linterna).
-	Shop = table.freeze({ Lamp = Upgrades.Lamp }),
+	-- Mejoras del equipo (toda la tripulación). Los consumibles se venden según Inventory.Items[*].Price.
+	Shop = table.freeze({ Lamp = Upgrades.Lamp, Slot = Upgrades.Slot }),
 })
 
 -- Sprint (SprintClient + StaminaService + MovementClient): mantener Shift (botón "Correr" en táctil) para correr gastando estamina.
@@ -801,6 +868,9 @@ return table.freeze({
 	Objectives = Objectives,
 	Power = Power,
 	Inventory = Inventory,
+	LampBattery = LampBattery,
+	Loot = Loot,
+	Sanity = Sanity,
 	Hiding = Hiding,
 	LevelAtmosphere = LevelAtmosphere,
 	Monster = Monster,

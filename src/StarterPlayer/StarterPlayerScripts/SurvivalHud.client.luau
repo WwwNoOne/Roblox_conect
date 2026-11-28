@@ -111,6 +111,15 @@ local staminaLabel = text({ Text = "ESTAMINA", TextSize = 12, TextColor3 = DIM, 
 local _staminaTrack, staminaGhost, staminaFill = bar(staminaPanel, -8, 5, AMBER)
 staminaGhost.BackgroundTransparency = 1
 
+-- ===== Cordura (atributo Sanity, servidor) =====
+local VIOLET = Color3.fromRGB(170, 140, 230)
+local sanityPanel = panel({ Name = "Cordura", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 28, 1, -134), Size = UDim2.fromOffset(320, 34), Visible = false }, gui)
+scaleOf(sanityPanel)
+local sanityLabel = text({ Text = "CORDURA", TextSize = 12, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 3), Size = UDim2.fromOffset(240, 14) }, sanityPanel)
+local _sanityTrack, sanityGhost, sanityFill = bar(sanityPanel, -8, 5, VIOLET)
+sanityGhost.BackgroundTransparency = 1
+local sanityShown = 1
+
 -- ===== Ranuras =====
 local slotsHolder = new("Frame", { Name = "Ranuras", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -28), Size = UDim2.fromOffset(280, 88), BackgroundTransparency = 1, Visible = false }, gui)
 scaleOf(slotsHolder)
@@ -119,7 +128,7 @@ local weightLabel = text({ Text = "", TextSize = 12, TextColor3 = AMBER, TextXAl
 local slotRow = new("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromOffset(280, 64), BackgroundTransparency = 1 }, slotsHolder)
 new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, slotRow)
 
-type Slot = { frame: Frame, stroke: UIStroke, icon: ImageLabel, code: TextLabel, pop: UIScale, occupied: boolean }
+type Slot = { frame: Frame, stroke: UIStroke, icon: ImageLabel, code: TextLabel, pop: UIScale, occupied: boolean, battery: Frame, batteryFill: Frame }
 local slots: { Slot } = {}
 
 local function makeSlot(i: number): Slot
@@ -128,12 +137,19 @@ local function makeSlot(i: number): Slot
 	text({ Text = tostring(i), TextSize = 10, TextColor3 = DIM, Position = UDim2.fromOffset(5, 3), Size = UDim2.fromOffset(10, 12), TextXAlignment = Enum.TextXAlignment.Left }, f)
 	local icon = new("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.55), Size = UDim2.fromOffset(38, 38), BackgroundTransparency = 1, Visible = false, ScaleType = Enum.ScaleType.Fit }, f)
 	local code = text({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.55), Size = UDim2.fromScale(1, 0.5), TextSize = 14, FontFace = MONO_BOLD, TextColor3 = AMBER, Text = "" }, f)
-	-- Tocar la ranura la usa (móvil o cursor libre con Alt).
+	-- Tocar la ranura la selecciona; tocar la ya seleccionada la usa (móvil o cursor libre con Alt).
 	local hit = new("TextButton", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 5 }, f)
 	hit.Activated:Connect(function()
-		InventoryUse.Use(i)
+		if InventoryUse.Held() == i then
+			InventoryUse.Use()
+		else
+			InventoryUse.Select(i)
+		end
 	end)
-	return { frame = f, stroke = stroke, icon = icon, code = code, pop = new("UIScale", {}, f), occupied = false }
+	-- Batería (solo en la ranura de la linterna).
+	local battery = new("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -5), Size = UDim2.new(1, -14, 0, 4), BackgroundColor3 = INK, BorderSizePixel = 0, Visible = false }, f)
+	local batteryFill = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = AMBER, BorderSizePixel = 0 }, battery)
+	return { frame = f, stroke = stroke, icon = icon, code = code, pop = new("UIScale", {}, f), occupied = false, battery = battery, batteryFill = batteryFill }
 end
 
 -- ===== Energía (generadores del nivel; hasta completarla el ascensor no baja) =====
@@ -232,13 +248,15 @@ local function refreshSlots()
 	local capacity = player:GetAttribute("CarryCapacity")
 	local cap = if type(capacity) == "number" and capacity > 0 then capacity else 4
 	local list = InventoryUse.Items()
+	local held = InventoryUse.Held()
 	local lampOn = player:GetAttribute("LampOn") == true
 	while #slots < cap do
 		table.insert(slots, makeSlot(#slots + 1))
 	end
 	slotRow.Size = UDim2.fromOffset(cap * 64 + (cap - 1) * 8, 64)
-	slotsHolder.Size = UDim2.fromOffset(math.max(280, cap * 72), 88)
+	slotsHolder.Size = UDim2.fromOffset(math.max(320, cap * 72), 88)
 	local used = 0
+	local heldName = ""
 	for i, s in slots do
 		s.frame.Visible = i <= cap
 		local id = list[i]
@@ -251,32 +269,65 @@ local function refreshSlots()
 			TweenService:Create(s.pop, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 		end
 		s.occupied = occupied
-		local active = occupied and id == "Linterna" and lampOn
-		s.stroke.Color = if active then AMBER elseif occupied then PAPER else PAPER
-		s.stroke.Transparency = if active then 0.1 elseif occupied then 0.5 else 0.86
-		s.frame.BackgroundColor3 = if active then Color3.fromRGB(40, 33, 18) else INK
+		local selected = i == held
+		local lit = occupied and id == "Linterna" and lampOn
 		local def = if occupied then (Config.Inventory.Items :: any)[id] else nil
+		if selected and def then
+			heldName = def.Name
+		end
+		s.stroke.Color = if selected then AMBER else PAPER
+		s.stroke.Transparency = if selected then 0 elseif occupied then 0.5 else 0.86
+		s.stroke.Thickness = if selected then 2 else 1
+		s.frame.BackgroundColor3 = if lit then Color3.fromRGB(40, 33, 18) elseif selected then Color3.fromRGB(28, 26, 22) else INK
 		s.icon.Visible = false
 		s.code.Text = if def then def.Code else ""
-		s.code.TextColor3 = if active then AMBER else DIM
+		s.code.TextColor3 = if lit or selected then AMBER else DIM
+		s.battery.Visible = id == "Linterna"
 	end
-	carryLabel.Text = string.format("INVENTARIO %d/%d", used, cap)
-	weightLabel.Text = ""
+	carryLabel.Text = if heldName ~= "" then string.format("EN LA MANO · %s", string.upper(heldName)) else string.format("INVENTARIO %d/%d", used, cap)
+	weightLabel.Text = if held > 0 and list[held] ~= "" and list[held] ~= nil then "[CLIC] USAR  [G] SOLTAR" else ""
 end
 refreshSlots()
-for _, attr in { "Inventory", "CarryCapacity", "LampOn" } do
+for _, attr in { "Inventory", "CarryCapacity", "LampOn", "HeldSlot", "UsingItem" } do
 	player:GetAttributeChangedSignal(attr):Connect(refreshSlots)
 end
 
--- Teclas 1..N: solo con el ratón bloqueado (en menús y minijuegos esas teclas son de la interfaz).
+-- Teclas 1..N seleccionan la ranura; clic izquierdo usa lo que está en la mano; G lo suelta. Solo con el ratón bloqueado (en
+-- menús y minijuegos esas teclas son de la interfaz).
 local SLOT_KEYS = { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five }
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or UserInputService.MouseBehavior ~= Enum.MouseBehavior.LockCenter then
 		return
 	end
+	if player:GetAttribute("InRun") ~= true or player:GetAttribute("Hidden") == true then
+		return
+	end
 	local slot = table.find(SLOT_KEYS, input.KeyCode)
-	if slot and player:GetAttribute("InRun") == true then
-		InventoryUse.Use(slot)
+	if slot then
+		InventoryUse.Select(slot)
+	elseif input.UserInputType == Enum.UserInputType.MouseButton1 then
+		if InventoryUse.Held() > 0 then
+			InventoryUse.Use()
+		end
+	elseif input.KeyCode == Enum.KeyCode.G then
+		InventoryUse.Drop()
+	end
+end)
+
+-- Avisos de errores del inventario.
+local INVENTORY_ERRORS: { [string]: string } = {
+	NO_BATTERY = "Linterna sin batería",
+	FULL_HEALTH = "Ya tienes la vida al máximo",
+	BATTERY_FULL = "La batería ya está llena",
+	NOT_DROPPABLE = "No se puede soltar",
+	BUSY = "Ya lo estás usando",
+}
+player:GetAttributeChangedSignal("InventoryError"):Connect(function()
+	local raw = player:GetAttribute("InventoryError")
+	local code = if type(raw) == "string" then string.split(raw, "|")[1] else nil
+	local text = code and INVENTORY_ERRORS[code]
+	if text then
+		player:SetAttribute("HudNotice", text .. "|" .. tostring(os.clock()))
 	end
 end)
 
@@ -339,7 +390,37 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 
 	-- Ranuras
-	slotsHolder.Visible = inRun and (player:GetAttribute("CarryCapacity") or 0) > 0 -- inventario rápido: fase 2 del GDD
+	slotsHolder.Visible = inRun and (player:GetAttribute("CarryCapacity") or 0) > 0
+	local battery = player:GetAttribute("LampBattery")
+	local bat = if type(battery) == "number" then battery else 1
+	for _, sl in slots do
+		if sl.battery.Visible then
+			sl.batteryFill.Size = UDim2.fromScale(bat, 1)
+			sl.batteryFill.BackgroundColor3 = if bat < Config.LampBattery.LowFraction then RED else AMBER
+		end
+	end
+	-- Aplicando un objeto (botiquín): cuenta atrás en la etiqueta.
+	local using = player:GetAttribute("UsingItem")
+	local usingUntil = player:GetAttribute("UsingUntil")
+	if type(using) == "string" and type(usingUntil) == "number" then
+		local left = usingUntil - workspace:GetServerTimeNow()
+		if left > 0 then
+			weightLabel.Text = string.format("APLICANDO… %.1f s", left)
+		end
+	end
+
+	-- Cordura
+	local sv = player:GetAttribute("Sanity")
+	local sRatioC = if type(sv) == "number" then math.clamp(sv / Config.Sanity.Max, 0, 1) else 1
+	sanityPanel.Visible = inRun and alive
+	sanityShown = smooth(sanityShown, sRatioC, 6, dt)
+	sanityFill.Size = UDim2.fromScale(sanityShown, 1)
+	local lowSanity = sRatioC * Config.Sanity.Max < Config.Sanity.Threshold
+	local shieldUntil = player:GetAttribute("SanityShieldUntil")
+	local shielded = type(shieldUntil) == "number" and workspace:GetServerTimeNow() < shieldUntil
+	sanityFill.BackgroundColor3 = if lowSanity and math.floor(now * 2) % 2 == 0 then RED else VIOLET
+	sanityLabel.Text = string.format("CORDURA %d%%%s", math.floor(sRatioC * 100 + 0.5), if shielded then " · ESTABLE" else "")
+	sanityLabel.TextColor3 = if lowSanity then RED else DIM
 
 	local q = lastQuota
 

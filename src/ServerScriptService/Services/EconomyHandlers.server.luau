@@ -19,6 +19,7 @@ local MESSAGES: { [string]: string } = {
 	NOT_AT_PARADA = "Solo en la Parada",
 	NOT_INSIDE = "Debes estar dentro del ascensor",
 	MAX_LEVEL = "Nivel máximo",
+	INVENTORY_FULL = "Inventario lleno",
 }
 
 local function notice(player: Player, text: string)
@@ -93,12 +94,13 @@ local function throttled(player: Player): boolean
 	return false
 end
 
--- itemId: id de una mejora de la tienda.
+-- itemId: id de una mejora o de un consumible de la tienda.
 requestPurchase.OnServerInvoke = function(player: Player, itemId: unknown)
 	if throttled(player) then
 		return { ok = false, err = "TOO_FAST" }
 	end
 	local result = Economy.Buy(player, itemId)
+	fail(player, result.err)
 	result.state = Economy.ShopState(player)
 	return result
 end

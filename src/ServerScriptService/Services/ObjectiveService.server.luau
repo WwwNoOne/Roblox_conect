@@ -2,7 +2,7 @@
 -- Objetivos del nivel (GDD §3): generadores que reparar y cajas fuertes que abrir. Servidor autoritativo; parámetros en
 -- Config.Objectives. Al empezar un nivel (Runs.StateChanged "Level") coloca los modelos (Props) en los marcadores del mapa cargado:
 --   * MachineSpawn -> generador. Se reparan Needed (según jugadores) de los que aparecen; hasta entonces Runs no deja bajar (POWER_OFF).
---   * PuzzleSpawn cuyo Part padre empieza por "Cofre" -> caja fuerte con combinación aleatoria; al abrirla da monedas al fondo común.
+--   * PuzzleSpawn cuyo Part padre empieza por "Cofre" -> caja fuerte con combinación aleatoria; al abrirla da monedas al fondo común y un suministro.
 --   * PuzzleSpawn cuyo Part padre empieza por "Puerta" -> persiana en el vano, con panel de interruptores a cada lado (atajo).
 -- El minijuego lo dibuja PuzzleClient; aquí se valida cada acción (PuzzleAction). Un objeto solo lo usa un jugador a la vez.
 local Players = game:GetService("Players")
@@ -16,6 +16,7 @@ local Types = require(Shared:WaitForChild("Types"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
 local Props = require(script.Parent:WaitForChild("Props"))
 local Noise = require(script.Parent:WaitForChild("Noise"))
+local Pickups = require(script.Parent:WaitForChild("Pickups"))
 
 local O = Config.Objectives
 local G = O.Generator
@@ -356,7 +357,17 @@ local function completeSafe(s: Safe, by: Player)
 	task.delay(0.35, function()
 		openSafeDoor(s)
 	end)
-	-- Monedas al fondo común (provisional hasta monedas y suministros, fase 2 del GDD).
+	-- Monedas al fondo común y un suministro dentro (Config.Loot.SafeSupplyPool), en el LootPoint.
+	local point = s.model:FindFirstChild("LootPoint", true)
+	local pool = Config.Loot.SafeSupplyPool
+	if point and point:IsA("Attachment") then
+		local itemId = pool[rng:NextInteger(1, #pool)]
+		task.delay(S.OpenSeconds, function()
+			if s.model.Parent then
+				Pickups.SpawnItem(itemId, point.WorldPosition)
+			end
+		end)
+	end
 	local run = activeRun and Runs.Get(activeRun)
 	if run then
 		Runs.AddMoney(run.code, S.Coins)
