@@ -32,7 +32,7 @@ Secuencia de prueba: `Level_1 → Parada → Level_2 → Parada → Level_3`. Lo
 * **Eliminado:** nadar, oxígeno, agua de Terrain, flotación, niebla por profundidad, dash.
 
 ### Temporizador
-* **5 minutos por nivel** (`Config.Run.LevelSeconds = 300`), con avisos a 2 min, 1 min, 30 s y 10 s. Reloj arriba al centro (ámbar < 2 min, rojo < 1 min).
+* **10 minutos por nivel (600 s)** como valor inicial de prueba. Tras las pruebas se evaluará si hace falta más tiempo. Avisos a 2 min, 1 min, 30 s y 10 s. Reloj arriba al centro (ámbar < 2 min, rojo < 1 min).
 * **[POR DEFINIR]** si al agotarse se pierde o se activa una salida de emergencia. Definir si la alerta y un posible cortocircuito usan el mismo reloj o una ventana de evacuación propia.
 
 ### Ascensor
@@ -60,7 +60,7 @@ Cada nivel contiene `ElevatorDock`, `MachineSpawn`, marcadores de puzzles, `Crea
 * Cada generador recupera la iluminación de su sector y reduce las zonas de desgaste de cordura. Al entrar en alerta, las luces activas cambian a rojo hasta el cierre. **[POR DEFINIR]** cadencia y opción de luz roja fija con efectos reducidos.
 
 ### Objetivos e interacción
-* **Generadores:** minijuego breve de calibración o secuencia. El zumbido durante la reparación atrae amenazas; un fallo alerta a patrullas cercanas con un chispazo. El indicador cercano y las chispas ayudan a localizar la máquina averiada. La cantidad escala con el grupo (ejemplo: 2 en solitario, 3–4 en cooperativo). **[POR DEFINIR]** calibración concreta, progreso al interrumpirla y tabla por tamaño de grupo.
+* **Generadores:** se conserva el minijuego actual de calibración de fase (detener la aguja dentro de la franja en tres fases). Se añaden dos variantes al diseño: conectar cables con sus terminales correspondientes y accionar una palanca para restablecer el circuito. El zumbido durante la reparación atrae amenazas; un fallo alerta a patrullas cercanas con un chispazo. El indicador cercano y las chispas ayudan a localizar la máquina averiada. La cantidad escala con el grupo (ejemplo: 2 en solitario, 3–4 en cooperativo). **[POR DEFINIR]** cómo se asignan las variantes, si se conserva el progreso al interrumpir y tabla por tamaño de grupo.
 * **Pieza del Ascensor:** en ciertos pisos o mutadores, recuperar una bobina o módulo en una sala cerrada e instalarlo en `RepairStation`. Ocupa un espacio, sin penalización de velocidad. Un cortocircuito de clímax puede exigir que el Operador o el primer jugador que regrese destrabe las puertas con una interacción breve. **[POR DEFINIR]** pisos y condiciones del cortocircuito.
 * **Terminales, cajas fuertes y puertas:** el hackeo puede ser un objetivo del piso. Las cajas fuertes dan monedas o suministros. Se reaprovechan los diales y los paneles de interruptores de las puertas; fallar puede alertar a criaturas cercanas.
 * **Escondites:** interactuar con `E`; algunas criaturas pueden descubrir al jugador si se quedan cerca.
@@ -128,7 +128,7 @@ Estación integrada (o adyacente) dentro de la zona segura del Ascensor, para qu
 * **Modo solitario:** antes de salir se pueden revisar cámaras y radar para trazar una ruta. La tableta comprable extiende el radar fuera del Ascensor. **[POR DEFINIR]** autonomía de la tableta.
 
 ## 7. Hoja de ruta sugerida (MVP)
-1. Probar un piso en solitario y en dúo con generadores, iluminación por sectores y evacuación. Validar orientación, interrupciones de reparación y clímax con el reloj.
+1. Probar un piso en solitario y en dúo con generadores, iluminación por sectores y evacuación. Validar orientación, interrupciones y clímax con el reloj de 10 minutos. Probar la calibración existente antes de incorporar cables y palanca.
 2. Añadir monedas, tienda de Parada, inventario y una herramienta de distracción. Después probar cordura y consumibles.
 3. Añadir variantes por piso: pieza del Ascensor, terminal y cortocircuito. Probar batería, radar y cámaras con el Operador.
 4. Añadir archivos, progreso permanente y cosméticos cuando esté validado el bucle.
@@ -137,6 +137,6 @@ Estación integrada (o adyacente) dentro de la zona segura del Ascensor, para qu
 El diseño conserva lobby por códigos, mapas fijos, primera persona, sprint, linterna, escondites, temporizador, espectador y traslado entre pisos. Quedan fuera los tesoros pesados y su cuota, el rescate de NPCs, el combate, la generación procedural de salas y los sistemas oceánicos del prototipo anterior.
 
 ## 9. Monetización
-* **Dirección:** compras sin ventaja de supervivencia ni control competitivo sobre la partida. Tienda de cosméticos con moneda permanente o Robux: modelos de linterna, colores de haz con la misma legibilidad y marcos de perfil.
+* **Dirección:** el juego es cooperativo y admite compras que ayuden durante la partida. También habrá opciones cosméticas por moneda permanente o Robux, como modelos de linterna, colores de haz y marcos de perfil.
 * **[POR DEFINIR] Pase de Operador:** insignia de Lobby y posible +15% de moneda permanente tras completar partidas, si esa moneda se limita a cosméticos. El doble voto propuesto afecta la selección del grupo y requiere decisión.
-* **[POR DEFINIR] Opciones del borrador que otorgan ventaja o control:** kit inicial con batería o linterna mejorada, reanimación en el Ascensor al activar el siguiente generador (una vez por partida), fondos temporales en Parada y selección pagada del próximo mutador. Quedan registradas como propuestas en conflicto con la dirección de monetización; falta decidir si se descartan, se obtienen jugando o se reservan a partidas privadas por acuerdo del grupo.
+* **[POR DEFINIR] Catálogo de ventajas:** kit inicial con batería o linterna mejorada, reanimación en el Ascensor al activar el siguiente generador (una vez por partida), fondos temporales para el equipo en Parada y selección pagada del próximo mutador. La categoría está permitida. Falta elegir qué productos ofrecer, fijar límites y acordar cómo se decide el mutador cuando la compra afecta a todo el grupo.
