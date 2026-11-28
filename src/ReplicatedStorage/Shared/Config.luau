@@ -19,8 +19,9 @@ local Upgrades = table.freeze({
 -- Etapas en orden: Fábrica -> Pantano -> Hospital -> Escuela -> Mansión -> Centro comercial (final), con una Parada entre cada
 -- nivel. Map = carpeta en Workspace.Maps.
 -- Kind "Level": se sale a explorar (puerta abierta). Kind "Parada": nadie sale; se vende/compra desde dentro.
--- Rediseño 2026-11-28 (GDD §2): sin cuota de tesoros. Se baja al reparar los generadores (Objectives.Generator) con al menos un
--- jugador vivo dentro del ascensor; evacuar el último nivel gana la partida.
+-- Rediseño 2026-11-28 (GDD §2): sin cuota de tesoros. Se baja con la palanca de la cabina cuando se cumplen los objetivos
+-- obligatorios del piso (generadores y, según la etapa, Part = bobina del ascensor, Terminal = hackeo); evacuar el último nivel gana.
+-- ShortCircuit = true: al empezar la alerta se traba la puerta del ascensor hasta destrabarla (RepairStation o la propia puerta).
 local Run = table.freeze({
 	StartMoney = 0,
 	EndScreenSeconds = 8, -- tiempo de la pantalla final antes de volver a la sala
@@ -29,20 +30,21 @@ local Run = table.freeze({
 	-- valora una salida de emergencia).
 	LevelSeconds = 600, -- 10 minutos
 	LevelWarnings = { 120, 60, 30, 10 }, -- avisos (segundos restantes)
-	-- Al bajar, quien sigue vivo fuera del ascensor sube a bordo. Provisional hasta el rescate en el siguiente piso (GDD §3).
-	BoardStragglers = true,
+	-- Al bajar, quien sigue vivo fuera del ascensor queda retenido y aparece encerrado en el siguiente piso (RescueService).
+	-- true = se sube a bordo (comportamiento provisional anterior).
+	BoardStragglers = false,
 	Stages = table.freeze({
 		table.freeze({ Kind = "Level", Map = "Level_1" }),
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_2" }),
+		table.freeze({ Kind = "Level", Map = "Level_2", Part = true }),
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_3" }), -- Hospital
+		table.freeze({ Kind = "Level", Map = "Level_3", Terminal = true, ShortCircuit = true }), -- Hospital
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_4" }), -- Escuela
+		table.freeze({ Kind = "Level", Map = "Level_4", Part = true, ShortCircuit = true }), -- Escuela
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_5" }), -- Mansión
+		table.freeze({ Kind = "Level", Map = "Level_5", Terminal = true }), -- Mansión
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_6" }), -- Centro comercial (final)
+		table.freeze({ Kind = "Level", Map = "Level_6", Part = true, Terminal = true, ShortCircuit = true }), -- Centro comercial (final)
 	}),
 })
 
@@ -481,6 +483,7 @@ local Inventory = table.freeze({
 			Name = "Adrenalina", Code = "ADR", Price = 70, Color = Color3.fromRGB(240, 140, 40),
 			FreeSprintSeconds = 8, SanityCost = 15, -- estamina al 100 %, 8 s sin consumo y -15 % de cordura al terminar
 		}),
+		Bobina = table.freeze({ Name = "Bobina del ascensor", Code = "BOB", Color = Color3.fromRGB(200, 120, 60) }), -- objetivo (Part)
 		Senuelo = table.freeze({
 			Name = "Señuelo sonoro", Code = "SEÑ", Price = 50, Color = Color3.fromRGB(150, 230, 120),
 			Seconds = 10, NoiseRadius = 90, NoiseEvery = 1, ThrowSpeed = 55, -- arrojadizo: ruido durante 10 s
@@ -531,6 +534,41 @@ local Sanity = table.freeze({
 	}),
 })
 
+-- Cabina del ascensor (CabinService + ControlStationClient; GDD §6). La batería alimenta la Estación de Control: radar, cámaras y
+-- soporte remoto. Cada generador reparado la recarga y enciende las cámaras de su sector. Valores de prueba.
+local Cabin = table.freeze({
+	BatteryStart = 40, -- % al llegar a cada piso
+	BatteryPerGenerator = 20,
+	RadarDrain = 0.25, -- %/s mientras alguien mira el radar
+	CameraDrain = 0.6, -- %/s mientras alguien mira una cámara
+	DoorCost = 10, -- abrir o cerrar una persiana a distancia
+	AlarmCost = 8, -- alarma en un punto del radar (distrae: ruido real)
+	AlarmNoiseRadius = 110,
+	AlarmSeconds = 6,
+	HintCost = 12, -- enviar código: resuelve un paso del hackeo de la terminal
+	RadarGrid = 72, -- celdas por lado de la silueta del piso
+	RadarHz = 4,
+	LeverHold = 1, -- segundos manteniendo E en la palanca de descenso
+	RepairHold = 2, -- instalar la bobina
+	UnjamHold = 3, -- destrabar las puertas (RepairStation o la puerta)
+	CameraHeight = 9, -- altura de las cámaras de sector sobre el suelo
+	CameraDistance = 14, -- distancia al generador
+})
+
+-- Rescate (RescueService; GDD §3 «Rescate de compañeros»). Quien queda fuera al bajar aparece encerrado en una celda del siguiente
+-- piso jugable. Fuera, un panel de 4 colores: hay que introducir la secuencia que se ve dentro. Los de dentro pueden enviar una señal
+-- que enciende en el panel el siguiente color (para jugar sin voz). Fallar hace ruido y reinicia.
+local Rescue = table.freeze({
+	CodeLength = 4,
+	Colors = { "Rojo", "Verde", "Azul", "Amarillo" },
+	SignalCooldown = 4,
+	WrongNoiseRadius = 60,
+	CellSize = Vector3.new(10, 9, 10),
+	MinClearance = 7, -- studs libres alrededor del punto de respaldo
+	MinElevatorDistance = 70,
+	HoldPosition = Vector3.new(0, 900, 0), -- donde esperan los retenidos durante el viaje
+})
+
 local Economy = table.freeze({
 	CarrySlots = 4, -- objetos que lleva cada jugador (1 por slot)
 	-- Las ranuras del HUD (SurvivalHud) quedan ocultas hasta el inventario rápido de la fase 2 del GDD; los tesoros y la cuota se
@@ -565,7 +603,7 @@ local Sprint = table.freeze({
 -- también (para clicar la interfaz en PC; en móvil se toca). CameraOffset empuja la cámara hacia delante del cuello (z negativo = delante).
 local FirstPerson = table.freeze({
 	CursorKey = Enum.KeyCode.LeftAlt,
-	ModalGuis = table.freeze({ "Shop", "ElevatorPanel" }),
+	ModalGuis = table.freeze({ "Shop", "ControlStation", "RescuePanel" }),
 	DotSize = 4,
 	DotColor = Color3.fromRGB(235, 245, 255),
 	DotTransparency = 0.15,
@@ -871,6 +909,8 @@ return table.freeze({
 	LampBattery = LampBattery,
 	Loot = Loot,
 	Sanity = Sanity,
+	Cabin = Cabin,
+	Rescue = Rescue,
 	Hiding = Hiding,
 	LevelAtmosphere = LevelAtmosphere,
 	Monster = Monster,

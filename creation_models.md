@@ -78,6 +78,9 @@ Los scripts buscan por **nombre exacto** (sensible a mayúsculas) con `FindFirst
 | `CreatureSpawn` | Attachment | Origen de una criatura |
 | `Patrol1…N` | Attachment | Ruta de patrulla, orden numérico |
 | `HideSpot` | Part (volumen) | Zona donde esconderse **[POR DEFINIR]** |
+| `TerminalSpawn` | Attachment | Terminal de hackeo (etapas con `Terminal`). Sin él se usa un `MachineSpawn` libre |
+| `PartSpawn` | Attachment | Bobina del ascensor (etapas con `Part`), idealmente en una sala cerrada. Sin él, el `MachineSpawn` libre más lejano al ascensor |
+| `RescueRoom` | Part (volumen) | Sala de servicio donde aparecen los compañeros retenidos (la celda se apoya en su base, frente = `-Z`). Sin ella se busca un hueco amplio junto a un `TreasureSpawn` lejos del ascensor |
 
 ### Mapas (`Workspace.Maps`)
 | Mapa | Hijos mínimos |

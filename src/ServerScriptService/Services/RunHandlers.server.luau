@@ -1,5 +1,5 @@
 --!strict
--- Conecta Rooms con Runs, RequestDescend, RunEnded y envía UpdateHUD (única fuente del HUD).
+-- Conecta Rooms con Runs, RunEnded y envía UpdateHUD (única fuente del HUD). Se baja con la palanca de la cabina (CabinService).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -11,7 +11,6 @@ local Runs = require(script.Parent:WaitForChild("Runs"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local updateHud = remotes:WaitForChild("UpdateHUD") :: RemoteEvent
-local requestDescend = remotes:WaitForChild("RequestDescend") :: RemoteFunction
 local runEnded = remotes:WaitForChild("RunEnded") :: RemoteEvent
 
 Rooms.Started:Connect(function(code: string)
@@ -55,19 +54,6 @@ Runs.Ended:Connect(function(code: string, result: string, reason: string)
 	end)
 end)
 
-local lastDescend: { [Player]: number } = {}
-requestDescend.OnServerInvoke = function(player: Player)
-	local now = os.clock()
-	if now - (lastDescend[player] or 0) < 0.5 then
-		return { ok = false, err = "TOO_FAST" }
-	end
-	lastDescend[player] = now
-	return Runs.RequestDescend(player.UserId)
-end
-Players.PlayerRemoving:Connect(function(player)
-	lastDescend[player] = nil
-end)
-
 -- Avisos del temporizador del nivel (Config.Run.LevelWarnings): una vez por umbral y nivel, a todos los miembros.
 local warned: { [string]: boolean } = {}
 local function warnTimer(run: Runs.Run, left: number)
@@ -102,6 +88,12 @@ while true do
 			payload.powerDone = run.powerDone
 			payload.powerNeeded = run.powerNeeded
 			payload.alert = run.alert
+			payload.partNeeded = run.partNeeded
+			payload.partDone = run.partDone
+			payload.hackNeeded = run.hackNeeded
+			payload.hackDone = run.hackDone
+			payload.cabinBattery = math.floor(run.cabinBattery + 0.5)
+			payload.jammed = run.jammed
 			local left = Runs.LevelTimeLeft(run)
 			payload.levelLeft = if left then math.ceil(left) else nil
 			if left then

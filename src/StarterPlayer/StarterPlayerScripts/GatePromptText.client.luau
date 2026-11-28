@@ -31,7 +31,7 @@ ProximityPromptService.PromptShown:Connect(function(prompt: ProximityPrompt)
 	-- Mientras se muestra, mantiene el texto al día (por si cruza la puerta con el botón aún visible).
 	task.spawn(function()
 		while showing[prompt] and prompt.Parent do
-			local text = if isInside() then "Salir" else "Entrar"
+			local text = if workspace:GetAttribute("ElevatorJammed") == true then "Destrabar puerta" elseif isInside() then "Salir" else "Entrar"
 			if prompt.ActionText ~= text then
 				prompt.ActionText = text
 			end

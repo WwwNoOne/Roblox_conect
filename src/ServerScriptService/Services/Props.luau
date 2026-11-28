@@ -286,6 +286,35 @@ local LEVER_LEN = 0.42
 local LEVER_OFF = math.rad(-30) -- arriba, inclinada hacia fuera
 local LEVER_ON = math.rad(-150) -- abajo
 
+-- Panel de interruptores (lights-out) mirando a -Z de `pcf`, en el espacio de construcción del modelo `m` (su pivote final debe ser el
+-- origen de construcción: HingeRel es relativo a él). Contrato en Props.BuildDoor.
+local function leverPanel(m: Model, name: string, pcf: CFrame, levers: number)
+	local pm = Instance.new("Model")
+	pm.Name = name
+	pm.Parent = m
+	local panelW = 0.5 + levers * 0.42
+	local back = part(pm, "Back", Vector3.new(panelW, 2.3, 0.15), pcf * CFrame.new(0, 0, 0.075), DARK)
+	part(pm, "Face", Vector3.new(panelW - 0.16, 2.14, 0.04), pcf * CFrame.new(0, 0, -0.02), Color3.fromRGB(54, 58, 55))
+	part(pm, "Label", Vector3.new(panelW - 0.4, 0.22, 0.03), pcf * CFrame.new(0, 0.86, -0.05), HAZARD, Enum.Material.SmoothPlastic)
+	part(pm, "Conduit", Vector3.new(0.18, 1.6, 0.18), pcf * CFrame.new(-panelW / 2 + 0.2, 1.95, 0.05), DARK, Enum.Material.Metal)
+	for i = 1, levers do
+		local x = (levers - 1) * 0.21 - (i - 1) * 0.42 -- +X del panel = izquierda de quien lo mira: la 1 a la izquierda
+		local lamp = part(pm, "Lamp" .. i, Vector3.new(0.24, 0.24, 0.08), pcf * CFrame.new(x, 0.45, -0.06), LAMP_OFF, Enum.Material.SmoothPlastic)
+		lamp:SetAttribute("Index", i)
+		part(pm, "Slot", Vector3.new(0.14, 0.9, 0.04), pcf * CFrame.new(x, -0.35, -0.05), Color3.fromRGB(20, 20, 20))
+		local hinge = pcf * CFrame.new(x, -0.35, -0.08)
+		local handle = part(pm, "Lever" .. i, Vector3.new(0.12, LEVER_LEN, 0.12), hinge * CFrame.Angles(LEVER_OFF, 0, 0) * CFrame.new(0, LEVER_LEN / 2, 0), Color3.fromRGB(150, 150, 140), Enum.Material.Metal)
+		handle:SetAttribute("Index", i)
+		handle:SetAttribute("HingeRel", hinge) -- relativo al pivote del modelo (origen de construcción)
+		part(pm, "Knob", Vector3.new(0.2, 0.2, 0.2), handle.CFrame * CFrame.new(0, LEVER_LEN / 2, 0), Color3.fromRGB(190, 40, 30), Enum.Material.SmoothPlastic, Enum.PartType.Ball).Name = "Knob" .. i
+	end
+	attachment(back, "PromptAttachment", (pcf * CFrame.new(0, -0.2, -1.4)).Position)
+	attachment(back, "SparkPoint", (pcf * CFrame.new(0, 0.2, -0.2)).Position)
+	sound(back, "Lever", Config.Objectives.Sounds.Lever, false, 40)
+	sound(back, "Spark", Config.Objectives.Sounds.Spark, false, 60)
+	return back
+end
+
 function Props.BuildDoor(w: number, h: number, t: number, levers: number): Model
 	local m = Instance.new("Model")
 	m.Name = "PuzzleDoor"
@@ -330,34 +359,43 @@ function Props.BuildDoor(w: number, h: number, t: number, levers: number): Model
 		light.Parent = status
 
 		-- Panel de interruptores en la pared, junto al vano, mirando hacia fuera (-Z del panel = sz en el vano)
-		local pm = Instance.new("Model")
-		pm.Name = "Panel" .. side
-		pm.Parent = m
 		local panelW = 0.5 + levers * 0.42
 		local px = w / 2 + 0.45 + panelW / 2
 		local pcf = CFrame.lookAt(Vector3.new(px, 4.2, sz * (t / 2 + 0.1)), Vector3.new(px, 4.2, sz * (t / 2 + 5)))
-		local back = part(pm, "Back", Vector3.new(panelW, 2.3, 0.15), pcf * CFrame.new(0, 0, 0.075), DARK)
-		part(pm, "Face", Vector3.new(panelW - 0.16, 2.14, 0.04), pcf * CFrame.new(0, 0, -0.02), Color3.fromRGB(54, 58, 55))
-		part(pm, "Label", Vector3.new(panelW - 0.4, 0.22, 0.03), pcf * CFrame.new(0, 0.86, -0.05), HAZARD, Enum.Material.SmoothPlastic)
-		part(pm, "Conduit", Vector3.new(0.18, 1.6, 0.18), pcf * CFrame.new(-panelW / 2 + 0.2, 1.95, 0.05), DARK, Enum.Material.Metal)
-		for i = 1, levers do
-			local x = (levers - 1) * 0.21 - (i - 1) * 0.42 -- +X del panel = izquierda de quien lo mira: la 1 a la izquierda
-			local lamp = part(pm, "Lamp" .. i, Vector3.new(0.24, 0.24, 0.08), pcf * CFrame.new(x, 0.45, -0.06), LAMP_OFF, Enum.Material.SmoothPlastic)
-			lamp:SetAttribute("Index", i)
-			part(pm, "Slot", Vector3.new(0.14, 0.9, 0.04), pcf * CFrame.new(x, -0.35, -0.05), Color3.fromRGB(20, 20, 20))
-			local hinge = pcf * CFrame.new(x, -0.35, -0.08)
-			local handle = part(pm, "Lever" .. i, Vector3.new(0.12, LEVER_LEN, 0.12), hinge * CFrame.Angles(LEVER_OFF, 0, 0) * CFrame.new(0, LEVER_LEN / 2, 0), Color3.fromRGB(150, 150, 140), Enum.Material.Metal)
-			handle:SetAttribute("Index", i)
-			handle:SetAttribute("HingeRel", hinge) -- relativo al pivote del modelo (origen de construcción)
-			part(pm, "Knob", Vector3.new(0.2, 0.2, 0.2), handle.CFrame * CFrame.new(0, LEVER_LEN / 2, 0), Color3.fromRGB(190, 40, 30), Enum.Material.SmoothPlastic, Enum.PartType.Ball).Name = "Knob" .. i
-		end
-		attachment(back, "PromptAttachment", (pcf * CFrame.new(0, -0.2, -1.4)).Position)
-		attachment(back, "SparkPoint", (pcf * CFrame.new(0, 0.2, -0.2)).Position)
-		sound(back, "Lever", Config.Objectives.Sounds.Lever, false, 40)
-		sound(back, "Spark", Config.Objectives.Sounds.Spark, false, 60)
+		leverPanel(m, "Panel" .. side, pcf, levers)
 	end
 	sound(plate, "Shutter", Config.Objectives.Sounds.Shutter, false, 70)
 	-- Pivote fijo (la placa cambia de tamaño al abrirse).
+	local root = part(m, "Root", Vector3.new(0.2, 0.2, 0.2), CFrame.new(), DARK)
+	root.Transparency = 1
+	root.CanQuery = false
+	root.CanTouch = false
+	setPivot(m, root)
+	return m
+end
+
+-- Terminal de hackeo: mueble con monitor y un panel de interruptores (mismo contrato que las puertas: PanelA, StatusLightA). Frente
+-- = -Z, pivote en el centro del suelo (origen de construcción). Hum/Spark/Lever (Sound). Atributo Screen = texto del monitor.
+function Props.BuildTerminal(levers: number): Model
+	local m = Instance.new("Model")
+	m.Name = "Terminal"
+	local body = part(m, "Body", Vector3.new(3.4, 3.2, 1.6), CFrame.new(0, 1.6, 0.2), Color3.fromRGB(70, 74, 70), Enum.Material.Metal)
+	body.CanCollide = true
+	part(m, "Monitor", Vector3.new(2.6, 1.8, 0.9), CFrame.new(0, 4.1, 0.4), DARK)
+	local screen = part(m, "Screen", Vector3.new(2.3, 1.5, 0.05), CFrame.new(0, 4.1, -0.07), Color3.fromRGB(30, 90, 60), Enum.Material.Neon)
+	local glow = Instance.new("PointLight")
+	glow.Color = screen.Color
+	glow.Range = 8
+	glow.Brightness = 0.8
+	glow.Parent = screen
+	local status = part(m, "StatusLightA", Vector3.new(0.5, 0.18, 0.06), CFrame.new(1.3, 5.1, -0.07), Color3.fromRGB(220, 50, 40), Enum.Material.Neon)
+	local sl = Instance.new("PointLight")
+	sl.Color = status.Color
+	sl.Range = 6
+	sl.Brightness = 1
+	sl.Parent = status
+	leverPanel(m, "PanelA", CFrame.lookAt(Vector3.new(0, 2.2, -0.62), Vector3.new(0, 2.2, -5)), levers)
+	sound(body, "Hum", Config.Objectives.Sounds.GeneratorHum, true, 30)
 	local root = part(m, "Root", Vector3.new(0.2, 0.2, 0.2), CFrame.new(), DARK)
 	root.Transparency = 1
 	root.CanQuery = false

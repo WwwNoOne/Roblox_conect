@@ -17,56 +17,34 @@ gui.ResetOnSpawn = false
 gui.Enabled = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
-local frame = Instance.new("Frame")
-frame.AnchorPoint = Vector2.new(0.5, 0.5)
-frame.Position = UDim2.fromScale(0.5, 0.5)
-frame.Size = UDim2.fromOffset(380, 0)
-frame.AutomaticSize = Enum.AutomaticSize.Y
-frame.BackgroundColor3 = Color3.fromRGB(10, 30, 50)
-frame.BackgroundTransparency = 0.1
-frame.Parent = gui
-Instance.new("UICorner").Parent = frame
+local S = require(script.Parent:WaitForChild("HudStyle"))
+local frame = S.panel({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(420, 0), AutomaticSize = Enum.AutomaticSize.Y }, gui)
+S.fit(frame, 560)
 local layout = Instance.new("UIListLayout")
 layout.Padding = UDim.new(0, 6)
+layout.SortOrder = Enum.SortOrder.LayoutOrder
 layout.Parent = frame
 local pad = Instance.new("UIPadding")
-pad.PaddingTop, pad.PaddingLeft, pad.PaddingRight, pad.PaddingBottom = UDim.new(0, 10), UDim.new(0, 10), UDim.new(0, 10), UDim.new(0, 10)
+pad.PaddingTop, pad.PaddingLeft, pad.PaddingRight, pad.PaddingBottom = UDim.new(0, 12), UDim.new(0, 12), UDim.new(0, 12), UDim.new(0, 12)
 pad.Parent = frame
+local order = 0
 
-local function label(text: string): TextLabel
-	local l = Instance.new("TextLabel")
-	l.BackgroundTransparency = 1
-	l.Size = UDim2.new(1, 0, 0, 24)
-	l.Font = Enum.Font.GothamMedium
-	l.TextSize = 16
-	l.TextColor3 = Color3.new(1, 1, 1)
-	l.TextXAlignment = Enum.TextXAlignment.Left
-	l.Text = text
-	l.Parent = frame
-	return l
+local function label(text: string, color: Color3?): TextLabel
+	order += 1
+	return S.text({ Text = text, TextSize = 14, FontFace = S.MONO_BOLD, TextColor3 = color or S.PAPER, TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, 0, 0, 22), LayoutOrder = order }, frame)
 end
 
 -- Acciones de los botones numerados, en orden (las usa el teclado: 1, 2, 3...).
 local actions: { () -> () } = {}
 
 local function button(text: string, onClick: () -> (), key: string?): TextButton
-	if key then
-		text = string.format("[%s] %s", key, text)
-	else
+	local k = key
+	if not k then
 		table.insert(actions, onClick)
-		text = string.format("[%d] %s", #actions, text)
+		k = tostring(#actions)
 	end
-	local b = Instance.new("TextButton")
-	b.Size = UDim2.new(1, 0, 0, 32)
-	b.BackgroundColor3 = Color3.fromRGB(30, 90, 130)
-	b.Font = Enum.Font.GothamBold
-	b.TextSize = 15
-	b.TextColor3 = Color3.new(1, 1, 1)
-	b.Text = text
-	b.Parent = frame
-	Instance.new("UICorner").Parent = b
-	b.Activated:Connect(onClick)
-	return b
+	order += 1
+	return S.button(text, k, { Size = UDim2.new(1, 0, 0, 30), TextSize = 12, LayoutOrder = order, TextXAlignment = Enum.TextXAlignment.Left }, frame, onClick)
 end
 
 local function render(state: Types.ShopState)
@@ -76,7 +54,9 @@ local function render(state: Types.ShopState)
 			c:Destroy()
 		end
 	end
-	label(string.format("Fondo común: $%d", state.money))
+	order = 0
+	label("TIENDA DE LA PARADA")
+	label(string.format("FONDO COMÚN $%d", state.money), S.AMBER)
 	for _, item in state.items do
 		local text
 		if item.kind == "Consumable" then

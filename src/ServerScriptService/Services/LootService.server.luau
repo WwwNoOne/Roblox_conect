@@ -59,7 +59,7 @@ local function collectSlots(): { Vector3 }
 end
 
 local function spawnLoot()
-	Pickups.Clear()
+	-- Sin Pickups.Clear(): la bobina del piso (ObjectiveService) ya está colocada; se limpia todo al dejar el nivel.
 	local slots = collectSlots()
 	local i = 0
 	for _ = 1, L.SupplyCount do

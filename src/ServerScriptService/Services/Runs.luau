@@ -21,7 +21,14 @@ export type Run = {
 	levelDeadline: number?, -- os.clock() en que se acaba el tiempo del nivel (Config.Run.LevelSeconds); nil fuera de un nivel
 	powerNeeded: number, -- generadores que hay que reparar para poder bajar (ObjectiveService; 0 = sin requisito)
 	powerDone: number, -- generadores reparados en el nivel actual
-	alert: boolean, -- energía completa: alerta roja hasta que el ascensor baja (GDD §2 «Clímax y escape»)
+	alert: boolean, -- objetivos obligatorios cumplidos: alerta roja hasta que el ascensor baja (GDD §2 «Clímax y escape»)
+	partNeeded: number, -- bobina del ascensor a instalar en RepairStation (etapas con Part)
+	partDone: number,
+	hackNeeded: number, -- terminales a hackear (etapas con Terminal)
+	hackDone: number,
+	cabinBattery: number, -- % de la batería de la cabina (Estación de Control)
+	jammed: boolean, -- cortocircuito: puerta del ascensor trabada (etapas con ShortCircuit)
+	retained: { number }, -- UserIds que se quedaron fuera al bajar y esperan rescate en el siguiente piso
 }
 
 export type Result = { ok: boolean, err: string? }
@@ -39,6 +46,8 @@ local stateChanged = Instance.new("BindableEvent")
 Runs.StateChanged = stateChanged.Event -- (code: string, state: Types.RunState)
 local alertStarted = Instance.new("BindableEvent")
 Runs.AlertStarted = alertStarted.Event -- (code: string)
+local leftBehind = Instance.new("BindableEvent")
+Runs.LeftBehind = leftBehind.Event -- (code: string, userIds: { number }) quedaron fuera al bajar (RescueService)
 local ended = Instance.new("BindableEvent")
 Runs.Ended = ended.Event -- (code: string, result: "Won" | "Lost", reason: string)
 
@@ -176,6 +185,13 @@ function Runs.Start(code: string, members: { number })
 		powerNeeded = 0,
 		powerDone = 0,
 		alert = false,
+		partNeeded = 0,
+		partDone = 0,
+		hackNeeded = 0,
+		hackDone = 0,
+		cabinBattery = Config.Cabin.BatteryStart,
+		jammed = false,
+		retained = {},
 	}
 	runs[code] = run
 	for _, userId in members do
@@ -232,15 +248,22 @@ local function aliveMembers(run: Run): { number }
 	return list
 end
 
--- Parte hacia la siguiente etapa: empieza el viaje sellado.
-local function depart(run: Run)
-	run.levelDeadline = nil
-	run.powerNeeded = 0
-	run.powerDone = 0
-	run.alert = false
-	run.travelT = 0
-	setState(run, "Descending")
+-- ¿Están cumplidos todos los objetivos obligatorios del piso?
+function Runs.MandatoryDone(run: Run): boolean
+	return run.powerDone >= run.powerNeeded and run.partDone >= run.partNeeded and run.hackDone >= run.hackNeeded
 end
+
+-- Lo llama ObjectiveService/CabinService tras completar un objetivo: con todo cumplido empieza la alerta.
+function Runs.CheckObjectives(code: string)
+	local run = runs[code]
+	if run and not run.ended and run.state == "Level" and not run.alert and Runs.MandatoryDone(run) then
+		run.alert = true
+		alertStarted:Fire(run.code)
+	end
+end
+
+-- Parte hacia la siguiente etapa: empieza el viaje sellado.
+local depart: (run: Run) -> ()
 
 -- Hueco n-ésimo junto a un punto de entrada/salida: varios jugadores teletransportados al mismo punto se solapan y la física
 -- expulsa a alguno bajo el suelo (cae al vacío).
@@ -271,8 +294,39 @@ local function boardStragglers(run: Run)
 	end
 end
 
--- Evacuación (GDD §2): cualquier miembro vivo dentro del ascensor puede bajar en cuanto la energía está completa. Quien siga fuera
--- sube a bordo (Config.Run.BoardStragglers, provisional hasta el rescate). En el último nivel, evacuar gana la partida.
+depart = function(run: Run)
+	if run.state == "Level" then
+		local outside: { number } = {}
+		for _, id in aliveMembers(run) do
+			local root = aliveRoot(id)
+			if root and not isInsideElevator(root) then
+				table.insert(outside, id)
+			end
+		end
+		if #outside > 0 then
+			if Config.Run.BoardStragglers then
+				boardStragglers(run)
+			else
+				leftBehind:Fire(run.code, outside)
+			end
+		end
+	end
+	run.levelDeadline = nil
+	run.powerNeeded = 0
+	run.powerDone = 0
+	run.partNeeded = 0
+	run.partDone = 0
+	run.hackNeeded = 0
+	run.hackDone = 0
+	run.alert = false
+	run.jammed = false
+	workspace:SetAttribute("ElevatorJammed", nil)
+	run.travelT = 0
+	setState(run, "Descending")
+end
+
+-- Evacuación (GDD §2): la palanca de la cabina (CabinService) baja con un miembro vivo dentro en cuanto los objetivos obligatorios
+-- están cumplidos y la puerta no está trabada. Quien siga fuera queda retenido (RescueService). En el último nivel, evacuar gana.
 function Runs.RequestDescend(userId: number): Result
 	local run = Runs.GetByUser(userId)
 	if not run or run.ended then
@@ -285,18 +339,26 @@ function Runs.RequestDescend(userId: number): Result
 	if not root or not isInsideElevator(root) then
 		return { ok = false, err = "NOT_INSIDE" }
 	end
-	if run.state == "Level" and run.powerDone < run.powerNeeded then
-		return { ok = false, err = "POWER_OFF" } -- faltan generadores por reparar
+	if run.state == "Level" and not Runs.MandatoryDone(run) then
+		return { ok = false, err = "OBJECTIVES" } -- faltan objetivos obligatorios
+	end
+	if run.jammed then
+		return { ok = false, err = "JAMMED" }
 	end
 	if run.zone >= #Config.Run.Stages then
 		finish(run, "Won", "Evacuated")
 		return { ok = true }
 	end
-	if Config.Run.BoardStragglers then
-		boardStragglers(run)
-	end
 	depart(run)
 	return { ok = true }
+end
+
+-- Solo pruebas (AdminService en Studio): baja ya, sin comprobar objetivos ni quién está dentro.
+function Runs.DebugDepart(code: string)
+	local run = runs[code]
+	if run and not run.ended and (run.state == "Level" or run.state == "Stopover") then
+		depart(run)
+	end
 end
 
 -- Libera la partida terminada: los miembros dejan de ser espectadores y pueden reaparecer.
@@ -399,6 +461,7 @@ function Runs.Step(dt: number)
 				moveElevatorTo(run, run.zone)
 				setState(run, if target.Kind == "Parada" then "Stopover" else "Level")
 				run.levelDeadline = if target.Kind == "Parada" then nil else os.clock() + Config.Run.LevelSeconds
+				run.cabinBattery = Config.Cabin.BatteryStart
 			end
 		end
 		-- Se acabó el tiempo del nivel: derrota (Config.Run.LevelSeconds).
@@ -423,12 +486,12 @@ function Runs.AddMoney(code: string, amount: number)
 	end
 end
 
--- Energía completa del nivel (ObjectiveService): alerta roja hasta que el ascensor baja.
-function Runs.SetAlert(code: string)
+-- Cortocircuito: traba o destraba la puerta del ascensor (ElevatorService lo refleja con el atributo Workspace.ElevatorJammed).
+function Runs.SetJammed(code: string, jammed: boolean)
 	local run = runs[code]
-	if run and not run.ended and run.state == "Level" and not run.alert then
-		run.alert = true
-		alertStarted:Fire(run.code)
+	if run then
+		run.jammed = jammed
+		workspace:SetAttribute("ElevatorJammed", if jammed then true else nil)
 	end
 end
 

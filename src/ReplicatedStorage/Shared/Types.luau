@@ -10,7 +10,13 @@ export type HudPayload = {
 	levelLeft: number?, -- segundos que quedan del nivel (temporizador de 10 min); nil fuera de un nivel
 	powerDone: number?, -- generadores reparados en el nivel actual
 	powerNeeded: number?, -- generadores necesarios para poder bajar (0/nil = sin requisito)
-	alert: boolean?, -- energía completa: alerta roja hasta que el ascensor baja
+	alert: boolean?, -- objetivos cumplidos: alerta roja hasta que el ascensor baja
+	partNeeded: number?, -- bobina del ascensor (0/1)
+	partDone: number?,
+	hackNeeded: number?, -- terminal a hackear (0/1)
+	hackDone: number?,
+	cabinBattery: number?, -- % batería de la cabina
+	jammed: boolean?, -- cortocircuito: puerta trabada
 }
 
 -- Minijuego de un generador: la aguja va de 0 a 1 y vuelve en `period` segundos por tramo, desde la hora de servidor `t0`.

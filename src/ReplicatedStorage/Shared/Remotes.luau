@@ -12,8 +12,6 @@ Remotes.List = table.freeze({
 	StartRun = "Event", -- cliente -> servidor: el anfitrión inicia
 	RoomUpdate = "Event", -- servidor -> cliente: RoomState
 	-- Partida (T03-T06)
-	RequestDescend = "Function", -- () -> { ok: boolean, err: string? }; cualquier vivo dentro, con energía
-	RequestExit = "Function", -- () -> { ok: boolean, err: string? }; sale por la puerta del ascensor (solo en niveles)
 	UpdateHUD = "Event", -- servidor -> cliente: HudPayload
 	RequestPurchase = "Function", -- (itemId: string) -> { ok: boolean, err: string?, state: ShopState? } mejora o consumible
 	ShopOpen = "Event", -- servidor -> cliente: ShopState (abrir panel de la tienda)
@@ -31,6 +29,11 @@ Remotes.List = table.freeze({
 	ToggleLamp = "Event",
 	-- Inventario rápido: (action: "Select" | "Use" | "Drop", arg: number | Vector3?) -> { ok, err? }
 	InventoryAction = "Function",
+	-- Estación de Control de la cabina (CabinService / ControlStationClient)
+	ControlOpen = "Event", -- servidor -> cliente: () abre el panel (se usa el prompt de la estación)
+	ControlAction = "Function", -- (action: string, arg: any) -> resultado; ver CabinService
+	-- Rescate (RescueService / RescueClient)
+	RescueAction = "Function", -- (action: "Open" | "Press" | "Signal", arg: any) -> resultado
 	AimLamp = "Event",
 } :: { [string]: Kind })
 

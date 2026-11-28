@@ -94,35 +94,49 @@ local function cross(player: Player, to: Attachment)
 	root.AssemblyLinearVelocity = Vector3.zero
 end
 
+-- Cortocircuito (CabinService/Runs.SetJammed): la puerta no deja pasar; el mismo botón, manteniéndolo, la destraba desde
+-- cualquier lado (el primero que regresa o quien espera dentro).
+local sparks = Instance.new("ParticleEmitter")
+sparks.Name = "JamSparks"
+sparks.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+sparks.Color = ColorSequence.new(Color3.fromRGB(255, 200, 90))
+sparks.Rate = 25
+sparks.Lifetime = NumberRange.new(0.2, 0.5)
+sparks.Speed = NumberRange.new(6, 12)
+sparks.SpreadAngle = Vector2.new(60, 60)
+sparks.Size = NumberSequence.new(0.15)
+sparks.Enabled = false
+sparks.Parent = gate:FindFirstChild("Frame") or door
+
+local function refreshJam()
+	local jammed = workspace:GetAttribute("ElevatorJammed") == true
+	gatePrompt.ActionText = if jammed then "Destrabar puerta" else "Puerta"
+	gatePrompt.HoldDuration = if jammed then Config.Cabin.UnjamHold else 0.3
+	sparks.Enabled = jammed
+end
+workspace:GetAttributeChangedSignal("ElevatorJammed"):Connect(refreshJam)
+refreshJam()
+
 gatePrompt.Triggered:Connect(function(player: Player)
+	local run = Runs.GetByUser(player.UserId)
+	if run and run.jammed then
+		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+		if humanoid and humanoid.Health > 0 then
+			Runs.SetJammed(run.code, false)
+			for _, id in run.members do
+				local p = Players:GetPlayerByUserId(id)
+				if p then
+					p:SetAttribute("HudNotice", player.DisplayName .. " destrabó la puerta del ascensor|" .. tostring(os.clock()))
+				end
+			end
+		end
+		return
+	end
 	if Runs.IsUserInside(player.UserId) then
 		cross(player, exitAtt)
 	else
 		cross(player, entryAtt)
 	end
-end)
-
--- Botón "Salir" del panel del ascensor: mismo efecto que la puerta, solo desde dentro y en un nivel.
-local requestExit = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("RequestExit") :: RemoteFunction
-local lastExit: { [Player]: number } = {}
-requestExit.OnServerInvoke = function(player: Player)
-	local now = os.clock()
-	if now - (lastExit[player] or 0) < 0.5 then
-		return { ok = false, err = "TOO_FAST" }
-	end
-	lastExit[player] = now
-	local run = Runs.GetByUser(player.UserId)
-	if not run or run.state ~= "Level" or not gateOpen then
-		return { ok = false, err = "NOT_LEVEL" }
-	end
-	if not Runs.IsUserInside(player.UserId) then
-		return { ok = false, err = "NOT_INSIDE" }
-	end
-	cross(player, exitAtt)
-	return { ok = true }
-end
-Players.PlayerRemoving:Connect(function(player)
-	lastExit[player] = nil
 end)
 
 Runs.StateChanged:Connect(function(code: string, state: Types.RunState)

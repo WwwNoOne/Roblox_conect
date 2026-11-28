@@ -267,9 +267,21 @@ end
 
 local function watch(player: Player)
 	reset(player)
-	player.CharacterAdded:Connect(function()
+	player.CharacterAdded:Connect(function(character)
 		player:SetAttribute("UsingItem", nil)
 		Inventory.Select(player, 0)
+		-- Si muere con la bobina del ascensor, cae al suelo (es un objetivo del piso).
+		local humanoid = character:WaitForChild("Humanoid", 10) :: Humanoid?
+		if humanoid then
+			humanoid.Died:Connect(function()
+				local root = character:FindFirstChild("HumanoidRootPart") :: BasePart?
+				local slot = table.find(Inventory.Get(player), "Bobina")
+				if slot and root then
+					Inventory.RemoveAt(player, slot)
+					Pickups.SpawnItem("Bobina", root.Position - Vector3.new(0, 2.5, 0))
+				end
+			end)
+		end
 	end)
 end
 Players.PlayerAdded:Connect(watch)

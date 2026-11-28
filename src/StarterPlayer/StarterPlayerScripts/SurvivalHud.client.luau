@@ -153,14 +153,17 @@ local function makeSlot(i: number): Slot
 end
 
 -- ===== Energía (generadores del nivel; hasta completarla el ascensor no baja) =====
-local powerPanel = panel({ Name = "Energia", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -28, 0, 64), Size = UDim2.fromOffset(270, 64), Visible = false }, gui)
+local powerPanel = panel({ Name = "Energia", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -28, 0, 64), Size = UDim2.fromOffset(270, 96), Visible = false }, gui)
 scaleOf(powerPanel)
 local powerTitle = text({ Text = "ENERGÍA", TextSize = 12, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 8), Size = UDim2.fromOffset(150, 14) }, powerPanel)
 local powerValue = text({ Text = "", TextSize = 13, FontFace = MONO_BOLD, TextXAlignment = Enum.TextXAlignment.Right, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 7), Size = UDim2.fromOffset(110, 16) }, powerPanel)
 local powerRow = new("Frame", { Position = UDim2.fromOffset(12, 28), Size = UDim2.new(1, -24, 0, 8), BackgroundTransparency = 1 }, powerPanel)
 new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6) }, powerRow)
 local powerCells: { Frame } = {}
-local moneyLabel = text({ Text = "", TextSize = 11, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 42), Size = UDim2.fromOffset(240, 14) }, powerPanel)
+-- Otros objetivos del piso (bobina, terminal) y estado de la cabina.
+local extraLabel = text({ Text = "", TextSize = 11, TextColor3 = PAPER, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 42), Size = UDim2.fromOffset(246, 14), RichText = true }, powerPanel)
+local cabinLabel = text({ Text = "", TextSize = 11, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 58), Size = UDim2.fromOffset(246, 14), RichText = true }, powerPanel)
+local moneyLabel = text({ Text = "", TextSize = 11, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 74), Size = UDim2.fromOffset(246, 14) }, powerPanel)
 
 -- ===== Viñeta y color de pantalla =====
 local function edge(anchor: Vector2, pos: UDim2, size: UDim2, rotation: number): Frame
@@ -440,8 +443,23 @@ RunService.RenderStepped:Connect(function(dt)
 			c.BackgroundTransparency = if i <= doneP then 0 else 0.85
 		end
 		local alertOn = q.alert == true and math.floor(now * 2) % 2 == 0
-		powerTitle.Text = if ok then "¡ALERTA! · VUELVAN AL ASCENSOR" else "ENERGÍA · REPARA GENERADORES"
-		powerTitle.TextColor3 = if ok then (if alertOn then RED else AMBER) else DIM
+		powerTitle.Text = if q.alert then "¡ALERTA! · VUELVAN AL ASCENSOR" elseif ok then "ENERGÍA · LISTA" else "ENERGÍA · REPARA GENERADORES"
+		powerTitle.TextColor3 = if q.alert then (if alertOn then RED else AMBER) elseif ok then GREEN else DIM
+		local function mark(done: boolean, label: string): string
+			return if done then string.format('<font color="#96CD78">✓ %s</font>', label) else "□ " .. label
+		end
+		local extras = {}
+		if (q.partNeeded or 0) > 0 then
+			table.insert(extras, mark((q.partDone or 0) >= (q.partNeeded or 0), "BOBINA → REPARACIÓN"))
+		end
+		if (q.hackNeeded or 0) > 0 then
+			table.insert(extras, mark((q.hackDone or 0) >= (q.hackNeeded or 0), "HACKEAR TERMINAL"))
+		end
+		extraLabel.Text = table.concat(extras, "   ")
+		local battery = q.cabinBattery or 0
+		cabinLabel.Text = if q.jammed
+			then string.format('<font color="#D64638">⚠ PUERTA TRABADA</font> · CABINA %d%%', battery)
+			else string.format("BATERÍA CABINA %d%%", battery)
 		powerValue.Text = string.format("%d/%d", math.min(doneP, needed), needed)
 		powerValue.TextColor3 = if ok then GREEN else AMBER
 	end
