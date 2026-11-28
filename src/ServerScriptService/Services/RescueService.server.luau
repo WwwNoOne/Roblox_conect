@@ -283,24 +283,32 @@ local function freeCell(by: Player?)
 	end
 end
 
-local function killCell(reason: string)
+-- El piso se cierra con la celda cerrada: mueren los que siguen fuera del ascensor. Quien ya está dentro (salió de la celda de
+-- algún modo y volvió a la cabina) se salva: antes moría igualmente al bajar.
+local function killCell(reason: string): number
 	local c = cell
 	if not c then
-		return
+		return 0
 	end
 	cell = nil
+	local killed = 0
 	for _, id in c.members do
 		local p = Players:GetPlayerByUserId(id)
 		if p then
 			p:SetAttribute("Retained", nil)
-			local h = p.Character and p.Character:FindFirstChildOfClass("Humanoid")
-			if h and h.Health > 0 then
-				h.Health = 0
+			if not Runs.IsUserInside(id) then
+				local h = p.Character and p.Character:FindFirstChildOfClass("Humanoid")
+				if h and h.Health > 0 then
+					p:SetAttribute("DeathCause", "RescueCell")
+					h.Health = 0
+					killed += 1
+				end
+				notice(p, reason)
 			end
-			notice(p, reason)
 		end
 	end
 	c.model:Destroy()
+	return killed
 end
 
 -- ===== Retenidos =====
@@ -478,8 +486,9 @@ Runs.StateChanged:Connect(function(code: string, state: Types.RunState)
 		end
 	elseif state == "Descending" or state == "Won" or state == "Lost" then
 		if cell and cell.code == code then
-			killCell("El piso se cerró contigo dentro")
-			noticeRun(run, "Los compañeros encerrados no salieron a tiempo")
+			if killCell("El piso se cerró contigo dentro") > 0 then
+				noticeRun(run, "Los compañeros encerrados no salieron a tiempo")
+			end
 		end
 		if state ~= "Descending" then
 			for _, id in run.retained do

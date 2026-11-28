@@ -223,6 +223,18 @@ function Runs.Start(code: string, members: { number })
 	stateChanged:Fire(code, "Descending")
 end
 
+-- ¿Esa posición está dentro de InteriorZone? (diagnóstico: posición de una muerte)
+function Runs.IsPositionInside(pos: Vector3): boolean
+	local sub = elevator()
+	local zone = sub and sub:FindFirstChild("InteriorZone", true)
+	if not zone or not zone:IsA("BasePart") then
+		return false
+	end
+	local rel = zone.CFrame:PointToObjectSpace(pos)
+	local half = zone.Size / 2 + Vector3.new(0.5, 1, 0.5)
+	return math.abs(rel.X) <= half.X and math.abs(rel.Y) <= half.Y and math.abs(rel.Z) <= half.Z
+end
+
 -- ¿El jugador vivo está dentro de InteriorZone? (true si no hay modelo de ascensor: pruebas)
 function Runs.IsUserInside(userId: number): boolean
 	local root = aliveRoot(userId)

@@ -24,6 +24,47 @@ Runs.StateChanged:Connect(function(code: string, state: Types.RunState)
 	Rooms.SetState(code, state)
 end)
 
+-- Registro de muertes en partida: causa (atributo DeathCause si la puso quien mató), estado, si estaba dentro del ascensor y la
+-- posición. Ayuda a diagnosticar informes de las pruebas («morí al subir al ascensor»).
+local function watchDeaths(player: Player)
+	player.CharacterAdded:Connect(function(character)
+		player:SetAttribute("DeathCause", nil)
+		local humanoid = character:WaitForChild("Humanoid", 10) :: Humanoid?
+		local root = character:WaitForChild("HumanoidRootPart", 10) :: BasePart?
+		if not humanoid then
+			return
+		end
+		local lastPos = if root then root.Position else Vector3.zero
+		local conn = game:GetService("RunService").Heartbeat:Connect(function()
+			if root and root.Parent then
+				lastPos = root.Position
+			end
+		end)
+		humanoid.Died:Connect(function()
+			conn:Disconnect()
+			local run = Runs.GetByUser(player.UserId)
+			if not run then
+				return
+			end
+			warn(string.format(
+				"[Muerte] %s · causa=%s · estado=%s etapa=%d · dentro=%s · retenido=%s · raíz=%s · pos=%s",
+				player.Name,
+				tostring(player:GetAttribute("DeathCause") or "desconocida"),
+				run.state,
+				run.zone,
+				tostring(Runs.IsPositionInside(lastPos)),
+				tostring(player:GetAttribute("Retained")),
+				tostring(root ~= nil and root.Parent ~= nil),
+				tostring(lastPos)
+			))
+		end)
+	end)
+end
+Players.PlayerAdded:Connect(watchDeaths)
+for _, p in Players:GetPlayers() do
+	watchDeaths(p)
+end
+
 Runs.Ended:Connect(function(code: string, result: string, reason: string)
 	local run = Runs.Get(code)
 	if not run then
