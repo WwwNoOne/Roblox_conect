@@ -17,7 +17,6 @@ Remotes.List = table.freeze({
 	UpdateHUD = "Event", -- servidor -> cliente: HudPayload
 	RequestPurchase = "Function", -- (itemId: string) -> { ok: boolean, err: string? }
 	ShopOpen = "Event", -- servidor -> cliente: ShopState (abrir panel de la tienda)
-	DepositTreasure = "Function", -- () -> { ok: boolean, earned: number? (valor depositado), err: string? }
 	DescentFx = "Event", -- servidor -> cliente: (phase: "Start" | "End") efecto de cabina sellada (ascensor)
 	RunEnded = "Event", -- servidor -> cliente: (result: "Won" | "Lost", reason: string)
 	PlayerHit = "Event", -- servidor -> cliente: (damage: number) un enemigo te golpeó (impacto y temblor de cámara)

@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local Inventory = require(script.Parent:WaitForChild("Inventory"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local toggleLamp = remotes:WaitForChild("ToggleLamp") :: RemoteEvent
 local aimLamp = remotes:WaitForChild("AimLamp") :: RemoteEvent
@@ -30,6 +31,10 @@ toggleLamp.OnServerEvent:Connect(function(player: Player)
 	lastToggle[player] = now
 	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.Health <= 0 then
+		return
+	end
+	if not Inventory.Has(player, "Linterna") then
+		player:SetAttribute("LampOn", false) -- sin linterna en el inventario no hay luz
 		return
 	end
 	player:SetAttribute("LampOn", not player:GetAttribute("LampOn"))

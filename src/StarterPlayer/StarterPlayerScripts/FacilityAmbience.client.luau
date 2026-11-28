@@ -40,19 +40,25 @@ CollectionService:GetInstanceRemovedSignal("LamparaInstalacion"):Connect(functio
 	lamps[inst] = nil
 end)
 
+-- Factor de energía del sector (SectorLighting.client lo deja en el atributo PowerScale; nil = sin sectores).
+local function scaleOf(light: Light): number
+	local v = light:GetAttribute("PowerScale")
+	return if type(v) == "number" then v else 1
+end
+
 RunService.Heartbeat:Connect(function()
 	local now = os.clock()
 	for inst, l in lamps do
 		if not inst.Parent then
 			lamps[inst] = nil
 		elseif now < l.offUntil then
-			l.light.Brightness = l.base * (if math.random() < 0.5 then 0.05 else 0.6)
+			l.light.Brightness = l.base * scaleOf(l.light) * (if math.random() < 0.5 then 0.05 else 0.6)
 		elseif now >= l.nextAt then
 			-- ráfaga corta de parpadeo y luego varios segundos estable
 			l.offUntil = now + 0.15 + math.random() * 0.5
 			l.nextAt = l.offUntil + 2 + math.random() * 7
 		else
-			l.light.Brightness = l.base
+			l.light.Brightness = l.base * scaleOf(l.light)
 		end
 	end
 end)

@@ -20,6 +20,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 local MotionState = require(script.Parent:WaitForChild("MotionState"))
+local InventoryUse = require(script.Parent:WaitForChild("InventoryUse"))
 local H = Config.Hud
 local updateHud = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("UpdateHUD") :: RemoteEvent
 
@@ -121,48 +122,29 @@ new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalA
 type Slot = { frame: Frame, stroke: UIStroke, icon: ImageLabel, code: TextLabel, pop: UIScale, occupied: boolean }
 local slots: { Slot } = {}
 
--- Hoja de iconos de Codex (la interfaz antigua sigue en PlayerGui, desactivada): glifo -> recorte.
-type Glyph = { image: string, offset: Vector2, size: Vector2 }
-local glyphs: { [string]: Glyph } = {}
-task.spawn(function()
-	local old = playerGui:WaitForChild("Abismo_HUD_Buceo", 8)
-	if old then
-		for _, d in old:GetDescendants() do
-			local g = d:GetAttribute("Glifo")
-			if type(g) == "string" and d:IsA("ImageLabel") and glyphs[g] == nil and d.Image ~= "" then
-				glyphs[g] = { image = d.Image, offset = d.ImageRectOffset, size = d.ImageRectSize }
-			end
-		end
-	end
-end)
-
 local function makeSlot(i: number): Slot
 	local f = panel({ Name = "Ranura_" .. i, Size = UDim2.fromOffset(64, 64), LayoutOrder = i }, slotRow)
 	local stroke = f:FindFirstChildOfClass("UIStroke") :: UIStroke
 	text({ Text = tostring(i), TextSize = 10, TextColor3 = DIM, Position = UDim2.fromOffset(5, 3), Size = UDim2.fromOffset(10, 12), TextXAlignment = Enum.TextXAlignment.Left }, f)
 	local icon = new("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.55), Size = UDim2.fromOffset(38, 38), BackgroundTransparency = 1, Visible = false, ScaleType = Enum.ScaleType.Fit }, f)
 	local code = text({ AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.55), Size = UDim2.fromScale(1, 0.5), TextSize = 14, FontFace = MONO_BOLD, TextColor3 = AMBER, Text = "" }, f)
+	-- Tocar la ranura la usa (móvil o cursor libre con Alt).
+	local hit = new("TextButton", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 5 }, f)
+	hit.Activated:Connect(function()
+		InventoryUse.Use(i)
+	end)
 	return { frame = f, stroke = stroke, icon = icon, code = code, pop = new("UIScale", {}, f), occupied = false }
 end
 
--- ===== Cuota =====
-local quotaPanel = panel({ Name = "Cuota", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -28, 0, 64), Size = UDim2.fromOffset(270, 82), Visible = false }, gui)
-scaleOf(quotaPanel)
-local quotaTitle = text({ Text = "CUOTA", TextSize = 12, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 8), Size = UDim2.fromOffset(160, 14) }, quotaPanel)
-local moneyLabel = text({ Text = "", TextSize = 12, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Right, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 8), Size = UDim2.fromOffset(120, 14) }, quotaPanel)
-local quotaValue = text({ Text = "0 / 0", TextSize = 22, FontFace = MONO_BOLD, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 24), Size = UDim2.fromOffset(180, 26), RichText = true }, quotaPanel)
-local failLabel = text({ Text = "", TextSize = 11, TextColor3 = RED, TextXAlignment = Enum.TextXAlignment.Right, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 31), Size = UDim2.fromOffset(90, 14) }, quotaPanel)
-local _quotaTrack, quotaGhost, quotaFill = bar(quotaPanel, -12, 6, AMBER)
-quotaGhost.BackgroundTransparency = 1
-
 -- ===== Energía (generadores del nivel; hasta completarla el ascensor no baja) =====
-local powerPanel = panel({ Name = "Energia", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -28, 0, 154), Size = UDim2.fromOffset(270, 46), Visible = false }, gui)
+local powerPanel = panel({ Name = "Energia", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -28, 0, 64), Size = UDim2.fromOffset(270, 64), Visible = false }, gui)
 scaleOf(powerPanel)
 local powerTitle = text({ Text = "ENERGÍA", TextSize = 12, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 8), Size = UDim2.fromOffset(150, 14) }, powerPanel)
 local powerValue = text({ Text = "", TextSize = 13, FontFace = MONO_BOLD, TextXAlignment = Enum.TextXAlignment.Right, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 7), Size = UDim2.fromOffset(110, 16) }, powerPanel)
 local powerRow = new("Frame", { Position = UDim2.fromOffset(12, 28), Size = UDim2.new(1, -24, 0, 8), BackgroundTransparency = 1 }, powerPanel)
 new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6) }, powerRow)
 local powerCells: { Frame } = {}
+local moneyLabel = text({ Text = "", TextSize = 11, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 42), Size = UDim2.fromOffset(240, 14) }, powerPanel)
 
 -- ===== Viñeta y color de pantalla =====
 local function edge(anchor: Vector2, pos: UDim2, size: UDim2, rotation: number): Frame
@@ -220,7 +202,6 @@ local ghostHoldUntil = 0
 local shakeUntil = 0
 local staminaShown = 1
 local fullSince = 0
-local quotaShown = 0
 local lastQuota: Types.HudPayload? = nil
 
 local healthConn: RBXScriptConnection? = nil
@@ -249,43 +230,55 @@ player.CharacterAdded:Connect(watchCharacter)
 
 local function refreshSlots()
 	local capacity = player:GetAttribute("CarryCapacity")
-	local cap = if type(capacity) == "number" and capacity > 0 then capacity else Config.Economy.CarrySlots
-	local count = player:GetAttribute("CarryCount")
-	local n = if type(count) == "number" then count else 0
-	local raw = player:GetAttribute("CarryGlyphs")
-	local list = if type(raw) == "string" and raw ~= "" then string.split(raw, ",") else {}
+	local cap = if type(capacity) == "number" and capacity > 0 then capacity else 4
+	local list = InventoryUse.Items()
+	local lampOn = player:GetAttribute("LampOn") == true
 	while #slots < cap do
 		table.insert(slots, makeSlot(#slots + 1))
 	end
 	slotRow.Size = UDim2.fromOffset(cap * 64 + (cap - 1) * 8, 64)
 	slotsHolder.Size = UDim2.fromOffset(math.max(280, cap * 72), 88)
+	local used = 0
 	for i, s in slots do
 		s.frame.Visible = i <= cap
-		local occupied = i <= n
+		local id = list[i]
+		local occupied = id ~= nil and id ~= ""
+		if occupied then
+			used += 1
+		end
 		if occupied and not s.occupied then
 			s.pop.Scale = 1.18
 			TweenService:Create(s.pop, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 		end
 		s.occupied = occupied
-		s.stroke.Color = if occupied then AMBER else PAPER
-		s.stroke.Transparency = if occupied then 0.25 else 0.86
-		s.frame.BackgroundColor3 = if occupied then Color3.fromRGB(40, 33, 18) else INK
-		local glyph = list[i] or Config.Economy.DefaultGlyph
-		local art = if occupied then glyphs[glyph] else nil
-		s.icon.Visible = art ~= nil
-		if art then
-			s.icon.Image, s.icon.ImageRectOffset, s.icon.ImageRectSize = art.image, art.offset, art.size
-		end
-		s.code.Text = if occupied and not art then ((H.Glyphs :: any)[glyph] or "OBJ") else ""
+		local active = occupied and id == "Linterna" and lampOn
+		s.stroke.Color = if active then AMBER elseif occupied then PAPER else PAPER
+		s.stroke.Transparency = if active then 0.1 elseif occupied then 0.5 else 0.86
+		s.frame.BackgroundColor3 = if active then Color3.fromRGB(40, 33, 18) else INK
+		local def = if occupied then (Config.Inventory.Items :: any)[id] else nil
+		s.icon.Visible = false
+		s.code.Text = if def then def.Code else ""
+		s.code.TextColor3 = if active then AMBER else DIM
 	end
-	carryLabel.Text = string.format("CARGA %d/%d", n, cap)
-	local penalty = math.min(n * Config.Movement.CarryPenaltyPerItem, 0.5)
-	weightLabel.Text = if penalty > 0 then string.format("PESO  -%d%% VEL", math.floor(penalty * 100 + 0.5)) else ""
+	carryLabel.Text = string.format("INVENTARIO %d/%d", used, cap)
+	weightLabel.Text = ""
 end
 refreshSlots()
-for _, attr in { "CarryCount", "CarryCapacity", "CarryGlyphs" } do
+for _, attr in { "Inventory", "CarryCapacity", "LampOn" } do
 	player:GetAttributeChangedSignal(attr):Connect(refreshSlots)
 end
+
+-- Teclas 1..N: solo con el ratón bloqueado (en menús y minijuegos esas teclas son de la interfaz).
+local SLOT_KEYS = { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five }
+UserInputService.InputBegan:Connect(function(input, processed)
+	if processed or UserInputService.MouseBehavior ~= Enum.MouseBehavior.LockCenter then
+		return
+	end
+	local slot = table.find(SLOT_KEYS, input.KeyCode)
+	if slot and player:GetAttribute("InRun") == true then
+		InventoryUse.Use(slot)
+	end
+end)
 
 updateHud.OnClientEvent:Connect(function(payload: Types.HudPayload)
 	lastQuota = payload
@@ -346,30 +339,14 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 
 	-- Ranuras
-	slotsHolder.Visible = inRun
+	slotsHolder.Visible = inRun and (player:GetAttribute("CarryCapacity") or 0) > 0 -- inventario rápido: fase 2 del GDD
 
-	-- Cuota
 	local q = lastQuota
-	local quota = q and q.quota
-	quotaPanel.Visible = inRun and quota ~= nil and quota > 0
-	if q and quota and quota > 0 then
-		local deposited = q.deposited or 0
-		local done = deposited >= quota
-		quotaShown = smooth(quotaShown, math.clamp(deposited / quota, 0, 1), 6, dt)
-		quotaFill.Size = UDim2.fromScale(quotaShown, 1)
-		quotaFill.BackgroundColor3 = if done then GREEN else AMBER
-		local where = if q.runState == "Stopover" then "PARADA · PRÓXIMA" elseif q.zone then string.format("NIVEL %d ·", math.max(1, q.zone)) else ""
-		quotaTitle.Text = if done then where .. " CUMPLIDA" else where .. " CUOTA"
-		quotaTitle.TextColor3 = if done then GREEN else DIM
-		quotaValue.Text = string.format('%d <font color="#968F7C">/ %d</font>', deposited, quota)
-		moneyLabel.Text = if q.money then string.format("FONDO $%d", q.money) else ""
-		local fails = q.failures or 0
-		failLabel.Text = if fails > 0 then string.format("FALLOS %d/%d", fails, Config.Economy.Quota.MaxFailures) else ""
-	end
 
 	-- Energía
 	local needed = q and q.powerNeeded or 0
 	powerPanel.Visible = inRun and q ~= nil and q.runState == "Level" and needed > 0
+	moneyLabel.Text = if q and q.money then string.format("FONDO COMÚN $%d", q.money) else ""
 	if q and needed > 0 then
 		local doneP = q.powerDone or 0
 		local ok = doneP >= needed
@@ -381,8 +358,9 @@ RunService.RenderStepped:Connect(function(dt)
 			c.BackgroundColor3 = if i <= doneP then GREEN else PAPER
 			c.BackgroundTransparency = if i <= doneP then 0 else 0.85
 		end
-		powerTitle.Text = if ok then "ENERGÍA · ASCENSOR LISTO" else "ENERGÍA · REPARA GENERADORES"
-		powerTitle.TextColor3 = if ok then GREEN else DIM
+		local alertOn = q.alert == true and math.floor(now * 2) % 2 == 0
+		powerTitle.Text = if ok then "¡ALERTA! · VUELVAN AL ASCENSOR" else "ENERGÍA · REPARA GENERADORES"
+		powerTitle.TextColor3 = if ok then (if alertOn then RED else AMBER) else DIM
 		powerValue.Text = string.format("%d/%d", math.min(doneP, needed), needed)
 		powerValue.TextColor3 = if ok then GREEN else AMBER
 	end

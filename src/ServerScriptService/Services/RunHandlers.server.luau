@@ -62,18 +62,7 @@ requestDescend.OnServerInvoke = function(player: Player)
 		return { ok = false, err = "TOO_FAST" }
 	end
 	lastDescend[player] = now
-	local result = Runs.RequestDescend(player.UserId)
-	if result.ok and result.counting then
-		local run = Runs.GetByUser(player.UserId)
-		local members = if run then run.members else {}
-		for _, userId in members do
-			local p = Players:GetPlayerByUserId(userId)
-			if p and p ~= player then
-				p:SetAttribute("HudNotice", string.format("%s quiere avanzar: entren al ascensor (%d s)|%f", player.DisplayName, Config.Run.AdvanceCountdown, os.clock()))
-			end
-		end
-	end
-	return result
+	return Runs.RequestDescend(player.UserId)
 end
 Players.PlayerRemoving:Connect(function(player)
 	lastDescend[player] = nil
@@ -87,8 +76,8 @@ local function warnTimer(run: Runs.Run, left: number)
 		if left <= threshold and not warned[key] then
 			warned[key] = true
 			local text = if threshold >= 60
-				then string.format("Quedan %d min para que el ascensor parta", threshold // 60)
-				else string.format("¡Quedan %d s! Vuelvan al ascensor", threshold)
+				then string.format("Quedan %d min para el cierre del piso", threshold // 60)
+				else string.format("¡Quedan %d s para el cierre del piso!", threshold)
 			for _, userId in run.members do
 				local p = Players:GetPlayerByUserId(userId)
 				if p then
@@ -110,14 +99,9 @@ while true do
 			payload.money = run.money
 			payload.runState = run.state
 			payload.zone = run.zone
-			local stage = Config.Run.Stages[if run.state == "Level" then run.zone else run.zone + 1]
-			payload.quota = stage and stage.Quota
-			payload.deposited = run.deposited
-			payload.failures = run.failures
 			payload.powerDone = run.powerDone
 			payload.powerNeeded = run.powerNeeded
-			local deadline = run.advanceDeadline
-			payload.advanceIn = if deadline then math.max(0, math.ceil(deadline - os.clock())) else nil
+			payload.alert = run.alert
 			local left = Runs.LevelTimeLeft(run)
 			payload.levelLeft = if left then math.ceil(left) else nil
 			if left then

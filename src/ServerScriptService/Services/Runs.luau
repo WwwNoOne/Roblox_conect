@@ -1,5 +1,5 @@
 --!strict
--- Estado de partida en memoria (T03): dinero común, cuotas, paradas y viaje entre niveles.
+-- Estado de partida en memoria (T03): dinero común, energía del nivel, alerta, paradas y viaje entre niveles.
 -- Un solo servidor aloja la partida (sin matchmaking entre servidores). Los miembros vienen de Rooms.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -9,8 +9,6 @@ local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 local WorldRefs = require(Shared:WaitForChild("WorldRefs"))
 
-export type Item = { size: string, value: number, glyph: string? } -- glyph: icono de la ranura del HUD
-
 export type Run = {
 	code: string,
 	members: { number },
@@ -19,14 +17,11 @@ export type Run = {
 	zone: number, -- índice de la etapa alcanzada (0 = inicio)
 	travelT: number,
 	ended: boolean,
-	carried: { [number]: { Item } }, -- tesoros cargados por jugador (UserId)
 	upgrades: { [string]: number }, -- niveles de mejora del equipo
-	deposited: number, -- valor depositado en el nivel actual (se cobra al cerrarlo)
-	failures: number, -- cuotas falladas
-	advanceDeadline: number?, -- os.clock() en que parte el ascensor (cuenta atrás de Avanzar)
 	levelDeadline: number?, -- os.clock() en que se acaba el tiempo del nivel (Config.Run.LevelSeconds); nil fuera de un nivel
 	powerNeeded: number, -- generadores que hay que reparar para poder bajar (ObjectiveService; 0 = sin requisito)
 	powerDone: number, -- generadores reparados en el nivel actual
+	alert: boolean, -- energía completa: alerta roja hasta que el ascensor baja (GDD §2 «Clímax y escape»)
 }
 
 export type Result = { ok: boolean, err: string? }
@@ -42,19 +37,8 @@ local runOf: { [number]: string } = {}
 
 local stateChanged = Instance.new("BindableEvent")
 Runs.StateChanged = stateChanged.Event -- (code: string, state: Types.RunState)
-export type Settlement = {
-	quota: number,
-	deposited: number,
-	met: boolean,
-	payout: number,
-	bonus: number,
-	failures: number,
-	lostItems: number,
-	lost: boolean,
-}
-
-local settled = Instance.new("BindableEvent")
-Runs.Settled = settled.Event -- (code: string, info: Settlement)
+local alertStarted = Instance.new("BindableEvent")
+Runs.AlertStarted = alertStarted.Event -- (code: string)
 local ended = Instance.new("BindableEvent")
 Runs.Ended = ended.Event -- (code: string, result: "Won" | "Lost", reason: string)
 
@@ -187,14 +171,11 @@ function Runs.Start(code: string, members: { number })
 		zone = 0,
 		travelT = 0,
 		ended = false,
-		carried = {},
 		upgrades = {},
-		deposited = 0,
-		failures = 0,
-		advanceDeadline = nil,
 		levelDeadline = nil,
 		powerNeeded = 0,
 		powerDone = 0,
+		alert = false,
 	}
 	runs[code] = run
 	for _, userId in members do
@@ -241,44 +222,6 @@ function Runs.GetByUser(userId: number): Run?
 	return if code then runs[code] else nil
 end
 
--- Cierra el nivel: compara lo depositado con la cuota, paga y cuenta fallos. Niveles sin cuota: no hace nada.
-local function settle(run: Run)
-	local def = Config.Run.Stages[run.zone]
-	local quota = def and def.Quota
-	if not quota then
-		return
-	end
-	local q = Config.Economy.Quota
-	local deposited = run.deposited
-	local met = deposited >= quota
-	local bonus = if met then math.ceil(quota * q.BonusFraction) else 0
-	local payout = if met then deposited + bonus else math.floor(deposited * q.ShortfallFactor)
-	if not met then
-		run.failures += 1
-	end
-	run.money += payout
-	run.deposited = 0
-	local lostItems = 0
-	for userId, list in run.carried do
-		lostItems += #list
-		run.carried[userId] = {} -- lo no depositado se pierde al partir
-	end
-	local lost = run.failures >= q.MaxFailures
-	settled:Fire(run.code, {
-		quota = quota,
-		deposited = deposited,
-		met = met,
-		payout = payout,
-		bonus = bonus,
-		failures = run.failures,
-		lostItems = lostItems,
-		lost = lost,
-	} :: Settlement)
-	if lost then
-		finish(run, "Lost", "QuotaFailed")
-	end
-end
-
 local function aliveMembers(run: Run): { number }
 	local list = {}
 	for _, id in run.members do
@@ -289,34 +232,48 @@ local function aliveMembers(run: Run): { number }
 	return list
 end
 
-local function everyoneInside(run: Run): boolean
-	for _, id in aliveMembers(run) do
-		local root = aliveRoot(id)
-		if root and not isInsideElevator(root) then
-			return false
-		end
-	end
-	return true
-end
-
--- Parte hacia la siguiente etapa: cierra el nivel (cuota) y empieza el viaje sellado.
+-- Parte hacia la siguiente etapa: empieza el viaje sellado.
 local function depart(run: Run)
-	run.advanceDeadline = nil
 	run.levelDeadline = nil
 	run.powerNeeded = 0
 	run.powerDone = 0
-	if run.state == "Level" then
-		settle(run)
-		if run.ended then
-			return -- la partida terminó por cuotas falladas
-		end
-	end
+	run.alert = false
 	run.travelT = 0
 	setState(run, "Descending")
 end
 
--- Cualquier miembro puede pedir avanzar. Solo (un único vivo): parte ya. Con más: cuenta atrás para que los demás entren.
-function Runs.RequestDescend(userId: number): Result & { counting: boolean? }
+-- Hueco n-ésimo junto a un punto de entrada/salida: varios jugadores teletransportados al mismo punto se solapan y la física
+-- expulsa a alguno bajo el suelo (cae al vacío).
+local SPREAD_OFFSETS = {
+	Vector3.zero,
+	Vector3.new(2.5, 0, 0),
+	Vector3.new(-2.5, 0, 0),
+	Vector3.new(0, 0, -2.5),
+	Vector3.new(2.5, 0, -2.5),
+	Vector3.new(-2.5, 0, -2.5),
+}
+local function spreadCFrame(att: Attachment, n: number): CFrame
+	return att.WorldCFrame * CFrame.new(SPREAD_OFFSETS[(n - 1) % #SPREAD_OFFSETS + 1])
+end
+
+-- Sube a bordo (junto a la entrada) a quien sigue fuera del ascensor.
+local function boardStragglers(run: Run)
+	local sub = elevator()
+	local entry = sub and sub:FindFirstChild("EntryPoint", true)
+	local n = 0
+	for _, id in aliveMembers(run) do
+		local root = aliveRoot(id)
+		if root and not isInsideElevator(root) and entry and entry:IsA("Attachment") then
+			n += 1
+			root.CFrame = spreadCFrame(entry, n)
+			root.AssemblyLinearVelocity = Vector3.zero
+		end
+	end
+end
+
+-- Evacuación (GDD §2): cualquier miembro vivo dentro del ascensor puede bajar en cuanto la energía está completa. Quien siga fuera
+-- sube a bordo (Config.Run.BoardStragglers, provisional hasta el rescate). En el último nivel, evacuar gana la partida.
+function Runs.RequestDescend(userId: number): Result
 	local run = Runs.GetByUser(userId)
 	if not run or run.ended then
 		return { ok = false, err = "NO_RUN" }
@@ -324,25 +281,22 @@ function Runs.RequestDescend(userId: number): Result & { counting: boolean? }
 	if run.state ~= "Level" and run.state ~= "Stopover" then
 		return { ok = false, err = "NOT_DOCKED" }
 	end
-	if run.zone >= #Config.Run.Stages then
-		return { ok = false, err = "ALREADY_AT_BOTTOM" }
-	end
-	if run.advanceDeadline then
-		return { ok = false, err = "ALREADY_COUNTING" }
-	end
 	local root = aliveRoot(userId)
 	if not root or not isInsideElevator(root) then
 		return { ok = false, err = "NOT_INSIDE" }
 	end
 	if run.state == "Level" and run.powerDone < run.powerNeeded then
-		return { ok = false, err = "POWER_OFF" } -- faltan generadores por reparar (el temporizador del nivel sigue partiendo solo)
+		return { ok = false, err = "POWER_OFF" } -- faltan generadores por reparar
 	end
-	if #aliveMembers(run) <= 1 or everyoneInside(run) then
-		depart(run)
+	if run.zone >= #Config.Run.Stages then
+		finish(run, "Won", "Evacuated")
 		return { ok = true }
 	end
-	run.advanceDeadline = os.clock() + Config.Run.AdvanceCountdown
-	return { ok = true, counting = true }
+	if Config.Run.BoardStragglers then
+		boardStragglers(run)
+	end
+	depart(run)
+	return { ok = true }
 end
 
 -- Libera la partida terminada: los miembros dejan de ser espectadores y pueden reaparecer.
@@ -365,20 +319,6 @@ function Runs.Close(code: string)
 	end
 	Runs.ReturnHome(run.members)
 	showOnlyMap(nil) -- de vuelta en el lobby no hace falta ningún nivel cargado
-end
-
--- Hueco n-ésimo junto a un punto de entrada/salida: varios jugadores teletransportados al mismo punto se solapan y la física
--- expulsa a alguno bajo el suelo (cae al vacío).
-local SPREAD_OFFSETS = {
-	Vector3.zero,
-	Vector3.new(2.5, 0, 0),
-	Vector3.new(-2.5, 0, 0),
-	Vector3.new(0, 0, -2.5),
-	Vector3.new(2.5, 0, -2.5),
-	Vector3.new(-2.5, 0, -2.5),
-}
-local function spreadCFrame(att: Attachment, n: number): CFrame
-	return att.WorldCFrame * CFrame.new(SPREAD_OFFSETS[(n - 1) % #SPREAD_OFFSETS + 1])
 end
 
 -- Devuelve el ascensor al lobby; quien estaba dentro viaja con él y quien estaba fuera aparece en la salida.
@@ -428,27 +368,12 @@ function Runs.RemoveUser(userId: number)
 	end
 end
 
--- Sube a bordo (junto a la entrada) a quien sigue fuera del ascensor.
-local function boardStragglers(run: Run)
-	local sub = elevator()
-	local entry = sub and sub:FindFirstChild("EntryPoint", true)
-	local n = 0
-	for _, id in aliveMembers(run) do
-		local root = aliveRoot(id)
-		if root and not isInsideElevator(root) and entry and entry:IsA("Attachment") then
-			n += 1
-			root.CFrame = spreadCFrame(entry, n)
-			root.AssemblyLinearVelocity = Vector3.zero
-		end
-	end
-end
-
 function Runs.Step(dt: number)
 	for _, run in runs do
 		if run.ended then
 			continue
 		end
-		-- Muertes: espectador, se pierde lo que cargaba; todos muertos = derrota.
+		-- Muertes: espectador; todos muertos = derrota.
 		local alive = 0
 		for _, userId in run.members do
 			local p = Players:GetPlayerByUserId(userId)
@@ -457,12 +382,7 @@ function Runs.Step(dt: number)
 			if p then
 				p:SetAttribute("RunAlive", not dead)
 			end
-			if dead then
-				if p and #(run.carried[userId] or {}) > 0 then
-					run.carried[userId] = {}
-					p:SetAttribute("CarryCount", 0)
-				end
-			else
+			if not dead then
 				alive += 1
 			end
 		end
@@ -480,25 +400,11 @@ function Runs.Step(dt: number)
 				setState(run, if target.Kind == "Parada" then "Stopover" else "Level")
 				run.levelDeadline = if target.Kind == "Parada" then nil else os.clock() + Config.Run.LevelSeconds
 			end
-		elseif run.advanceDeadline and (run.state == "Level" or run.state == "Stopover") then
-			local timedOut = os.clock() >= run.advanceDeadline
-			if timedOut or everyoneInside(run) then
-				if timedOut then
-					-- Quien no llegó a tiempo es subido a bordo para no quedar atrás.
-					boardStragglers(run)
-				end
-				depart(run)
-			end
 		end
-		-- Se acabó el tiempo del nivel: el ascensor parte solo (cuota incluida) y en el último nivel se pierde la partida.
+		-- Se acabó el tiempo del nivel: derrota (Config.Run.LevelSeconds).
 		if not run.ended and run.state == "Level" and run.levelDeadline and os.clock() >= run.levelDeadline then
 			run.levelDeadline = nil
-			if run.zone >= #Config.Run.Stages then
-				finish(run, "Lost", "TimeUp")
-			else
-				boardStragglers(run)
-				depart(run)
-			end
+			finish(run, "Lost", "TimeUp")
 		end
 	end
 end
@@ -514,6 +420,15 @@ function Runs.AddMoney(code: string, amount: number)
 	local run = runs[code]
 	if run and not run.ended then
 		run.money += amount
+	end
+end
+
+-- Energía completa del nivel (ObjectiveService): alerta roja hasta que el ascensor baja.
+function Runs.SetAlert(code: string)
+	local run = runs[code]
+	if run and not run.ended and run.state == "Level" and not run.alert then
+		run.alert = true
+		alertStarted:Fire(run.code)
 	end
 end
 

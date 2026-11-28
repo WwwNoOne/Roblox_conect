@@ -4,7 +4,7 @@
 --   * Andar hacia atrás o de lado es más lento; correr (Shift / L3 / botón táctil) solo hacia delante.
 --   * Estamina del servidor (StaminaService): el cliente predice el sprint durante SprintGrace y luego obedece al atributo Sprinting,
 --     así no se nota la latencia pero no se puede correr más de lo que el servidor permite. Agotado: se camina más lento y no se salta.
---   * Peso: cada objeto cargado (CarryCount) resta velocidad. Con poca vida se cojea un poco.
+--   * Con poca vida se cojea un poco.
 --   * Agacharse (C / B / botón táctil, alterna): más lento, sin saltar, cámara baja (CameraMotion) y los enemigos te oyen a menos
 --     distancia (atributo Crouching del servidor). No te levantas si hay techo encima; Espacio también te levanta.
 --   * Aterrizajes: mide la velocidad de caída; un golpe fuerte frena un momento y reproduce la animación de aterrizaje.
@@ -259,10 +259,6 @@ RunService.Heartbeat:Connect(function(dt)
 	-- Velocidad objetivo
 	local target = if crouching then M.CrouchSpeed elseif sprinting then M.SprintSpeed else M.WalkSpeed
 	target *= dirFactor
-	local carry = player:GetAttribute("CarryCount")
-	if type(carry) == "number" and carry > 0 then
-		target *= math.max(0.5, 1 - carry * M.CarryPenaltyPerItem)
-	end
 	if exhausted then
 		target *= M.ExhaustedFactor
 	end

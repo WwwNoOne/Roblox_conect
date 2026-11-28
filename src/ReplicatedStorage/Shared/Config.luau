@@ -18,31 +18,30 @@ local Upgrades = table.freeze({
 -- Etapas en orden: Fábrica -> Pantano -> Hospital -> Escuela -> Mansión -> Centro comercial (final), con una Parada entre cada
 -- nivel. Map = carpeta en Workspace.Maps.
 -- Kind "Level": se sale a explorar (puerta abierta). Kind "Parada": nadie sale; se vende/compra desde dentro.
--- Beacon = true: el nivel tiene el objetivo final (victoria al activarlo). TODO(GDD): condición de victoria por definir.
--- Quota (opcional): valor de tesoros a depositar en ese nivel; el último nivel no tiene cuota.
+-- Rediseño 2026-11-28 (GDD §2): sin cuota de tesoros. Se baja al reparar los generadores (Objectives.Generator) con al menos un
+-- jugador vivo dentro del ascensor; evacuar el último nivel gana la partida.
 local Run = table.freeze({
 	StartMoney = 0,
-	BeaconHoldSeconds = 5, -- mantener E para activar la baliza (ProximityPrompt.HoldDuration)
 	EndScreenSeconds = 8, -- tiempo de la pantalla final antes de volver a la sala
 	TravelSeconds = 20, -- duración del viaje entre etapas
-	-- Temporizador de cada nivel (solo en Kind "Level"): al llegar a 0 el ascensor parte solo (la tripulación que sigue fuera es
-	-- subida a bordo, se cierra la cuota como si hubieran pulsado Avanzar) y en el último nivel la partida se pierde por tiempo.
+	-- Temporizador de cada nivel (solo en Kind "Level"). Al llegar a 0 la partida se pierde (decisión 2026-11-28; el GDD aún
+	-- valora una salida de emergencia).
 	LevelSeconds = 600, -- 10 minutos
 	LevelWarnings = { 120, 60, 30, 10 }, -- avisos (segundos restantes)
-	-- Al pulsar Avanzar con más de un jugador vivo, los demás tienen este tiempo para entrar; con todos dentro se parte antes.
-	AdvanceCountdown = 60,
+	-- Al bajar, quien sigue vivo fuera del ascensor sube a bordo. Provisional hasta el rescate en el siguiente piso (GDD §3).
+	BoardStragglers = true,
 	Stages = table.freeze({
-		table.freeze({ Kind = "Level", Map = "Level_1", Quota = 400 }),
+		table.freeze({ Kind = "Level", Map = "Level_1" }),
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_2", Quota = 200 }),
+		table.freeze({ Kind = "Level", Map = "Level_2" }),
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_3", Quota = 500 }), -- Hospital
+		table.freeze({ Kind = "Level", Map = "Level_3" }), -- Hospital
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_4", Quota = 600 }), -- Escuela
+		table.freeze({ Kind = "Level", Map = "Level_4" }), -- Escuela
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_5", Quota = 700 }), -- Mansión
+		table.freeze({ Kind = "Level", Map = "Level_5" }), -- Mansión
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_6", Beacon = true }), -- Centro comercial (final)
+		table.freeze({ Kind = "Level", Map = "Level_6" }), -- Centro comercial (final)
 	}),
 })
 
@@ -51,6 +50,8 @@ local Run = table.freeze({
 -- Ambusher (espera en esquinas/escondites, lanza screamer 2D, baja vida y huye).
 -- Los jugadores caminan a Sprint.WalkSpeed (16) y corren a Sprint.Speed (34).
 local Monster = table.freeze({
+	-- Criaturas desactivadas (2026-11-28) mientras se implementa el rediseño de energía y se pulen. true = vuelven a aparecer.
+	Enabled = false,
 	Length = 8, -- alto de referencia del modelo 2.5D (Root 2x8x2)
 	KeepModelScale = true, -- respeta la escala de las plantillas 2.5D de Codex
 	BodyRadius = 2.0, -- radio de la esfera de colisión contra paredes y puertas
@@ -374,14 +375,13 @@ local Level = table.freeze({
 -- Steps veces). Fallar suelta chispas, hace ruido y resta un paso. Hasta reparar Needed generadores el ascensor no puede bajar
 -- (el temporizador del nivel sigue partiendo solo).
 -- Cajas fuertes: van en los PuzzleSpawn cuyo Part padre empieza por "Cofre". Se abren con un dial de combinación (Steps números,
--- 0..Numbers-1): al pasar por el número correcto se oye un clic; se fija con Espacio. Dentro hay tesoros (Loot).
+-- 0..Numbers-1): al pasar por el número correcto se oye un clic; se fija con Espacio. Al abrirse da monedas al fondo común (Coins).
 local Objectives = table.freeze({
 	UseDistance = 10, -- studs máx. para abrir el minijuego; a más de UseDistance + 4 se cierra solo
 	Generator = table.freeze({
 		Template = "Generator", -- Model opcional en GameAssets (contrato: Body, PromptAttachment, Screen, StatusLight, Fan, ExhaustPoint, SparkPoint); sin él se construye uno de piezas (Props)
-		Base = 2, -- generadores necesarios con 1 jugador
-		PerExtraPlayers = 2, -- +1 necesario por cada 2 jugadores adicionales
-		Spare = 1, -- generadores extra que aparecen (no hace falta repararlos todos)
+		NeededByPlayers = { 2, 3, 3, 4, 4 }, -- generadores necesarios según el tamaño del grupo (1..5; GDD §3, valores de prueba)
+		Spare = 1, -- generadores extra que aparecen (no hace falta repararlos todos; también iluminan su sector)
 		Steps = 3, -- calibraciones correctas para repararlo
 		Period = { 1.25, 1.05, 0.9 }, -- segundos que tarda la aguja en cruzar el medidor, por paso
 		ZoneWidth = { 0.24, 0.18, 0.13 }, -- ancho de la franja válida (fracción del medidor), por paso
@@ -402,7 +402,7 @@ local Objectives = table.freeze({
 		ProbesPerSecond = 14, -- límite de consultas del dial (cada número que se pasa)
 		LockoutSeconds = 2.5, -- bloqueo tras fijar un número incorrecto
 		NoiseRadius = 50,
-		Loot = { "Large", "Medium" }, -- tesoros que aparecen dentro al abrirla
+		Coins = 60, -- monedas al fondo común al abrirla (provisional hasta las monedas y suministros de la fase 2 del GDD)
 		OpenSeconds = 1.6, -- duración de la animación de la puerta
 		HoldSeconds = 0.3,
 	}),
@@ -440,38 +440,35 @@ local Objectives = table.freeze({
 	}),
 })
 
+-- Energía e iluminación por sectores (GDD §3 «Iluminación mixta»; SectorLighting.client). Cada generador colocado define un sector:
+-- las luces del mapa pertenecen al generador más cercano. Sin reparar, el sector queda a oscuras salvo los circuitos principales
+-- (una fracción de las luces, tenues e intermitentes). Al repararlo vuelve la luz normal. Con la energía requerida completa empieza
+-- la alerta: las luces encendidas pasan a rojo hasta que el ascensor baja. Valores de prueba.
+local Power = table.freeze({
+	MainCircuitFraction = 0.3, -- fracción de luces de cada sector sin energía que siguen tenues (para orientarse)
+	DimFactor = 0.3, -- brillo de esas luces respecto al original
+	FlickerChance = 0.35, -- fracción de las luces tenues que además parpadean
+	AlertColor = Color3.fromRGB(255, 38, 28),
+	AlertPulseSeconds = 1.6, -- periodo del latido rojo de la alerta
+	AlertPulseMin = 0.55, -- brillo mínimo del latido (fracción del original)
+	AlertNotice = "¡ALERTA! Energía restablecida: vuelvan al ascensor",
+})
+
+-- Inventario rápido (GDD §3; InventoryService + SurvivalHud). Ranuras por jugador, se usan con 1..Slots o tocando la ranura.
+-- La linterna ocupa una ranura desde el principio; las demás quedan para las utilidades (por decidir en el GDD).
+local Inventory = table.freeze({
+	Slots = 4, -- GDD: 3-4, capacidad base por definir
+	StartItems = { "Linterna" }, -- en orden de ranura
+	Items = table.freeze({
+		Linterna = table.freeze({ Name = "Linterna", Code = "LUZ" }), -- Code: texto de la ranura si no hay icono
+	}),
+})
+
 local Economy = table.freeze({
 	CarrySlots = 4, -- objetos que lleva cada jugador (1 por slot)
-	-- Objetos de recolección (para la cuota). Kit = carpeta de GameAssets con los modelos de Codex; cada Model lleva el atributo
-	-- ClaseSugerida ("Small" | "Medium" | "Large") que decide su valor. Scale: tamaño sobre el modelo del kit (miden 3-5 studs);
-	-- Color: luz propia para localizarlos en la oscuridad. Sin modelos del kit se usa una pieza provisional.
-	Kit = "Kit_Objetos_De_Recoleccion",
-	-- Icono de la ranura del HUD según la carpeta del kit de la que sale el objeto; DefaultGlyph si no está.
-	KitGlyphs = table.freeze({ Documentos = "report", Almacenamiento_De_Datos = "disk", Equipo_De_Fabrica = "gauge" }),
+	-- Las ranuras del HUD (SurvivalHud) quedan ocultas hasta el inventario rápido de la fase 2 del GDD; los tesoros y la cuota se
+	-- retiraron el 2026-11-28. DefaultGlyph: icono por defecto de una ranura.
 	DefaultGlyph = "gauge",
-	Treasure = table.freeze({
-		Small = table.freeze({ Value = 25, Size = Vector3.new(2, 1, 2), Color = Color3.fromRGB(240, 200, 80), Scale = 1.4 }),
-		Medium = table.freeze({ Value = 75, Size = Vector3.new(3, 1.5, 3), Color = Color3.fromRGB(120, 220, 240), Scale = 1.4 }),
-		Large = table.freeze({ Value = 200, Size = Vector3.new(4, 2.5, 4), Color = Color3.fromRGB(230, 90, 220), Scale = 1.4 }),
-	}),
-	-- Reparto por nivel (EconomyHandlers.spawnTreasure). Se buscan huecos en el suelo de las piezas del laberinto generado (más en las
-	-- salas que en los pasillos) y cada TreasureSpawn (Attachment) colocado a mano en una pieza cuenta como hueco. Se llenan los
-	-- necesarios para que el valor total sea >= cuota * margen (y no mucho más); las posiciones cambian en cada partida.
-	Balance = table.freeze({
-		Margin = 1.4, -- el valor repartido es la cuota x esto: la cuota y "un poco más" para cubrir pérdidas y comprar equipo
-		PerUpgradeLevel = 0.05, -- +margen por cada nivel de mejora comprado (equipo más fuerte recoge más; el extra paga más mejoras)
-		PerExtraPlayer = 0.08, -- +margen por jugador adicional a 1 (más manos, más tesoros)
-		MaxMargin = 2.0,
-		MaxOver = 1.6, -- el total repartido no pasa de cuota x margen x esto (evita niveles regalados)
-		FillFraction = 0.35, -- fracción de huecos que se llenan (antes de ajustar al valor objetivo)
-		MinCount = 10, -- mínimo de tesoros por nivel (si hay huecos)
-	}),
-	-- Cuota por nivel: se deposita en el ascensor durante el nivel y se cobra al cerrarlo.
-	Quota = table.freeze({
-		BonusFraction = 0.5, -- cuota cumplida: pago = depositado + cuota * BonusFraction (extra para equipamiento)
-		ShortfallFactor = 0.75, -- cuota fallida: pago = depositado * ShortfallFactor y suma un fallo
-		MaxFailures = 2, -- al llegar a este número de fallos se pierde (GDD: subir a 3 con más niveles)
-	}),
 	StationUseDistance = 14, -- studs máx. a la estación (validación de remotos)
 	-- TODO(GDD): mejoras de la tienda por definir (hoy solo la linterna).
 	Shop = table.freeze({ Lamp = Upgrades.Lamp }),
@@ -535,7 +532,6 @@ local Movement = table.freeze({
 	BackwardFactor = 0.75, -- andar hacia atrás es más lento
 	StrafeFactor = 0.9, -- y de lado
 	SprintMinForward = 0.35, -- solo se corre hacia delante (producto escalar con la mirada)
-	CarryPenaltyPerItem = 0.04, -- -4 % de velocidad por objeto cargado (GDD: el botín pesa)
 	ExhaustedFactor = 0.85, -- agotado: se camina más lento
 	LowHealthFraction = 0.25, -- por debajo de esta vida se cojea...
 	LowHealthFactor = 0.88, -- ...a esta fracción de la velocidad
@@ -768,18 +764,13 @@ return table.freeze({
 	LampFillAngle = 120, -- luz de relleno corta y suave para iluminar el suelo cercano (ponla en 0 brillo para quitarla)
 	LampFillRange = 14,
 	LampFillBrightness = 1.6,
-	-- Calidad baja (QualityTier.IsLow): se apagan las luces locales a más de esta distancia de la cámara y el aura del jugador.
+	-- Calidad baja (QualityTier.IsLow): se apagan las luces locales a más de esta distancia de la cámara.
 	LightCullDistance = 170, -- calidad media/alta: luces locales más lejos que esto se apagan (el Nivel 2 tiene ~160 luces)
 	LowQualityLightCullDistance = 100,
 	LowQualityLightCullInterval = 0.5,
-	TreasureGlowRange = 18, -- luz propia de cada tesoro para localizarlo en la oscuridad
-	TreasureGlowBrightness = 2,
 	LampOriginOffset = 0.4, -- studs por delante de la cabeza donde nace la luz (antes 1.2)
 	LampToggleCooldown = 0.25,
 	-- Aura tenue alrededor del jugador (solo la ve su cliente), para no quedar en negro total. Brillo 0 = desactivada.
-	PlayerGlowRange = 16,
-	PlayerGlowBrightness = 0.9,
-	PlayerGlowColor = Color3.fromRGB(235, 225, 190),
 
 	-- Nivel de calidad de efectos visuales (QualityTier, solo cliente). Niveles de Roblox 1-10 -> Tier 1 baja, 2 media, 3 alta.
 	Quality = table.freeze({
@@ -808,6 +799,8 @@ return table.freeze({
 	Economy = Economy,
 	Level = Level,
 	Objectives = Objectives,
+	Power = Power,
+	Inventory = Inventory,
 	Hiding = Hiding,
 	LevelAtmosphere = LevelAtmosphere,
 	Monster = Monster,

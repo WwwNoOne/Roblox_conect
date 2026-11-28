@@ -23,8 +23,6 @@ local MESSAGES: { [string]: string } = {
 	NOT_DOCKED = "El ascensor está en movimiento",
 	NOT_LEVEL = "Solo se sale en los niveles",
 	NOT_ENOUGH_MONEY = "No hay dinero suficiente",
-	ALREADY_COUNTING = "Ya hay una cuenta atrás en marcha",
-	ALREADY_AT_BOTTOM = "Este es el último nivel",
 	POWER_OFF = "Sin energía: reparen los generadores primero",
 }
 
@@ -185,11 +183,7 @@ end, "1")
 local advanceBtn = button("Avanzar al siguiente nivel", nil, function()
 	local r = requestDescend:InvokeServer()
 	if r and r.ok then
-		if r.counting then
-			status.Text = string.format("Cuenta atrás: los demás tienen %d s para entrar", Config.Run.AdvanceCountdown)
-		else
-			gui.Enabled = false
-		end
+		gui.Enabled = false
 	else
 		say(if r then r.err else nil)
 	end
@@ -207,12 +201,11 @@ local function refresh()
 	moneyLabel.Text = string.format("Fondo común: $%d", p.money or 0)
 	local state = p.runState
 	setEnabled(exitBtn, state == "Level")
-	local canAdvance = (state == "Level" or state == "Stopover") and (p.zone or 0) < #Config.Run.Stages and p.advanceIn == nil
-	setEnabled(advanceBtn, canAdvance)
-	advanceBtn.Text = if p.advanceIn then string.format("[2] Partiendo en %d s...", p.advanceIn) else "[2] Avanzar al siguiente nivel"
-	if p.advanceIn then
-		status.Text = "Todos deben estar dentro del ascensor antes de que termine la cuenta"
-	end
+	local docked = state == "Level" or state == "Stopover"
+	local lastStage = (p.zone or 0) >= #Config.Run.Stages
+	local powered = state ~= "Level" or (p.powerDone or 0) >= (p.powerNeeded or 0)
+	setEnabled(advanceBtn, docked and powered)
+	advanceBtn.Text = if lastStage then "[2] Evacuar (fin de la partida)" elseif powered then "[2] Bajar al siguiente piso" else "[2] Bajar (sin energía)"
 	if state == "Descending" or state == "Won" or state == "Lost" then
 		gui.Enabled = false
 	end

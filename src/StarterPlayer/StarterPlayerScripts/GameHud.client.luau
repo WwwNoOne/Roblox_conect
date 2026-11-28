@@ -50,11 +50,11 @@ invLabel.Parent = frame
 local function refreshInfo(money: number?)
 	local moneyText = if money then string.format("$%d  ", money) else ""
 	local lamp = if player:GetAttribute("LampOn") then "ON" else "OFF"
-	invLabel.Text = string.format("%sSlots %d/%d  [F] %s", moneyText, player:GetAttribute("CarryCount") or 0, player:GetAttribute("CarryCapacity") or 0, lamp)
+	invLabel.Text = string.format("%s[F] %s", moneyText, lamp)
 end
 refreshInfo(nil)
 local lastMoney: number? = nil
-for _, attr in { "LampOn", "CarryCount", "CarryCapacity" } do
+for _, attr in { "LampOn" } do
 	player:GetAttributeChangedSignal(attr):Connect(function()
 		refreshInfo(lastMoney)
 	end)
@@ -127,8 +127,10 @@ updateHud.OnClientEvent:Connect(function(payload: Types.HudPayload)
 	else
 		levelLabel.Text = ""
 	end
-	if payload.quota then
-		quotaLabel.Text = string.format("Cuota %d/%d   Fallos %d/%d", payload.deposited or 0, payload.quota, payload.failures or 0, Config.Economy.Quota.MaxFailures)
+	if payload.runState == "Level" and (payload.powerNeeded or 0) > 0 then
+		quotaLabel.Text = if payload.alert
+			then "¡ALERTA! Vuelvan al ascensor"
+			else string.format("Energía %d/%d", payload.powerDone or 0, payload.powerNeeded or 0)
 	else
 		quotaLabel.Text = ""
 	end

@@ -2,7 +2,7 @@
 -- Objetivos del nivel (GDD §3): generadores que reparar y cajas fuertes que abrir. Servidor autoritativo; parámetros en
 -- Config.Objectives. Al empezar un nivel (Runs.StateChanged "Level") coloca los modelos (Props) en los marcadores del mapa cargado:
 --   * MachineSpawn -> generador. Se reparan Needed (según jugadores) de los que aparecen; hasta entonces Runs no deja bajar (POWER_OFF).
---   * PuzzleSpawn cuyo Part padre empieza por "Cofre" -> caja fuerte con combinación aleatoria y botín dentro (TreasureSpawner).
+--   * PuzzleSpawn cuyo Part padre empieza por "Cofre" -> caja fuerte con combinación aleatoria; al abrirla da monedas al fondo común.
 --   * PuzzleSpawn cuyo Part padre empieza por "Puerta" -> persiana en el vano, con panel de interruptores a cada lado (atajo).
 -- El minijuego lo dibuja PuzzleClient; aquí se valida cada acción (PuzzleAction). Un objeto solo lo usa un jugador a la vez.
 local Players = game:GetService("Players")
@@ -15,7 +15,6 @@ local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
 local Props = require(script.Parent:WaitForChild("Props"))
-local TreasureSpawner = require(script.Parent:WaitForChild("TreasureSpawner"))
 local Noise = require(script.Parent:WaitForChild("Noise"))
 
 local O = Config.Objectives
@@ -31,6 +30,12 @@ local puzzleAction = remotes:WaitForChild("PuzzleAction") :: RemoteFunction
 local folder = Instance.new("Folder")
 folder.Name = "RunObjectives"
 folder.Parent = workspace
+
+-- Sectores de energía (SectorLighting.client): un Vector3Value por generador colocado, con atributo Powered. Va en ReplicatedStorage
+-- porque con StreamingEnabled el cliente no recibe los generadores lejanos. La alerta es el atributo PowerRestored del Workspace.
+local grid = Instance.new("Folder")
+grid.Name = "PowerGrid"
+grid.Parent = ReplicatedStorage
 
 local RED = Color3.fromRGB(220, 50, 40)
 local AMBER = Color3.fromRGB(230, 170, 50)
@@ -216,6 +221,10 @@ end
 
 local function completeGenerator(g: Generator, by: Player)
 	g.repaired = true
+	local sector = grid:FindFirstChild(g.id)
+	if sector then
+		sector:SetAttribute("Powered", true)
+	end
 	g.prompt.Enabled = false
 	refreshGenerator(g)
 	local hum = g.model:FindFirstChild("Hum", true)
@@ -240,8 +249,9 @@ local function completeGenerator(g: Generator, by: Player)
 		run.powerDone += 1
 		local done, needed = run.powerDone, run.powerNeeded
 		if done == needed then
-			noticeRun("Energía restablecida: el ascensor ya puede bajar")
+			noticeRun(Config.Power.AlertNotice)
 			workspace:SetAttribute("PowerRestored", true)
+			Runs.SetAlert(run.code)
 		elseif done < needed then
 			noticeRun(string.format("%s reparó %s (%d/%d)", by.DisplayName, g.label, done, needed))
 		else
@@ -346,22 +356,12 @@ local function completeSafe(s: Safe, by: Player)
 	task.delay(0.35, function()
 		openSafeDoor(s)
 	end)
-	-- Botín dentro: un tesoro por punto (LootPoint, LootPoint2...), a escala del hueco.
-	local points: { Attachment } = {}
-	for _, d in s.model:GetDescendants() do
-		if d:IsA("Attachment") and string.sub(d.Name, 1, 9) == "LootPoint" then
-			table.insert(points, d)
-		end
-	end
-	table.sort(points, function(a, b)
-		return a.Name < b.Name
-	end)
-	local yaw = select(2, s.model:GetPivot():ToEulerAnglesYXZ())
-	for i, tier in S.Loot do
-		local p = points[i]
-		if p then
-			TreasureSpawner.Spawn(p.WorldPosition, tier, { maxSize = Vector3.new(2.6, 1.6, 2.2), yaw = yaw })
-		end
+	-- Monedas al fondo común (provisional hasta monedas y suministros, fase 2 del GDD).
+	local run = activeRun and Runs.Get(activeRun)
+	if run then
+		Runs.AddMoney(run.code, S.Coins)
+		noticeRun(string.format("%s abrió %s: +$%d al fondo común", by.DisplayName, s.label, S.Coins))
+		return
 	end
 	notice(by, s.label .. " abierta")
 end
@@ -658,6 +658,7 @@ local function clearAll()
 	end
 	table.clear(objectives)
 	folder:ClearAllChildren()
+	grid:ClearAllChildren()
 	workspace:SetAttribute("PowerRestored", nil)
 end
 
@@ -718,7 +719,7 @@ end
 
 -- Devuelve (lo que ignoran los rayos de pared/suelo, piezas visibles del mapa con las que no solaparse).
 local function placementLists(): ({ Instance }, { BasePart })
-	local rays: { Instance } = { folder, TreasureSpawner.Folder }
+	local rays: { Instance } = { folder }
 	local solids: { BasePart } = {}
 	for _, p in Players:GetPlayers() do
 		if p.Character then
@@ -769,7 +770,8 @@ local function spawnObjectives(run: Runs.Run)
 	shuffle(machines)
 
 	local players = #run.members
-	local needed = math.min(#machines, G.Base + math.floor(math.max(0, players - 1) / G.PerExtraPlayers))
+	local byPlayers = G.NeededByPlayers
+	local needed = math.min(#machines, byPlayers[math.clamp(players, 1, #byPlayers)])
 	local count = math.min(#machines, needed + G.Spare)
 	for i = 1, count do
 		local model = Props.Make("Generator")
@@ -794,6 +796,11 @@ local function spawnObjectives(run: Runs.Run)
 		end)
 		refreshGenerator(g)
 		objectives[g.id] = g
+		local sector = Instance.new("Vector3Value")
+		sector.Name = g.id
+		sector.Value = model:GetPivot().Position
+		sector:SetAttribute("Powered", false)
+		sector.Parent = grid
 	end
 	run.powerNeeded = needed
 	run.powerDone = 0

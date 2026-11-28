@@ -1595,6 +1595,9 @@ Runs.StateChanged:Connect(function(code: string, state: Types.RunState)
 	end
 	if state == "Level" then
 		destroyAll()
+		if not K.Enabled then
+			return -- criaturas desactivadas (Config.Monster.Enabled) mientras se pulen
+		end
 		-- Medio segundo después: ObjectiveService ya colocó las persianas (RunObjectives) y la red de navegación las tiene en cuenta.
 		task.delay(0.5, function()
 			local now = Runs.Get(code)

@@ -7,13 +7,10 @@ export type HudPayload = {
 	money: number?,
 	runState: RunState?,
 	zone: number?, -- etapa actual/última alcanzada (0 = inicio)
-	quota: number?, -- cuota del nivel actual (o del siguiente, en la Parada)
-	deposited: number?, -- valor depositado en el nivel actual
-	failures: number?, -- cuotas falladas
 	levelLeft: number?, -- segundos que quedan del nivel (temporizador de 10 min); nil fuera de un nivel
-	advanceIn: number?, -- segundos que faltan para partir (cuenta atrás de Avanzar); nil = no hay
 	powerDone: number?, -- generadores reparados en el nivel actual
 	powerNeeded: number?, -- generadores necesarios para poder bajar (0/nil = sin requisito)
+	alert: boolean?, -- energía completa: alerta roja hasta que el ascensor baja
 }
 
 -- Minijuego de un generador: la aguja va de 0 a 1 y vuelve en `period` segundos por tramo, desde la hora de servidor `t0`.

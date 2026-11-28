@@ -42,10 +42,9 @@ sub.TextColor3 = Color3.fromRGB(220, 220, 220)
 sub.Parent = bg
 
 local REASONS: { [string]: string } = {
-	Beacon = "Objetivo final activado. ¡Misión cumplida!",
-	QuotaFailed = "Fallaron demasiadas cuotas.",
+	Evacuated = "Evacuaron el último piso. ¡Escaparon!",
 	AllDead = "Toda la tripulación murió.",
-	TimeUp = "Se acabó el tiempo: no se alcanzó el objetivo final.",
+	TimeUp = "Se acabó el tiempo: el piso se cerró con la tripulación dentro.",
 }
 
 runEnded.OnClientEvent:Connect(function(result: string, reason: string)
