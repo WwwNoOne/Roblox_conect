@@ -251,7 +251,7 @@ local function completeGenerator(g: Generator, by: Player)
 	local run = activeRun and Runs.Get(activeRun)
 	if run then
 		run.powerDone += 1
-		run.cabinBattery = math.min(100, run.cabinBattery + Config.Cabin.BatteryPerGenerator)
+		run.cabinBattery = math.max(run.cabinBattery, Config.Cabin.BatteryOnGenerator)
 		local done, needed = run.powerDone, run.powerNeeded
 		if done == needed then
 			if not Runs.MandatoryDone(run) then

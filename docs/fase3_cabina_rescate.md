@@ -27,15 +27,21 @@ Valores de prueba en `Config.Cabin`, `Config.Rescue` y en las etapas de `Config.
 
 ## Estación de Control (integrada en la cabina)
 Prompt en `Equipment.ControlStation`. El panel nuevo usa el estilo del HUD (`HudStyle`) y tiene tres pestañas:
-* **[1] Radar:** silueta del piso (suelos y paredes del mapa rasterizados), puntos blancos de movimiento (compañeros y criaturas, sin distinguir), objetivos (G, T, B; en verde si están hechos) y el ascensor. Gasta 0,25 %/s.
+* **[1] Radar · holograma 3D** (cambio del 28/11/2026 tras la prueba con 2 jugadores: la silueta 2D no se entendía en mapas de varias plantas):
+  * El servidor empaqueta las paredes y suelos del mapa en un buffer de 19 bytes por pieza (Level_3: 3446 piezas, 64 KB) y el cliente monta la maqueta en un `ViewportFrame`.
+  * Se gira arrastrando, la rueda acerca y gira sola despacio.
+  * **Plantas:** se detectan por la altura de los suelos y solo cuentan las que tienen superficie real. Al elegir una, se ocultan las de arriba y se atenúan las de abajo.
+  * Puntos blancos de movimiento (compañeros y criaturas, sin distinguir), objetivos (G, T, B; en verde si están hechos) y el ascensor, proyectados sobre la maqueta.
+  * La alarma se coloca haciendo clic en la maqueta (rayo contra el `WorldModel`).
+  * Gasta 0,25 %/s.
 * **[2] Cámaras:** una en la salida del ascensor (siempre activa) y una por sector, junto a su generador, que solo funciona con el sector reparado. Al verla, la vista pasa a la cámara con visión nocturna; Q para volver. El servidor pone `ReplicationFocus` en la cámara para que el mapa cargue allí. Gasta 0,6 %/s.
 * **[3] Soporte:**
   * Abrir o cerrar persianas a distancia (10 %). Cerrar una vuelve a mezclar su panel.
   * Alarma en un punto del radar: ruido real durante 6 s (8 %).
   * Enviar código a la terminal: resuelve un paso del hackeo (12 %).
-* **Batería de la cabina:**
-  * Empieza al 40 % en cada piso y cada generador reparado suma 20 %.
-  * Sin batería no hay radar, cámaras ni acciones.
+* **Batería de la cabina** (ajustada el 28/11/2026):
+  * Empieza al 50 % en cada piso y **reparar un generador la llena al 100 %**.
+  * Por debajo del 1 % la estación queda **SIN BATERÍA**: el holograma muestra el aviso, se sale de la cámara y se bloquean botones y acciones (antes un 0,4 % se mostraba como 0 % y seguía funcionando).
   * Se ve en el HUD, en el panel de objetivos.
 
 ## Rescate

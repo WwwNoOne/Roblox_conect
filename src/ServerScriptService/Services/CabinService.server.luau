@@ -5,12 +5,12 @@
 --   * RepairStation (Equipment.RepairStation, o la antigua SellStation): instalar la bobina y destrabar las puertas.
 --   * Estación de Control (Equipment.ControlStation): abre el panel (ControlStationClient). Remoto ControlAction:
 --       "State"            -> batería, cámaras, persianas y costes
---       "RadarMap"         -> silueta del piso (una vez por nivel)
+--       "Holo"             -> maqueta 3D del piso para el holograma (una vez por nivel; buffer, ver buildHolo)
 --       "Radar"            -> puntos en movimiento (jugadores y criaturas, sin distinguir) y objetivos; gasta batería
 --       "ViewCamera", id   -> mira una cámara (ReplicationFocus en ella); gasta batería mientras dura
 --       "StopCamera"
 --       "Door", id, open   -> abre/cierra una persiana a distancia
---       "Alarm", Vector2   -> alarma en ese punto (ruido real que distrae)
+--       "Alarm", Vector3   -> alarma en ese punto del holograma (ruido real que distrae)
 --       "Hint"             -> enviar código: resuelve un paso del hackeo
 --   * Cortocircuito (etapas ShortCircuit): al empezar la alerta la puerta se traba (Runs.SetJammed).
 local Players = game:GetService("Players")
@@ -352,82 +352,83 @@ local function cameraOnline(v: Instance): boolean
 	return s ~= nil and s:GetAttribute("Powered") == true
 end
 
--- ===== Radar =====
-type RadarMap = { grid: string, n: number, min: Vector2, size: Vector2 }
-local radarMap: RadarMap? = nil
+-- ===== Radar (holograma 3D) =====
+-- Maqueta del piso para el ViewportFrame del cliente (que con StreamingEnabled no tiene el mapa entero): paredes y suelos del mapa
+-- cargado, empaquetados en un buffer. Por caja, 19 bytes: tipo (u8: 1 suelo, 2 pared), posición (3 x i16, medio stud),
+-- tamaño (3 x u16, cuarto de stud) y giro XYZ (3 x i16, décimas de grado).
+type Holo = { data: buffer, count: number, min: Vector3, max: Vector3 }
+local holo: Holo? = nil
+local BOX_BYTES = 19
 
--- Silueta del piso: suelos (1) y paredes (2) rasterizados en una cuadrícula RadarGrid x RadarGrid.
-local function buildRadarMap()
-	radarMap = nil
+local function buildHolo()
+	holo = nil
 	local maps = workspace:FindFirstChild("Maps")
-	local map = maps and maps:FindFirstChildWhichIsA("Model")
-	if not map then
-		for _, c in if maps then maps:GetChildren() else {} do
-			map = c
-			break
-		end
+	local map: Instance? = nil
+	for _, c in if maps then maps:GetChildren() else {} do
+		map = c
+		break
 	end
 	if not map then
 		return
 	end
-	local minX, minZ, maxX, maxZ = math.huge, math.huge, -math.huge, -math.huge
-	local parts: { BasePart } = {}
-	for _, d in map:GetDescendants() do
-		if d:IsA("BasePart") and d.CanCollide and d.Transparency < 0.95 then
-			table.insert(parts, d)
-			local p = d.Position
-			minX, maxX = math.min(minX, p.X), math.max(maxX, p.X)
-			minZ, maxZ = math.min(minZ, p.Z), math.max(maxZ, p.Z)
-		end
-	end
-	if #parts == 0 then
-		return
-	end
-	local n = C.RadarGrid
-	local side = math.max(maxX - minX, maxZ - minZ) + 20
-	local cx, cz = (minX + maxX) / 2, (minZ + maxZ) / 2
-	local origin = Vector2.new(cx - side / 2, cz - side / 2)
-	local cell = side / n
-	local cells = table.create(n * n, 0)
-	for i, p in parts do
-		local size = p.Size
-		local cf = p.CFrame
-		-- Extensión horizontal aproximada (caja alineada a ejes).
-		local ex = math.abs(cf.RightVector.X) * size.X / 2 + math.abs(cf.UpVector.X) * size.Y / 2 + math.abs(cf.LookVector.X) * size.Z / 2
-		local ez = math.abs(cf.RightVector.Z) * size.X / 2 + math.abs(cf.UpVector.Z) * size.Y / 2 + math.abs(cf.LookVector.Z) * size.Z / 2
-		local height = math.abs(cf.RightVector.Y) * size.X + math.abs(cf.UpVector.Y) * size.Y + math.abs(cf.LookVector.Y) * size.Z
-		local value = if height >= 6 then 2 elseif height <= 2.5 and ex * ez >= 4 then 1 else 0
-		if value > 0 then
-			local x0 = math.clamp(math.floor((cf.X - ex - origin.X) / cell) + 1, 1, n)
-			local x1 = math.clamp(math.floor((cf.X + ex - origin.X) / cell) + 1, 1, n)
-			local z0 = math.clamp(math.floor((cf.Z - ez - origin.Y) / cell) + 1, 1, n)
-			local z1 = math.clamp(math.floor((cf.Z + ez - origin.Y) / cell) + 1, 1, n)
-			for z = z0, z1 do
-				for x = x0, x1 do
-					local k = (z - 1) * n + x
-					if cells[k] < value then
-						cells[k] = value
-					end
-				end
+	type Box = { kind: number, cf: CFrame, size: Vector3 }
+	local boxes: { Box } = {}
+	local minV, maxV = Vector3.one * math.huge, -Vector3.one * math.huge
+	for i, p in map:GetDescendants() do
+		if p:IsA("BasePart") and p.CanCollide and p.Transparency < 0.95 then
+			local cf, sz = p.CFrame, p.Size
+			local h = math.abs(cf.RightVector.Y) * sz.X + math.abs(cf.UpVector.Y) * sz.Y + math.abs(cf.LookVector.Y) * sz.Z
+			local ex = math.abs(cf.RightVector.X) * sz.X + math.abs(cf.UpVector.X) * sz.Y + math.abs(cf.LookVector.X) * sz.Z
+			local ez = math.abs(cf.RightVector.Z) * sz.X + math.abs(cf.UpVector.Z) * sz.Y + math.abs(cf.LookVector.Z) * sz.Z
+			local kind = if h >= C.HoloWallHeight and math.max(ex, ez) >= C.HoloWallLength then 2
+				elseif h <= 2.5 and ex * ez >= C.HoloFloorArea then 1
+				else 0
+			if kind > 0 and #boxes < C.HoloMaxParts then
+				table.insert(boxes, { kind = kind, cf = cf, size = sz })
+				minV = minV:Min(cf.Position - Vector3.new(ex, h, ez) / 2)
+				maxV = maxV:Max(cf.Position + Vector3.new(ex, h, ez) / 2)
 			end
 		end
-		if i % 2000 == 0 then
+		if i % 3000 == 0 then
 			task.wait()
 		end
 	end
-	local chars = table.create(n * n, "0")
-	for k, v in cells do
-		chars[k] = tostring(v)
+	if #boxes == 0 then
+		return
 	end
-	radarMap = { grid = table.concat(chars), n = n, min = origin, size = Vector2.new(side, side) }
+	local buf = buffer.create(#boxes * BOX_BYTES)
+	local function i16(v: number): number
+		return math.clamp(math.floor(v + 0.5), -32768, 32767)
+	end
+	for k, b in boxes do
+		local o = (k - 1) * BOX_BYTES
+		local pos = b.cf.Position
+		local rx, ry, rz = b.cf:ToEulerAnglesXYZ()
+		buffer.writeu8(buf, o, b.kind)
+		buffer.writei16(buf, o + 1, i16(pos.X * 2))
+		buffer.writei16(buf, o + 3, i16(pos.Y * 2))
+		buffer.writei16(buf, o + 5, i16(pos.Z * 2))
+		buffer.writeu16(buf, o + 7, math.clamp(math.floor(b.size.X * 4 + 0.5), 1, 65535))
+		buffer.writeu16(buf, o + 9, math.clamp(math.floor(b.size.Y * 4 + 0.5), 1, 65535))
+		buffer.writeu16(buf, o + 11, math.clamp(math.floor(b.size.Z * 4 + 0.5), 1, 65535))
+		buffer.writei16(buf, o + 13, i16(math.deg(rx) * 10))
+		buffer.writei16(buf, o + 15, i16(math.deg(ry) * 10))
+		buffer.writei16(buf, o + 17, i16(math.deg(rz) * 10))
+	end
+	holo = { data = buf, count = #boxes, min = minV, max = maxV }
+	print(string.format("[Cabin] Holograma: %d piezas (%d KB)", #boxes, math.ceil(buffer.len(buf) / 1024)))
 end
 
 -- ===== Batería =====
 local radarSeen: { [Player]: number } = {} -- última consulta del radar
 local viewing: { [Player]: Instance } = {} -- cámara que mira cada jugador
 
+local function hasBattery(run: Runs.Run): boolean
+	return run.cabinBattery >= C.MinBattery
+end
+
 local function spend(run: Runs.Run, amount: number): boolean
-	if run.cabinBattery < amount then
+	if not hasBattery(run) or run.cabinBattery < amount then
 		return false
 	end
 	run.cabinBattery = math.max(0, run.cabinBattery - amount)
@@ -442,10 +443,8 @@ end
 -- ===== Remoto =====
 local last: { [Player]: number } = {}
 
-local function alarmAt(run: Runs.Run, xz: Vector2)
-	local top = Vector3.new(xz.X, 400, xz.Y)
-	local hit = workspace:Raycast(top, Vector3.new(0, -800, 0), rayParams())
-	local pos = if hit then hit.Position + Vector3.new(0, 2, 0) else Vector3.new(xz.X, 10, xz.Y)
+local function alarmAt(run: Runs.Run, at: Vector3)
+	local pos = at + Vector3.new(0, 2, 0)
 	local spot = Instance.new("Part")
 	spot.Name = "Alarma"
 	spot.Anchored = true
@@ -506,40 +505,43 @@ controlAction.OnServerInvoke = function(player: Player, action: unknown, a: unkn
 		return {
 			ok = true,
 			battery = run.cabinBattery,
+			powered = hasBattery(run),
 			cameras = cams,
 			doors = ObjectiveApi.ListDoors(),
 			hack = run.hackNeeded > run.hackDone,
 			costs = { door = C.DoorCost, alarm = C.AlarmCost, hint = C.HintCost },
 		}
-	elseif action == "RadarMap" then
-		return { ok = radarMap ~= nil, map = radarMap }
+	elseif action == "Holo" then
+		local h = holo
+		if not h then
+			return { ok = false, err = "NOT_READY" }
+		end
+		return { ok = true, data = h.data, count = h.count, min = h.min, max = h.max }
 	elseif action == "Radar" then
-		if run.cabinBattery <= 0 then
-			return { ok = false, err = "NO_BATTERY" }
+		if not hasBattery(run) then
+			return { ok = false, err = "NO_BATTERY", battery = run.cabinBattery }
 		end
 		radarSeen[player] = now
-		local blips: { Vector2 } = {}
+		local blips: { Vector3 } = {}
 		for _, id in run.members do
 			local p = Players:GetPlayerByUserId(id)
 			local root = p and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
 			local hum = p and p.Character and p.Character:FindFirstChildOfClass("Humanoid")
 			if root and root:IsA("BasePart") and hum and hum.Health > 0 and not Runs.IsUserInside(id) then
-				table.insert(blips, Vector2.new(root.Position.X, root.Position.Z))
+				table.insert(blips, root.Position)
 			end
 		end
 		local creatures = workspace:FindFirstChild("Creatures")
 		for _, m in if creatures then creatures:GetChildren() else {} do
 			if m:IsA("Model") then
-				local pos = m:GetPivot().Position
-				table.insert(blips, Vector2.new(pos.X, pos.Z))
+				table.insert(blips, m:GetPivot().Position)
 			end
 		end
 		local markers = {}
 		for _, mk in ObjectiveApi.Markers() do
-			table.insert(markers, { kind = mk.kind, x = mk.position.X, z = mk.position.Z, done = mk.done })
+			table.insert(markers, { kind = mk.kind, position = mk.position, done = mk.done })
 		end
-		local ep = elevator:GetPivot().Position
-		return { ok = true, blips = blips, markers = markers, elevator = Vector2.new(ep.X, ep.Z), battery = run.cabinBattery }
+		return { ok = true, blips = blips, markers = markers, elevator = zone.Position, battery = run.cabinBattery }
 	elseif action == "ViewCamera" then
 		local v = if type(a) == "string" then camFolder:FindFirstChild(a) else nil
 		if not v or not v:IsA("CFrameValue") then
@@ -548,7 +550,7 @@ controlAction.OnServerInvoke = function(player: Player, action: unknown, a: unkn
 		if not cameraOnline(v) then
 			return { ok = false, err = "CAMERA_OFF" }
 		end
-		if run.cabinBattery <= 0 then
+		if not hasBattery(run) then
 			return { ok = false, err = "NO_BATTERY" }
 		end
 		viewing[player] = v
@@ -561,7 +563,7 @@ controlAction.OnServerInvoke = function(player: Player, action: unknown, a: unkn
 		if type(a) ~= "string" or type(b) ~= "boolean" then
 			return { ok = false, err = "BAD" }
 		end
-		if run.cabinBattery < C.DoorCost then
+		if not hasBattery(run) or run.cabinBattery < C.DoorCost then
 			return { ok = false, err = "NO_BATTERY" }
 		end
 		if not ObjectiveApi.SetDoorOpen(a, b) then
@@ -570,7 +572,12 @@ controlAction.OnServerInvoke = function(player: Player, action: unknown, a: unkn
 		spend(run, C.DoorCost)
 		return { ok = true }
 	elseif action == "Alarm" then
-		if typeof(a) ~= "Vector2" or a.X ~= a.X or a.Y ~= a.Y then
+		local h = holo
+		if typeof(a) ~= "Vector3" or a.X ~= a.X or a.Y ~= a.Y or a.Z ~= a.Z or not h then
+			return { ok = false, err = "BAD" }
+		end
+		local margin = Vector3.one * 20
+		if a ~= a:Max(h.min - margin) or a ~= a:Min(h.max + margin) then
 			return { ok = false, err = "BAD" }
 		end
 		if not spend(run, C.AlarmCost) then
@@ -579,7 +586,7 @@ controlAction.OnServerInvoke = function(player: Player, action: unknown, a: unkn
 		alarmAt(run, a)
 		return { ok = true }
 	elseif action == "Hint" then
-		if run.cabinBattery < C.HintCost then
+		if not hasBattery(run) or run.cabinBattery < C.HintCost then
 			return { ok = false, err = "NO_BATTERY" }
 		end
 		if not ObjectiveApi.TerminalHint() then
@@ -605,12 +612,12 @@ Runs.StateChanged:Connect(function(code: string, state: Types.RunState)
 		task.delay(0.8, function() -- tras ObjectiveService (PowerGrid)
 			if run.state == "Level" and not run.ended then
 				buildCameras()
-				buildRadarMap()
+				buildHolo()
 			end
 		end)
 	elseif state ~= "Level" then
 		clearCameras()
-		radarMap = nil
+		holo = nil
 		for p in viewing do
 			stopCamera(p)
 		end
@@ -662,7 +669,7 @@ while true do
 		end
 		if drain > 0 then
 			run.cabinBattery = math.max(0, run.cabinBattery - drain * dt)
-			if run.cabinBattery <= 0 and viewing[p] then
+			if not hasBattery(run) and viewing[p] then
 				stopCamera(p)
 			end
 		end

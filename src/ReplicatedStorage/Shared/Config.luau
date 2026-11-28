@@ -535,10 +535,11 @@ local Sanity = table.freeze({
 })
 
 -- Cabina del ascensor (CabinService + ControlStationClient; GDD §6). La batería alimenta la Estación de Control: radar, cámaras y
--- soporte remoto. Cada generador reparado la recarga y enciende las cámaras de su sector. Valores de prueba.
+-- soporte remoto. Cada generador reparado la llena y enciende las cámaras de su sector. Valores de prueba.
 local Cabin = table.freeze({
-	BatteryStart = 40, -- % al llegar a cada piso
-	BatteryPerGenerator = 20,
+	BatteryStart = 50, -- % al llegar a cada piso
+	BatteryOnGenerator = 100, -- reparar un generador recarga la cabina hasta este % (decisión 2026-11-28: se llena)
+	MinBattery = 1, -- por debajo, la estación está sin batería: nada funciona
 	RadarDrain = 0.25, -- %/s mientras alguien mira el radar
 	CameraDrain = 0.6, -- %/s mientras alguien mira una cámara
 	DoorCost = 10, -- abrir o cerrar una persiana a distancia
@@ -546,8 +547,12 @@ local Cabin = table.freeze({
 	AlarmNoiseRadius = 110,
 	AlarmSeconds = 6,
 	HintCost = 12, -- enviar código: resuelve un paso del hackeo de la terminal
-	RadarGrid = 72, -- celdas por lado de la silueta del piso
 	RadarHz = 4,
+	-- Holograma del radar: maqueta 3D del piso (paredes y suelos del mapa) en un ViewportFrame. Filtros de piezas:
+	HoloWallHeight = 5, -- altura mínima para contar como pared
+	HoloWallLength = 4, -- largo mínimo de pared
+	HoloFloorArea = 36, -- área mínima de un suelo (studs²)
+	HoloMaxParts = 6000,
 	LeverHold = 1, -- segundos manteniendo E en la palanca de descenso
 	RepairHold = 2, -- instalar la bobina
 	UnjamHold = 3, -- destrabar las puertas (RepairStation o la puerta)

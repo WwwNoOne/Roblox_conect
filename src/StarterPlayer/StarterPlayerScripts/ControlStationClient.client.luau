@@ -77,144 +77,368 @@ S.button("CERRAR", "X", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(
 	close()
 end)
 
--- ===== Radar =====
+-- ===== Radar: holograma 3D =====
+-- Maqueta del piso (paredes y suelos que envía CabinService en un buffer) en un ViewportFrame. Arrastrar gira la vista, la rueda
+-- acerca; los botones de planta muestran solo hasta esa planta (las de arriba se ocultan y las de abajo se atenúan). Los puntos y
+-- marcas se dibujan en 2D proyectando su posición 3D.
 local radarPage = pages["Radar"]
-local RADAR_PX = 380
-local radar = S.new("Frame", { Size = UDim2.fromOffset(RADAR_PX, RADAR_PX), BackgroundColor3 = Color3.fromRGB(6, 10, 8), BorderSizePixel = 0, ClipsDescendants = true }, radarPage)
+local HOLO_W, HOLO_H = 500, 400
+local radar = S.new("Frame", { Size = UDim2.fromOffset(HOLO_W, HOLO_H), BackgroundColor3 = Color3.fromRGB(4, 10, 8), BorderSizePixel = 0, ClipsDescendants = true }, radarPage)
 S.new("UIStroke", { Color = S.GREEN, Transparency = 0.6 }, radar)
-local mapLayer = S.new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, radar)
-local blipLayer = S.new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 3 }, radar)
-local sweep = S.new("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(0.5, 0, 0, 2), BackgroundColor3 = S.GREEN, BackgroundTransparency = 0.5, BorderSizePixel = 0, ZIndex = 4 }, radar)
-local radarInfo = S.text({ Text = "", TextSize = 12, TextColor3 = S.DIM, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Position = UDim2.fromOffset(RADAR_PX + 20, 0), Size = UDim2.new(1, -RADAR_PX - 20, 1, 0) }, radarPage)
-radarInfo.Text = "Puntos blancos: movimiento (compañeros o criaturas, el radar no los distingue).\n\n"
-	.. "G generador (verde = reparado)\nT terminal\nB bobina\n■ ascensor\n\n"
-	.. string.format("Consume %.2f%%/s mientras está abierto.", Config.Cabin.RadarDrain)
+local viewport = S.new("ViewportFrame", {
+	Size = UDim2.fromScale(1, 1),
+	BackgroundTransparency = 1,
+	Ambient = Color3.fromRGB(90, 200, 140),
+	LightColor = Color3.fromRGB(160, 255, 200),
+	LightDirection = Vector3.new(-0.6, -1, -0.4),
+}, radar)
+local world = S.new("WorldModel", {}, viewport)
+local holoCam = Instance.new("Camera")
+holoCam.FieldOfView = 40
+holoCam.Parent = viewport
+viewport.CurrentCamera = holoCam
+local overlay = S.new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 3 }, radar)
+local noPower = S.text({ Text = "SIN BATERÍA\nRepara un generador para recargar la cabina", TextSize = 16, FontFace = S.MONO_BOLD, TextColor3 = S.RED, Size = UDim2.fromScale(1, 1), ZIndex = 6, Visible = false }, radar)
+noPower.BackgroundTransparency = 0.25
+noPower.BackgroundColor3 = S.INK
+local loading = S.text({ Text = "Cargando holograma…", TextSize = 13, TextColor3 = S.DIM, Size = UDim2.fromScale(1, 1), ZIndex = 5, Visible = false }, radar)
+S.text({ Text = "Arrastra: girar · Rueda: acercar", TextSize = 11, TextColor3 = S.DIM, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 8, 1, -6), Size = UDim2.fromOffset(300, 14), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 4 }, radar)
 
-type RadarMap = { grid: string, n: number, min: Vector2, size: Vector2 }
-local map: RadarMap? = nil
+local side = S.new("Frame", { Position = UDim2.fromOffset(HOLO_W + 16, 0), Size = UDim2.new(1, -HOLO_W - 16, 1, 0), BackgroundTransparency = 1 }, radarPage)
+S.text({
+	Text = "● movimiento (compañeros o criaturas: el radar no los distingue)\nG generador (verde = reparado)\nT terminal · B bobina\n■ ascensor\n\n"
+		.. string.format("Consume %.2f%%/s mientras está abierto.", Config.Cabin.RadarDrain),
+	TextSize = 11,
+	TextColor3 = S.DIM,
+	TextWrapped = true,
+	TextXAlignment = Enum.TextXAlignment.Left,
+	TextYAlignment = Enum.TextYAlignment.Top,
+	Size = UDim2.new(1, 0, 0, 120),
+}, side)
+S.text({ Text = "PLANTA", TextSize = 12, FontFace = S.MONO_BOLD, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(0, 130), Size = UDim2.new(1, 0, 0, 16) }, side)
+local floorButtons = S.new("Frame", { Position = UDim2.fromOffset(0, 150), Size = UDim2.new(1, 0, 0, 200), BackgroundTransparency = 1 }, side)
+S.new("UIGridLayout", { CellSize = UDim2.fromOffset(110, 26), CellPadding = UDim2.fromOffset(6, 6) }, floorButtons)
+
+type HoloPart = { part: BasePart, base: number, bottom: number }
+local holoParts: { HoloPart } = {}
+local holoCenter = Vector3.zero
+local floorsY: { number } = {}
+local cutLevel = 0 -- 0 = todas las plantas
+local yaw, pitch, dist = 0.7, 0.95, 400
+local holoReady = false
+local holoLoading = false
 local alarmMode = false
+local hasPower = true
 
-local function toRadar(x: number, z: number): UDim2?
-	local m = map
-	if not m then
-		return nil
+local WALL = Color3.fromRGB(120, 255, 180)
+local FLOOR = Color3.fromRGB(50, 170, 110)
+
+-- Planta de una altura: índice de la planta más alta cuyo suelo está por debajo (con margen).
+local function floorOf(y: number): number
+	local idx = 1
+	for i, fy in floorsY do
+		if y >= fy - 1.5 then
+			idx = i
+		end
 	end
-	local u = (x - m.min.X) / m.size.X
-	local v = (z - m.min.Y) / m.size.Y
-	return UDim2.fromScale(u, v)
+	return idx
 end
 
-local function drawMap(m: RadarMap)
-	mapLayer:ClearAllChildren()
-	local cell = 1 / m.n
-	for z = 1, m.n do
-		local row = (z - 1) * m.n
-		local x = 1
-		while x <= m.n do
-			local c = string.sub(m.grid, row + x, row + x)
-			if c ~= "0" then
-				-- Junta celdas iguales seguidas en una sola franja (menos instancias).
-				local run = 1
-				while x + run <= m.n and string.sub(m.grid, row + x + run, row + x + run) == c do
-					run += 1
-				end
-				S.new("Frame", {
-					Position = UDim2.fromScale((x - 1) * cell, (z - 1) * cell),
-					Size = UDim2.fromScale(cell * run, cell),
-					BackgroundColor3 = S.GREEN,
-					BackgroundTransparency = if c == "2" then 0.55 else 0.88,
-					BorderSizePixel = 0,
-				}, mapLayer)
-				x += run
-			else
-				x += 1
-			end
+local function applyCut()
+	for _, hp in holoParts do
+		local f = floorOf(hp.bottom + 0.5)
+		if cutLevel == 0 or f == cutLevel then
+			hp.part.Transparency = hp.base
+			hp.part.CanQuery = true
+		elseif f < cutLevel then
+			hp.part.Transparency = 0.93
+			hp.part.CanQuery = false
+		else
+			hp.part.Transparency = 1
+			hp.part.CanQuery = false
 		end
 	end
 end
 
-local blipPool: { Frame } = {}
-local function blip(i: number): Frame
-	local b = blipPool[i]
+local floorBtns: { TextButton } = {}
+local function renderFloorButtons()
+	for _, b in floorBtns do
+		b:Destroy()
+	end
+	table.clear(floorBtns)
+	local function add(label: string, level: number)
+		local b = S.button(label, nil, { Size = UDim2.fromOffset(110, 26), TextSize = 11 }, floorButtons, function()
+			cutLevel = level
+			applyCut()
+			for i, x in floorBtns do
+				S.setActive(x, i - 1 == level)
+			end
+		end)
+		table.insert(floorBtns, b)
+		S.setActive(b, level == cutLevel)
+	end
+	add("TODAS", 0)
+	for i = 1, #floorsY do
+		add(if i == 1 then "PLANTA BAJA" else string.format("PLANTA %d", i - 1), i)
+	end
+end
+
+local function loadHolo()
+	if holoReady or holoLoading then
+		return
+	end
+	holoLoading = true
+	loading.Visible = true
+	local r = controlAction:InvokeServer("Holo")
+	if not r or not r.ok or typeof(r.data) ~= "buffer" then
+		holoLoading = false
+		loading.Text = "Holograma no disponible todavía"
+		return
+	end
+	world:ClearAllChildren()
+	table.clear(holoParts)
+	local buf: buffer = r.data
+	local floorTops: { { y: number, area: number } } = {}
+	for k = 0, r.count - 1 do
+		local o = k * 19
+		local kind = buffer.readu8(buf, o)
+		local pos = Vector3.new(buffer.readi16(buf, o + 1), buffer.readi16(buf, o + 3), buffer.readi16(buf, o + 5)) / 2
+		local size = Vector3.new(buffer.readu16(buf, o + 7), buffer.readu16(buf, o + 9), buffer.readu16(buf, o + 11)) / 4
+		local rx = math.rad(buffer.readi16(buf, o + 13) / 10)
+		local ry = math.rad(buffer.readi16(buf, o + 15) / 10)
+		local rz = math.rad(buffer.readi16(buf, o + 17) / 10)
+		local cf = CFrame.new(pos) * CFrame.fromEulerAnglesXYZ(rx, ry, rz)
+		local p = Instance.new("Part")
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanTouch = false
+		p.CastShadow = false
+		p.Material = Enum.Material.SmoothPlastic
+		p.Size = size
+		p.CFrame = cf
+		p.Color = if kind == 2 then WALL else FLOOR
+		local base = if kind == 2 then 0.45 else 0.72
+		p.Transparency = base
+		p.Parent = world
+		local h = math.abs(cf.RightVector.Y) * size.X + math.abs(cf.UpVector.Y) * size.Y + math.abs(cf.LookVector.Y) * size.Z
+		table.insert(holoParts, { part = p, base = base, bottom = pos.Y - h / 2 })
+		if kind == 1 then
+			table.insert(floorTops, { y = pos.Y + h / 2, area = size.X * size.Z })
+		end
+		if k % 500 == 499 then
+			task.wait()
+		end
+	end
+	-- Plantas: alturas de suelo agrupadas (saltos de más de 8 studs separan plantas). Solo cuentan las que tienen superficie de suelo
+	-- de verdad (al menos un 12 % de la mayor): fuera tejados sueltos, rellanos y tarimas.
+	table.sort(floorTops, function(a, b)
+		return a.y < b.y
+	end)
+	table.clear(floorsY)
+	local groups: { { y: number, area: number } } = {}
+	for _, f in floorTops do
+		local g = groups[#groups]
+		if g and f.y - g.y <= 8 then
+			g.area += f.area
+		else
+			table.insert(groups, { y = f.y, area = f.area })
+		end
+	end
+	local maxArea = 0
+	for _, g in groups do
+		maxArea = math.max(maxArea, g.area)
+	end
+	for _, g in groups do
+		if g.area >= maxArea * 0.12 then
+			table.insert(floorsY, g.y)
+		end
+	end
+	if #floorsY == 0 then
+		floorsY = { r.min.Y }
+	end
+	holoCenter = (r.min + r.max) / 2
+	local extent = r.max - r.min
+	dist = math.max(extent.X, extent.Z) * 1.35
+	cutLevel = 0
+	renderFloorButtons()
+	applyCut()
+	holoReady = true
+	holoLoading = false
+	loading.Visible = false
+end
+
+local function updateHoloCamera(dt: number, dragging: boolean)
+	if not dragging then
+		yaw += dt * 0.05 -- giro lento de holograma
+	end
+	holoCam.CFrame = CFrame.new(holoCenter) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(-pitch, 0, 0) * CFrame.new(0, 0, dist)
+end
+
+-- Proyección propia (la cámara del ViewportFrame no es la actual): posición 3D -> escala 0..1 del marco.
+local function project(p: Vector3): Vector2?
+	local rel = holoCam.CFrame:PointToObjectSpace(p)
+	if rel.Z >= -0.1 then
+		return nil
+	end
+	local size = viewport.AbsoluteSize
+	if size.Y <= 0 then
+		return nil
+	end
+	local t = math.tan(math.rad(holoCam.FieldOfView) / 2)
+	local x = (rel.X / -rel.Z) / (t * size.X / size.Y)
+	local y = (rel.Y / -rel.Z) / t
+	return Vector2.new((x + 1) / 2, (1 - y) / 2)
+end
+
+local dotPool: { Frame } = {}
+local function dot(i: number): Frame
+	local b = dotPool[i]
 	if not b then
-		b = S.new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(7, 7), BackgroundColor3 = S.PAPER, BorderSizePixel = 0, ZIndex = 3 }, blipLayer)
+		b = S.new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(8, 8), BackgroundColor3 = S.PAPER, BorderSizePixel = 0, ZIndex = 4 }, overlay)
 		S.new("UICorner", { CornerRadius = UDim.new(1, 0) }, b)
-		blipPool[i] = b
+		dotPool[i] = b
 	end
 	return b
 end
-local markerPool: { TextLabel } = {}
-local function marker(i: number): TextLabel
-	local m = markerPool[i]
+local markPool: { TextLabel } = {}
+local function mark(i: number): TextLabel
+	local m = markPool[i]
 	if not m then
-		m = S.text({ AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(16, 16), FontFace = S.MONO_BOLD, TextSize = 12, ZIndex = 2 }, blipLayer)
-		markerPool[i] = m
+		m = S.text({ AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(18, 18), FontFace = S.MONO_BOLD, TextSize = 14, ZIndex = 3, TextStrokeTransparency = 0.3 }, overlay)
+		markPool[i] = m
 	end
 	return m
 end
 
-local function updateRadar()
-	if not map then
-		local r = call("RadarMap")
-		if r and r.ok and r.map then
-			map = r.map
-			drawMap(r.map)
-		end
+-- Últimos datos del radar (se reproyectan cada cuadro al girar).
+local lastBlips: { Vector3 } = {}
+local lastMarks: { { text: string, pos: Vector3, color: Color3 } } = {}
+
+local function visibleAt(p: Vector3): (boolean, number)
+	if cutLevel == 0 then
+		return true, 0
 	end
-	local r = call("Radar")
-	if not r or not r.ok then
-		return
+	local f = floorOf(p.Y - 2.5)
+	if f > cutLevel then
+		return false, 0
 	end
+	return true, if f < cutLevel then 0.6 else 0
+end
+
+local function drawOverlay()
 	local n = 0
-	for _, p in r.blips do
-		local pos = toRadar(p.X, p.Y)
-		if pos then
+	for _, p in lastBlips do
+		local ok, fade = visibleAt(p)
+		local uv = ok and project(p)
+		if uv then
 			n += 1
-			local b = blip(n)
-			b.Position = pos
-			b.Visible = true
+			local d = dot(n)
+			d.Position = UDim2.fromScale(uv.X, uv.Y)
+			d.BackgroundTransparency = fade
+			d.Visible = hasPower
 		end
 	end
-	for i = n + 1, #blipPool do
-		blipPool[i].Visible = false
+	for i = n + 1, #dotPool do
+		dotPool[i].Visible = false
 	end
 	local k = 0
-	local function put(text: string, x: number, z: number, color: Color3)
-		local pos = toRadar(x, z)
-		if pos then
+	for _, m in lastMarks do
+		local ok, fade = visibleAt(m.pos)
+		local uv = ok and project(m.pos)
+		if uv then
 			k += 1
-			local m = marker(k)
-			m.Text = text
-			m.TextColor3 = color
-			m.Position = pos
-			m.Visible = true
+			local l = mark(k)
+			l.Text = m.text
+			l.TextColor3 = m.color
+			l.TextTransparency = fade
+			l.Position = UDim2.fromScale(uv.X, uv.Y)
+			l.Visible = true
 		end
 	end
-	for _, mk in r.markers do
-		local letter = if mk.kind == "Generator" then "G" elseif mk.kind == "Terminal" then "T" else "B"
-		put(letter, mk.x, mk.z, if mk.done then S.GREEN else S.AMBER)
-	end
-	put("■", r.elevator.X, r.elevator.Y, S.AMBER)
-	for i = k + 1, #markerPool do
-		markerPool[i].Visible = false
+	for i = k + 1, #markPool do
+		markPool[i].Visible = false
 	end
 end
 
--- Clic en el radar con la alarma preparada: alarma en ese punto.
+local function setPower(powered: boolean)
+	hasPower = powered
+	noPower.Visible = not powered
+end
+
+local function updateRadar()
+	loadHolo()
+	if not hasPower then
+		return -- sin batería no se consulta (ni se gasta)
+	end
+	local r = call("Radar")
+	if not r then
+		return
+	end
+	if not r.ok then
+		if r.err == "NO_BATTERY" then
+			setPower(false)
+			table.clear(lastBlips)
+		end
+		return
+	end
+	lastBlips = r.blips
+	table.clear(lastMarks)
+	for _, mk in r.markers do
+		local letter = if mk.kind == "Generator" then "G" elseif mk.kind == "Terminal" then "T" else "B"
+		table.insert(lastMarks, { text = letter, pos = mk.position + Vector3.new(0, 3, 0), color = if mk.done then S.GREEN else S.AMBER })
+	end
+	table.insert(lastMarks, { text = "■", pos = r.elevator, color = S.AMBER })
+end
+
+-- Arrastrar gira; clic con la alarma preparada la pone donde apunta (rayo contra la maqueta).
+local dragging = false
+local lastMouse = Vector2.zero
 radar.InputBegan:Connect(function(input)
-	if not alarmMode or not map then
+	local isClick = input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
+	if not isClick then
 		return
 	end
-	if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then
+	if alarmMode and holoReady then
+		local rel = (Vector2.new(input.Position.X, input.Position.Y) - viewport.AbsolutePosition) / viewport.AbsoluteSize
+		local t = math.tan(math.rad(holoCam.FieldOfView) / 2)
+		local aspect = viewport.AbsoluteSize.X / viewport.AbsoluteSize.Y
+		local dir = holoCam.CFrame:VectorToWorldSpace(Vector3.new((rel.X * 2 - 1) * t * aspect, (1 - rel.Y * 2) * t, -1)).Unit
+		local hit = world:Raycast(holoCam.CFrame.Position, dir * 10000)
+		alarmMode = false
+		if hit then
+			local r = call("Alarm", hit.Position)
+			if r and r.ok then
+				say("Alarma activada en el punto marcado", S.AMBER)
+			end
+		else
+			say("Marca un punto del mapa (suelo o pared)", S.RED)
+		end
 		return
 	end
-	local rel = (Vector2.new(input.Position.X, input.Position.Y) - radar.AbsolutePosition) / radar.AbsoluteSize
-	local m = map :: RadarMap
-	local world = Vector2.new(m.min.X + rel.X * m.size.X, m.min.Y + rel.Y * m.size.Y)
-	alarmMode = false
-	local r = call("Alarm", world)
-	if r and r.ok then
-		say("Alarma activada en el punto marcado", S.AMBER)
+	dragging = true
+	lastMouse = Vector2.new(input.Position.X, input.Position.Y)
+end)
+UserInputService.InputChanged:Connect(function(input)
+	if not gui.Enabled then
+		return
+	end
+	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		local pos = Vector2.new(input.Position.X, input.Position.Y)
+		local delta = pos - lastMouse
+		lastMouse = pos
+		yaw -= delta.X * 0.01
+		pitch = math.clamp(pitch + delta.Y * 0.008, 0.2, 1.5)
+	elseif input.UserInputType == Enum.UserInputType.MouseWheel and current == "Radar" then
+		local m = UserInputService:GetMouseLocation()
+		local a, s = radar.AbsolutePosition, radar.AbsoluteSize
+		if m.X >= a.X and m.X <= a.X + s.X and m.Y >= a.Y and m.Y <= a.Y + s.Y + 60 then
+			dist = math.clamp(dist * (if input.Position.Z > 0 then 0.88 else 1.12), 40, 3000)
+		end
+	end
+end)
+UserInputService.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = false
 	end
 end)
 
@@ -292,13 +516,15 @@ local function renderCameras(cams: { any })
 	end
 	for _, c in cams do
 		local b = S.button(if c.online then c.label else c.label .. " · SIN SEÑAL", nil, { Size = UDim2.fromOffset(230, 40), TextSize = 12 }, camList, function()
-			if c.online then
+			if not hasPower then
+				say(ERRORS.NO_BATTERY, S.RED)
+			elseif c.online then
 				viewCamera(c.id)
 			else
 				say(ERRORS.CAMERA_OFF, S.RED)
 			end
 		end)
-		S.setEnabled(b, c.online)
+		S.setEnabled(b, c.online and hasPower)
 	end
 end
 
@@ -322,7 +548,6 @@ local hintBtn = S.button(string.format("ENVIAR CÓDIGO A LA TERMINAL  (%d%%)", c
 	end
 end)
 S.text({ Text = "Abrir una persiana a distancia evita resolver su panel; cerrarla corta el paso (también a las criaturas).", TextSize = 11, TextWrapped = true, TextColor3 = S.DIM, Size = UDim2.new(1, 0, 0, 60), TextXAlignment = Enum.TextXAlignment.Left }, actions)
-local _ = alarmBtn
 
 local function renderDoors(doors: { any })
 	for _, c in doorList:GetChildren() do
@@ -333,12 +558,13 @@ local function renderDoors(doors: { any })
 	for _, d in doors do
 		local row = S.panel({ Size = UDim2.new(1, -6, 0, 36) }, doorList)
 		S.text({ Text = d.label, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(10, 0), Size = UDim2.new(1, -150, 1, 0), TextColor3 = if d.opened then S.GREEN else S.PAPER }, row)
-		S.button(if d.opened then string.format("CERRAR (%d%%)", costs.door) else string.format("ABRIR (%d%%)", costs.door), nil, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -6, 0.5, 0), Size = UDim2.fromOffset(130, 26), TextSize = 11 }, row, function()
+		local doorBtn = S.button(if d.opened then string.format("CERRAR (%d%%)", costs.door) else string.format("ABRIR (%d%%)", costs.door), nil, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -6, 0.5, 0), Size = UDim2.fromOffset(130, 26), TextSize = 11 }, row, function()
 			local r = call("Door", d.id, not d.opened)
 			if r and r.ok then
 				say(if d.opened then "Persiana cerrada" else "Persiana abierta", S.GREEN)
 			end
 		end)
+		S.setEnabled(doorBtn, hasPower)
 	end
 	if #doors == 0 then
 		S.text({ Text = "No hay persianas en este piso.", TextSize = 12, TextColor3 = S.DIM, Size = UDim2.new(1, 0, 0, 30) }, doorList).Parent = doorList
@@ -357,12 +583,16 @@ local function refreshState()
 		return
 	end
 	local b = r.battery or 0
-	batteryLabel.Text = string.format("BATERÍA CABINA %d%%", math.floor(b + 0.5))
+	setPower(r.powered ~= false)
+	if not hasPower and viewing then
+		stopViewing()
+	end
+	batteryLabel.Text = if hasPower then string.format("BATERÍA CABINA %d%%", math.floor(b)) else "SIN BATERÍA"
 	batteryLabel.TextColor3 = if b < 15 then S.RED else S.AMBER
 	batteryFill.Size = UDim2.fromScale(math.clamp(b / 100, 0, 1), 1)
 	batteryFill.BackgroundColor3 = if b < 15 then S.RED else S.AMBER
 	-- Solo se redibujan las listas si cambian (los botones no parpadean bajo el cursor).
-	local camKey = ""
+	local camKey = tostring(hasPower)
 	for _, c in r.cameras do
 		camKey ..= c.id .. tostring(c.online)
 	end
@@ -370,7 +600,7 @@ local function refreshState()
 		lastCams = camKey
 		renderCameras(r.cameras)
 	end
-	local doorKey = ""
+	local doorKey = tostring(hasPower)
 	for _, d in r.doors do
 		doorKey ..= d.id .. tostring(d.opened)
 	end
@@ -378,7 +608,8 @@ local function refreshState()
 		lastDoors = doorKey
 		renderDoors(r.doors)
 	end
-	S.setEnabled(hintBtn, r.hack == true)
+	S.setEnabled(hintBtn, r.hack == true and hasPower)
+	S.setEnabled(alarmBtn, hasPower)
 end
 
 local open = false
@@ -394,9 +625,7 @@ controlOpen.OnClientEvent:Connect(function()
 		return
 	end
 	open = true
-	map = nil
 	lastDoors, lastCams = "", ""
-	mapLayer:ClearAllChildren()
 	say("")
 	gui.Enabled = true
 	root.Visible = true
@@ -416,10 +645,10 @@ controlOpen.OnClientEvent:Connect(function()
 	end)
 end)
 
-RunService.RenderStepped:Connect(function()
-	if gui.Enabled and current == "Radar" then
-		local a = (os.clock() * 1.4) % (math.pi * 2)
-		sweep.Rotation = math.deg(a)
+RunService.RenderStepped:Connect(function(dt)
+	if gui.Enabled and root.Visible and current == "Radar" and holoReady then
+		updateHoloCamera(dt, dragging)
+		drawOverlay()
 	end
 end)
 

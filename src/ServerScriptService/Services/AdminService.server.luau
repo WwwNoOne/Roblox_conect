@@ -82,6 +82,7 @@ Players.PlayerRemoving:Connect(clear)
 --   "Info"                -> estado de la partida
 --   "Zone", n             -> la próxima llegada será a la etapa n (deja el viaje a punto de terminar)
 --   "Depart"              -> baja ya (quien esté fuera queda retenido)
+--   "Battery", n          -> fija la batería de la cabina (%)
 do
 	local Runs = require(script.Parent:WaitForChild("Runs"))
 	local hook = Instance.new("BindableFunction")
@@ -107,6 +108,8 @@ do
 				run.hackDone = run.hackNeeded
 			end
 			Runs.CheckObjectives(run.code)
+		elseif action == "Battery" then
+			run.cabinBattery = arg
 		elseif action == "Depart" then
 			Runs.DebugDepart(run.code)
 		elseif action == "Zone" then
