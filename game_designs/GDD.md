@@ -151,7 +151,9 @@ Para el primer prototipo se puede reutilizar un enemigo básico y unas pocas var
 
 ### Dirección artística y señales de combate
 
-* Conservar la ambientación oscura e industrial donde corresponda y la identidad de cada piso. Unificar criterios de materiales, texturas, nivel de detalle, iluminación, animación y efectos. Los modelos 3D low poly son una opción para las criaturas nuevas.
+* **Chunky low poly 3D.** Volúmenes compactos, proporciones exageradas, facetas grandes y biseles cortos e irregulares. Cabezas, manos, hombros y extremidades deben comunicar el rol a distancia. Las criaturas no humanoides pueden usar volúmenes orgánicos y segmentados.
+* **Color y detalle.** Materiales mate, de tres a cinco colores dominantes por criatura y acentos luminosos puntuales cuando ayuden a leer la cara o el rol. Dientes, placas, garras y ropa rasgada se resuelven con formas grandes. Las expresiones son caricaturescas, con terror estilizado y sin gore realista.
+* **Coherencia por piso.** La silueta y los materiales mantienen el lenguaje visual del bestiario. El uniforme, los accesorios y la paleta conectan a cada enemigo con su bioma. Los primeros zombis llevan ropa industrial de la fábrica de `Level_1`.
 * Distinguir disparos, impactos, recargas y eliminaciones por el sonido. Mostrar reacciones al daño y usar señales reconocibles para enemigos especiales y llegadas de oleadas.
 * Reforzar el progreso de generadores y la evacuación con señales claras. La música dinámica y las alarmas pueden acompañar los cambios de intensidad. **[POR DEFINIR]** Si las bajas múltiples, las rachas o sus recompensas aportan valor sin saturar el HUD.
 

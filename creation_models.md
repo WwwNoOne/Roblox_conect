@@ -86,7 +86,14 @@ Los scripts buscan por **nombre exacto** (sensible a mayúsculas) con `FindFirst
 Opcional: `Bounds`. El ascensor debe quedar oculto en un nicho/cuarto de acople; `Gate.ExitPoint` da al área explorable.
 
 ### Enemigos del próximo prototipo
-El bestiario y los contratos de modelos para combate y oleadas están **[POR DEFINIR]** en el [GDD](game_designs/GDD.md). Las cinco plantillas 2.5D anteriores se retiraron.
+La dirección visual **chunky low poly** está en el [GDD](game_designs/GDD.md#dirección-artística-y-señales-de-combate). Para `Level_1` se prepararon dos modelos de revisión para el enemigo básico. La variante de mantenimiento cambia indumentaria, silueta y ritmo de paso. Las funciones y el contrato de integración del próximo prototipo quedan **[POR DEFINIR]**.
+
+| Modelo de revisión | Apariencia | Triángulos | Archivos |
+| :-- | :-- | --: | :-- |
+| `Zombie_Operario` | Uniforme azul, mandíbula ladeada y manos grandes | 1.756 | [Rig en Roblox](assets_build/exports/zombies/Zombie_Operario.rbxmx) · [GLB](assets_build/exports/zombies/Zombie_Operario.glb) |
+| `Zombie_Mantenimiento` | Casco ocre, peto gris, guante y bandas reflectantes | 2.024 | [Rig en Roblox](assets_build/exports/zombies/Zombie_Mantenimiento.rbxmx) · [GLB](assets_build/exports/zombies/Zombie_Mantenimiento.glb) |
+
+Cada `.rbxmx` tiene 15 mallas rígidas, 15 uniones `Motor6D`, `HumanoidRootPart` con pivote en el suelo, frente `−Z` y un `AnimationController` con `Animator`. La carpeta `ClipsEditables` contiene `Idle`, `Walk`, `Run` y `Attack`. El marcador `Contact` está a 0,28 s. El GLB contiene la geometría segmentada y su atlas mate de 128 × 128 px. [Vista frontal, tres cuartos y posterior](assets_build/exports/zombies/Vista_Zombis.png).
 
 ### Máquinas y puzzles
 `machine_comm`: `Body`, `PromptAttachment`, `Screen`, `StatusLight`. `puzzle_door`: `Door`, `Frame`, `PromptAttachment`, `StatusLight`. `puzzle_chest`: `Handle`/`Lid`, `PromptAttachment`.
