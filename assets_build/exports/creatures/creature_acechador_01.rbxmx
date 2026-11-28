@@ -2,7 +2,7 @@
   <Item class="Model" referent="0">
     <Properties>
       <string name="Name">creature_acechador_01</string>
-      <BinaryString name="AttributesSerialize">CQAAAAcAAABBbmltRnBzBQAAQEEJAAAAQm9keUltYWdlAhwAAAByYnhhc3NldGlkOi8vMTE3NTg5NDE1Mjk0NTAzCAAAAENhdGVnb3J5AggAAABBbWJ1c2hlcgwAAABTY3JlYW1lckNvbHMFAACAQA4AAABTY3JlYW1lckZyYW1lcwUAAEBBDQAAAFNjcmVhbWVySW1hZ2UCGwAAAHJieGFzc2V0aWQ6Ly84NTgwNjU3NDQxNTg1MQwAAABTY3JlYW1lclJvd3MFAACAQAoAAABTcHJpdGVDb2xzBQAAgEAKAAAAU3ByaXRlUm93cwUAAIBA</BinaryString>
+      <BinaryString name="AttributesSerialize">CQAAAAcAAABBbmltRnBzBQAAIEEJAAAAQm9keUltYWdlAhwAAAByYnhhc3NldGlkOi8vMTE3NTg5NDE1Mjk0NTAzCAAAAENhdGVnb3J5AggAAABBbWJ1c2hlcgwAAABTY3JlYW1lckNvbHMFAACAQA4AAABTY3JlYW1lckZyYW1lcwUAAEBBDQAAAFNjcmVhbWVySW1hZ2UCGwAAAHJieGFzc2V0aWQ6Ly84NTgwNjU3NDQxNTg1MQwAAABTY3JlYW1lclJvd3MFAACAQAoAAABTcHJpdGVDb2xzBQAAgEAKAAAAU3ByaXRlUm93cwUAAIBA</BinaryString>
       <Ref name="PrimaryPart">1</Ref>
     </Properties>
     <Item class="Part" referent="1">
@@ -46,7 +46,12 @@
           </UDim2>
           <Vector3 name="StudsOffset">
             <X>0</X>
-            <Y>-1.050003</Y>
+            <Y>0</Y>
+            <Z>0</Z>
+          </Vector3>
+          <Vector3 name="StudsOffsetWorldSpace">
+            <X>0</X>
+            <Y>-0.98</Y>
             <Z>0</Z>
           </Vector3>
         </Properties>

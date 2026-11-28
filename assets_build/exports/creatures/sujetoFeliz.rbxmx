@@ -2,7 +2,7 @@
   <Item class="Model" referent="0">
     <Properties>
       <string name="Name">sujetoFeliz</string>
-      <BinaryString name="AttributesSerialize">BgAAAAcAAABBbmltRnBzBQAAQEEIAAAAQmVoYXZpb3ICCwAAAFN1amV0b0ZlbGl6CQAAAEJvZHlJbWFnZQIbAAAAcmJ4YXNzZXRpZDovLzkwNDg3NDI0Njg3NzU0CAAAAENhdGVnb3J5AgoAAABBZ2dyZXNzaXZlCgAAAFNwcml0ZUNvbHMFAACAQAoAAABTcHJpdGVSb3dzBQAAgEA=</BinaryString>
+      <BinaryString name="AttributesSerialize">BgAAAAcAAABBbmltRnBzBQAAAEEIAAAAQmVoYXZpb3ICCwAAAFN1amV0b0ZlbGl6CQAAAEJvZHlJbWFnZQIbAAAAcmJ4YXNzZXRpZDovLzkwNDg3NDI0Njg3NzU0CAAAAENhdGVnb3J5AgoAAABBZ2dyZXNzaXZlCgAAAFNwcml0ZUNvbHMFAACAQAoAAABTcHJpdGVSb3dzBQAAgEA=</BinaryString>
       <Ref name="PrimaryPart">1</Ref>
     </Properties>
     <Item class="Part" referent="1">
@@ -45,6 +45,11 @@
             <YO>0</YO>
           </UDim2>
           <Vector3 name="StudsOffset">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+          </Vector3>
+          <Vector3 name="StudsOffsetWorldSpace">
             <X>0</X>
             <Y>0.5</Y>
             <Z>0</Z>

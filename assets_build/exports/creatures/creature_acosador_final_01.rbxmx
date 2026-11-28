@@ -2,7 +2,7 @@
   <Item class="Model" referent="0">
     <Properties>
       <string name="Name">creature_acosador_final_01</string>
-      <BinaryString name="AttributesSerialize">BwAAAAcAAABBbmltRnBzBQAAQEEIAAAAQmVoYXZpb3ICDAAAAEZpbmFsUHVyc3VpdAkAAABCb2R5SW1hZ2UCHAAAAHJieGFzc2V0aWQ6Ly8xMDMwMTUwNTQzNjEwOTYIAAAAQ2F0ZWdvcnkCBwAAAFN0YWxrZXIJAAAARXllc0ltYWdlAhsAAAByYnhhc3NldGlkOi8vODg5Mjg2NTA4Nzc1ODIKAAAAU3ByaXRlQ29scwUAAIBACgAAAFNwcml0ZVJvd3MFAACAQA==</BinaryString>
+      <BinaryString name="AttributesSerialize">BwAAAAcAAABBbmltRnBzBQAA4EAIAAAAQmVoYXZpb3ICDAAAAEZpbmFsUHVyc3VpdAkAAABCb2R5SW1hZ2UCHAAAAHJieGFzc2V0aWQ6Ly8xMDMwMTUwNTQzNjEwOTYIAAAAQ2F0ZWdvcnkCBwAAAFN0YWxrZXIJAAAARXllc0ltYWdlAhsAAAByYnhhc3NldGlkOi8vODg5Mjg2NTA4Nzc1ODIKAAAAU3ByaXRlQ29scwUAAIBACgAAAFNwcml0ZVJvd3MFAACAQA==</BinaryString>
       <Ref name="PrimaryPart">1</Ref>
     </Properties>
     <Item class="Part" referent="1">
@@ -46,7 +46,12 @@
           </UDim2>
           <Vector3 name="StudsOffset">
             <X>0</X>
-            <Y>0.5</Y>
+            <Y>0</Y>
+            <Z>0</Z>
+          </Vector3>
+          <Vector3 name="StudsOffsetWorldSpace">
+            <X>0</X>
+            <Y>0.05</Y>
             <Z>0</Z>
           </Vector3>
         </Properties>
@@ -86,8 +91,13 @@
           </UDim2>
           <Vector3 name="StudsOffset">
             <X>0</X>
-            <Y>0.5</Y>
+            <Y>0</Y>
             <Z>0.035003662</Z>
+          </Vector3>
+          <Vector3 name="StudsOffsetWorldSpace">
+            <X>0</X>
+            <Y>0.05</Y>
+            <Z>0</Z>
           </Vector3>
         </Properties>
         <Item class="ImageLabel" referent="6">

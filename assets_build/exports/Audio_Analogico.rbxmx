@@ -30,7 +30,7 @@
           <token name="RollOffMode">3</token>
           <Ref name="SoundGroup">3</Ref>
           <Content name="AudioContent">
-            <uri>rbxassetid://100711897299907</uri>
+            <uri>rbxassetid://83829582530995</uri>
           </Content>
           <float name="Volume">0.55</float>
         </Properties>
@@ -44,7 +44,7 @@
           <token name="RollOffMode">3</token>
           <Ref name="SoundGroup">3</Ref>
           <Content name="AudioContent">
-            <uri>rbxassetid://112937086115699</uri>
+            <uri>rbxassetid://90891776697684</uri>
           </Content>
           <float name="Volume">0.45</float>
         </Properties>
@@ -58,7 +58,7 @@
           <token name="RollOffMode">3</token>
           <Ref name="SoundGroup">7</Ref>
           <Content name="AudioContent">
-            <uri>rbxassetid://136267238697021</uri>
+            <uri>rbxassetid://132717434939728</uri>
           </Content>
           <float name="Volume">0.6</float>
         </Properties>
@@ -70,9 +70,9 @@
           <float name="xmlRead_MaxDistance_3">90</float>
           <float name="EmitterSize">8</float>
           <token name="RollOffMode">3</token>
-          <Ref name="SoundGroup">9</Ref>
+          <Ref name="SoundGroup">3</Ref>
           <Content name="AudioContent">
-            <uri>rbxassetid://4860560167</uri>
+            <uri>rbxassetid://116988699989352</uri>
           </Content>
           <float name="Volume">0.2</float>
         </Properties>

@@ -18,7 +18,7 @@ Ejecutar `tools/audio/install.luau` en modo Edit después de importar los seis m
 
 ## Fuentes y mediciones
 
-Los sonidos de criaturas, ascensor y música reutilizan el material aportado por el usuario. Fuentes nuevas de Creator Store:
+El ascensor y la música usan el material aportado por el usuario. Fuentes de Creator Store:
 
 | Asset | Uso | Duración medida |
 |---|---|---:|
@@ -37,3 +37,17 @@ Selección por descripción y comprobación técnica; no hubo escucha humana ni 
 - Studio: 44 sonidos del banco total cargados, duración positiva; 24 emisores ambientales cargados.
 - Play: marcador cercano visible, lejano oculto, oculto tras reparación; se registró una reproducción de chispa y su parada al reparar. Amenaza dirigida activa música (volumen observado 0,229 durante ataque), esconderse la detiene; una única instancia de persecución.
 - Avisos ajenos: sonidos archivados 481217914/481218268 en `ServerStorage._Compras_Revisar.Realistic Walk Sounds`, sin tocar. También aviso antiguo de asset 203785492 de tipo incompatible, sin instancia Sound persistente localizada. No se atribuyen a este banco.
+
+
+## Efectos de criaturas
+
+Los [WAV originales](../assets_build/exports/audio/) se subieron como Audio al propietario de la experiencia. Las plantillas de `Workspace.sonidos.Audio_Analogico` conservan los nombres que lee el juego.
+
+| Efecto | Asset | Duración medida |
+|---|---:|---:|
+| Rugido grave de persecución | 83829582530995 | 1,45 s |
+| Aviso de dos pulsos | 90891776697684 | 0,78 s |
+| Respiración cercana en bucle | 116988699989352 | 3,35 s |
+| Impacto, grito y estática de emboscada | 132717434939728 | 0,94 s |
+
+El susurro usa el grupo `Analog_Threat` y el cliente lo atenúa con la distancia durante la emboscada. El screamer conserva el grupo `Analog_Shock` y acompaña los 0,95 s de animación.

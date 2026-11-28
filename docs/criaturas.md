@@ -127,11 +127,11 @@ Entregar un archivo `.rbxmx` por criatura en `assets_build/exports/` (o dentro d
       * Agresivo: `UDim2.fromScale(5.5, 9.5)`
       * Acosador: `UDim2.fromScale(4.5, 8.5)`
       * Acechador: `UDim2.fromScale(5.0, 7.5)`
-    * `StudsOffset = Vector3.new(0, 0.5, 0)` (centrado sobre el piso cuando `Root` está a mitad de altura).
+    * `StudsOffsetWorldSpace` fija la altura base de cada sprite sobre el piso. El cliente añade el balanceo de cámara con `StudsOffset`.
     * `MaxDistance = 240`.
     * Hijo `Sprite` (`ImageLabel`): `Size = UDim2.fromScale(1, 1)`, `BackgroundTransparency = 1`, `ScaleType = Enum.ScaleType.Fit`, `Image = rbxassetid://...`.
   * `EyesBillboard` (`BillboardGui`, hijo de `Root`, recomendado en Agresivo y Acosador):
-    * Mismos `Size`, `StudsOffset`, `MaxDistance` y `AlwaysOnTop = false`.
+    * Mismos `Size`, `StudsOffsetWorldSpace`, `MaxDistance` y `AlwaysOnTop = false`.
     * `LightInfluence = 0` *(brilla siempre en lo oscuro)*.
     * Hijo `Eyes` (`ImageLabel`): `Size = UDim2.fromScale(1, 1)`, `BackgroundTransparency = 1`, `ScaleType = Enum.ScaleType.Fit`, `ZIndex = 2`, `Image = rbxassetid://...`.
 * **Elementos opcionales recomendados en `Root`:**
@@ -161,7 +161,7 @@ El animador 2.5D y el sistema de screamer leen estos atributos directamente del 
 2. Confirmar que con la linterna apagada **no se ve el cuerpo**, solo los **ojos** (`EyesBillboard` con `LightInfluence = 0`), y al apuntar la linterna **aparece el cuerpo** (`BodyBillboard` con `LightInfluence = 1`).
 3. Confirmar que al caminar detrás de una pared de `Level_1`, el modelo **desaparece detrás del muro** (`AlwaysOnTop = false`).
 4. Confirmar que el cuadro `(0, 0)` de la grilla está alineado y no recorta brazos/cabeza ni muestra bordes del cuadro vecino (dejar ~4 px de margen interior en cada celda).
-5. Comprobar que el suelo no corta los pies de la criatura (`StudsOffset` y altura de `Root` acordes a `Level_1`).
+5. Comprobar que el suelo no corta los pies de la criatura (`StudsOffsetWorldSpace` y altura de `Root` acordes a `Level_1`).
 
 ---
 

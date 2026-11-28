@@ -18,10 +18,10 @@ local function sound(parent,name,id,vol,group,loop)
 end
 local rows={
  {'Impacto','140635119444127',.4,'Threat'},
- {'Criatura_Rugido','100711897299907',.55,'Threat'},
- {'Criatura_Alerta','112937086115699',.45,'Threat'},
- {'Criatura_Screamer','136267238697021',.6,'Shock'},
- {'Criatura_Susurro','4860560167',.2,'Environment'},
+ {'Criatura_Rugido','83829582530995',.55,'Threat'},
+ {'Criatura_Alerta','90891776697684',.45,'Threat'},
+ {'Criatura_Screamer','132717434939728',.6,'Shock'},
+ {'Criatura_Susurro','116988699989352',.2,'Threat'},
  {'Ambiente_Instalacion','4860560167',.15,'Environment'},
  {'Tuberia_Gemido','92922627936971',.25,'Environment'},
  {'Generador_Pista','9116279339',.4,'Guide'},

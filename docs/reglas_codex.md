@@ -74,7 +74,7 @@ Contrato entre el trabajo de mapas, ambientación y sonido (Codex) y el código 
 - Los efectos se buscan por **prefijo de nombre** en `Workspace.sonidos` (lista en `Config.Sfx`, p. ej. `Impacto`). La música, en `Workspace.sonidos.Musica_background`, con los nombres de `Config.Audio.Music.Levels`. No renombrar los existentes.
 - Sonidos ambientales de un nivel (goteo, viento, zumbidos): `Sound` dentro de una pieza del propio mapa. Así se cargan y descargan con él.
 - Subir audio por Open Cloud (MCP `roblox-opencloud`) y comprobar que el id carga en Studio. Hoy fallan dos ids archivados: `rbxassetid://481217914` y `rbxassetid://481218268`.
-- Pendiente: los sonidos `Criatura_*` (hoy suenan sustitutos).
+- Los cuatro efectos `Criatura_*` tienen fuentes y duraciones en [sonido_analogico.md](sonido_analogico.md).
 
 ## 6. Ascensor, lobby y criaturas
 

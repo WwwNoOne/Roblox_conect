@@ -46,7 +46,12 @@
           </UDim2>
           <Vector3 name="StudsOffset">
             <X>0</X>
-            <Y>0.19999695</Y>
+            <Y>0</Y>
+            <Z>0</Z>
+          </Vector3>
+          <Vector3 name="StudsOffsetWorldSpace">
+            <X>0</X>
+            <Y>0.28</Y>
             <Z>0</Z>
           </Vector3>
         </Properties>
@@ -91,7 +96,12 @@
           </UDim2>
           <Vector3 name="StudsOffset">
             <X>0</X>
-            <Y>0.19999695</Y>
+            <Y>0</Y>
+            <Z>0</Z>
+          </Vector3>
+          <Vector3 name="StudsOffsetWorldSpace">
+            <X>0</X>
+            <Y>0.28</Y>
             <Z>0</Z>
           </Vector3>
         </Properties>

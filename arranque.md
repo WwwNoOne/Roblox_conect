@@ -66,7 +66,7 @@ Implementadas las 3 categorías 2.5D (ver [criaturas.md](docs/criaturas.md) e [i
 
 1. Probar con 4 clientes (y una caja fuerte con 2); criaturas con 2+ clientes.
 2. Criaturas sin probar: `Noise.Emitted` → `Investigate` del Agresivo, olfateo de escondites, Acechador vigilando una taquilla ocupada.
-3. Sonidos `Criatura_*` en `Workspace.sonidos` (hoy suenan sustitutos); quitar `Config.Monster.Debug` antes de publicar; borrar las 7 criaturas oceánicas de `ServerStorage.GameAssets.Creatures`.
+3. Los cuatro sonidos `Criatura_*` ya usan efectos propios y cargaron en el cliente. Queda probarlos en una ronda con las criaturas activas, quitar `Config.Monster.Debug` antes de publicar y borrar las 7 criaturas oceánicas de `ServerStorage.GameAssets.Creatures`.
 4. ~~Ruido de `Turning`~~ (hecho 26/11): el rig usa `AnimationConstraint`, con `C0` de solo lectura; `Turning` escribía `C0` cada frame, fallaba y nunca giraba el cuerpo. Ahora escribe `Attachment0.CFrame` (o `C0` si es `Motor6D`): 0 errores, giro de cadera de 21° al moverse de lado.
 5. `assets_build/*Movement System.rbxm` y `legacy/` quedan en `.gitignore` (decisión del 26/11).
 6. ~~Integrar las variantes de Codex~~ (hecho 26/11): SujetoFeliz y Acosador del Tramo Final en `MonsterService` (campo `Behavior`), probados con 1 cliente; ver `docs/integracion_criaturas.md` §5. Probados también con 2 clientes (26/11). `Config.Monster.PerLevel = 5` para pruebas: bajarlo antes de publicar.
@@ -100,3 +100,10 @@ Implementadas las 3 categorías 2.5D (ver [criaturas.md](docs/criaturas.md) e [i
 - Banco, ambientes de seis mapas, música de persecución e indicador/chispas de generadores implementados y probados. Excepción cliente autorizada expresamente por el usuario.
 - Instalación y verificación: [docs/sonido_analogico.md](docs/sonido_analogico.md). Reaplicar `tools/audio/install.luau` tras regenerar mapas.
 - Propuesta pendiente de diseño/implementación: [docs/propuesta_tesoros.md](docs/propuesta_tesoros.md).
+
+
+## Prueba de criaturas del 28/11/2026
+
+- Las cinco plantillas 2.5D usan un desplazamiento vertical en coordenadas del mundo. El balanceo del cliente se aplica sobre ese encuadre. Las nueve imágenes cargaron en Studio.
+- Una ronda de Nivel 1 confirmó que `Config.Monster.Enabled = false` impide las apariciones. Claude debe coordinar la reactivación con el rediseño de energía.
+- En una prueba controlada, el cliente recibió cinco clones etiquetados en tiempo de ejecución sin crear su sombra ni el bucle del Acechador. Al volver a aplicar `ProcCreature` en el cliente con los descendientes disponibles, se activaron ambos y arrancó la animación. Al reactivar las criaturas, reproducir con los modelos reales y comprobar si `setupTrack` recibe el modelo antes que `Root` o los billboards. El evento real `CreatureScreamer` sí reprodujo las tres capas y el sonido de 0,94 s en el cliente.
