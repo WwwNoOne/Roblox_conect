@@ -90,7 +90,7 @@ La dirección visual **chunky low poly** está en el [GDD](game_designs/GDD.md#d
 
 | Modelo de revisión | Apariencia | Triángulos | Archivos |
 | :-- | :-- | --: | :-- |
-| `Zombie_Operario` | Uniforme azul, mandíbula ladeada y manos grandes | 1.756 | [Rig en Roblox](assets_build/exports/zombies/Zombie_Operario.rbxmx) · [GLB](assets_build/exports/zombies/Zombie_Operario.glb) |
+| `Zombie_Operario` | Uniforme azul, cabeza grande, ojos marfil, puños anchos y degradado por altura | 1.920 | [Rig en Roblox](assets_build/exports/zombies/Zombie_Operario.rbxmx) · [GLB](assets_build/exports/zombies/Zombie_Operario.glb) |
 | `Zombie_Mantenimiento` | Casco ocre, peto gris, guante y bandas reflectantes | 2.024 | [Rig en Roblox](assets_build/exports/zombies/Zombie_Mantenimiento.rbxmx) · [GLB](assets_build/exports/zombies/Zombie_Mantenimiento.glb) |
 
 Cada `.rbxmx` tiene 15 mallas rígidas, 15 uniones `Motor6D`, `HumanoidRootPart` con pivote en el suelo, frente `−Z` y un `AnimationController` con `Animator`. La carpeta `ClipsEditables` contiene `Idle`, `Walk`, `Run` y `Attack`. El marcador `Contact` está a 0,28 s. El GLB contiene la geometría segmentada y su atlas mate de 128 × 128 px. [Vista frontal, tres cuartos y posterior](assets_build/exports/zombies/Vista_Zombis.png).

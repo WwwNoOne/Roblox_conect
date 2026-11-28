@@ -2,7 +2,7 @@
   <Item class="Model" referent="0">
     <Properties>
       <string name="Name">Zombie_Operario</string>
-      <BinaryString name="AttributesSerialize">AgAAAAgAAABBcnREcmFmdAMBCQAAAFRyaWFuZ2xlcwUAgNtE</BinaryString>
+      <BinaryString name="AttributesSerialize">AgAAAAgAAABBcnREcmFmdAMBCQAAAFRyaWFuZ2xlcwUAAPBE</BinaryString>
       <Ref name="PrimaryPart">1</Ref>
     </Properties>
     <Item class="Part" referent="1">
@@ -11,7 +11,7 @@
         <bool name="Anchored">true</bool>
         <CoordinateFrame name="CFrame">
           <X>0</X>
-          <Y>2.2910004</Y>
+          <Y>1.901535</Y>
           <Z>0</Z>
           <R00>1</R00>
           <R01>0</R01>
@@ -28,7 +28,7 @@
         <bool name="CanTouch">false</bool>
         <CoordinateFrame name="PivotOffset">
           <X>0</X>
-          <Y>-2.2910004</Y>
+          <Y>-1.901535</Y>
           <Z>0</Z>
           <R00>1</R00>
           <R01>0</R01>
@@ -67,7 +67,7 @@
           </CoordinateFrame>
           <CoordinateFrame name="C1">
             <X>0</X>
-            <Y>-0.21499634</Y>
+            <Y>-0.19244385</Y>
             <Z>-0.009994507</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -89,9 +89,9 @@
         <string name="Name">LeftLowerArm</string>
         <bool name="Anchored">false</bool>
         <CoordinateFrame name="CFrame">
-          <X>-1.2100067</X>
-          <Y>2.597351</Y>
-          <Z>-0.07499695</Z>
+          <X>-1.2075043</X>
+          <Y>2.17276</Y>
+          <Z>-0.08000183</Z>
           <R00>-1</R00>
           <R01>0</R01>
           <R02>-0</R02>
@@ -107,31 +107,31 @@
         <bool name="CanTouch">false</bool>
         <Color3uint8 name="Color3uint8">16777215</Color3uint8>
         <Vector3 name="InitialSize">
-          <X>0.6199951</X>
-          <Y>0.7931061</Y>
-          <Z>0.66999817</Z>
+          <X>0.68499756</X>
+          <Y>0.69317627</Y>
+          <Z>0.7200012</Z>
         </Vector3>
         <bool name="Massless">true</bool>
         <token name="Material">272</token>
         <Content name="MeshContent">
-          <uri>rbxassetid://124994775439324</uri>
+          <uri>rbxassetid://88706803313746</uri>
         </Content>
         <Vector3 name="size">
-          <X>0.6199951</X>
-          <Y>0.7931061</Y>
-          <Z>0.66999817</Z>
+          <X>0.68499756</X>
+          <Y>0.69317627</Y>
+          <Z>0.7200012</Z>
         </Vector3>
         <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
+          <uri>rbxassetid://87913145309130</uri>
         </Content>
       </Properties>
       <Item class="Motor6D" referent="5">
         <Properties>
           <string name="Name">LeftHand</string>
           <CoordinateFrame name="C0">
-            <X>0.07998657</X>
-            <Y>-0.346344</Y>
-            <Z>0.09500122</Z>
+            <X>0.08248901</X>
+            <Y>-0.3044281</Y>
+            <Z>0.08999634</Z>
             <R00>-1</R00>
             <R01>0</R01>
             <R02>0</R02>
@@ -143,9 +143,9 @@
             <R22>-1</R22>
           </CoordinateFrame>
           <CoordinateFrame name="C1">
-            <X>0.01499939</X>
-            <Y>0.11000061</Y>
-            <Z>-0.040008545</Z>
+            <X>-0.023757935</X>
+            <Y>0.122558594</Y>
+            <Z>-0.05000305</Z>
             <R00>-1</R00>
             <R01>0</R01>
             <R02>0</R02>
@@ -163,130 +163,11 @@
     </Item>
     <Item class="MeshPart" referent="7">
       <Properties>
-        <string name="Name">RightUpperArm</string>
+        <string name="Name">LeftFoot</string>
         <bool name="Anchored">false</bool>
         <CoordinateFrame name="CFrame">
-          <X>1.0675049</X>
-          <Y>3.3182526</Y>
-          <Z>0.04750061</Z>
-          <R00>-1</R00>
-          <R01>0</R01>
-          <R02>-0</R02>
-          <R10>0</R10>
-          <R11>1</R11>
-          <R12>0</R12>
-          <R20>0</R20>
-          <R21>0</R21>
-          <R22>-1</R22>
-        </CoordinateFrame>
-        <bool name="CanCollide">false</bool>
-        <bool name="CanQuery">false</bool>
-        <bool name="CanTouch">false</bool>
-        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
-        <Vector3 name="InitialSize">
-          <X>0.70500183</X>
-          <Y>0.8887024</Y>
-          <Z>0.6950073</Z>
-        </Vector3>
-        <bool name="Massless">true</bool>
-        <token name="Material">272</token>
-        <Content name="MeshContent">
-          <uri>rbxassetid://118882163180941</uri>
-        </Content>
-        <Vector3 name="size">
-          <X>0.70500183</X>
-          <Y>0.8887024</Y>
-          <Z>0.6950073</Z>
-        </Vector3>
-        <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
-        </Content>
-      </Properties>
-      <Item class="Motor6D" referent="8">
-        <Properties>
-          <string name="Name">RightLowerArm</string>
-          <CoordinateFrame name="C0">
-            <X>-0.09249878</X>
-            <Y>-0.40725708</Y>
-            <Z>0.0625</Z>
-            <R00>-1</R00>
-            <R01>0</R01>
-            <R02>0</R02>
-            <R10>0</R10>
-            <R11>1</R11>
-            <R12>0</R12>
-            <R20>0</R20>
-            <R21>0</R21>
-            <R22>-1</R22>
-          </CoordinateFrame>
-          <CoordinateFrame name="C1">
-            <X>0.05000305</X>
-            <Y>0.3136444</Y>
-            <Z>-0.05999756</Z>
-            <R00>-1</R00>
-            <R01>0</R01>
-            <R02>0</R02>
-            <R10>0</R10>
-            <R11>1</R11>
-            <R12>0</R12>
-            <R20>0</R20>
-            <R21>0</R21>
-            <R22>-1</R22>
-          </CoordinateFrame>
-          <Ref name="Part0">7</Ref>
-          <Ref name="Part1">9</Ref>
-        </Properties>
-      </Item>
-    </Item>
-    <Item class="MeshPart" referent="10">
-      <Properties>
-        <string name="Name">Head</string>
-        <bool name="Anchored">false</bool>
-        <CoordinateFrame name="CFrame">
-          <X>0.0025024414</X>
-          <Y>4.5714417</Y>
-          <Z>-0.20950317</Z>
-          <R00>-1</R00>
-          <R01>0</R01>
-          <R02>-0</R02>
-          <R10>0</R10>
-          <R11>1</R11>
-          <R12>0</R12>
-          <R20>0</R20>
-          <R21>0</R21>
-          <R22>-1</R22>
-        </CoordinateFrame>
-        <bool name="CanCollide">false</bool>
-        <bool name="CanQuery">false</bool>
-        <bool name="CanTouch">false</bool>
-        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
-        <Vector3 name="InitialSize">
-          <X>1.5549927</X>
-          <Y>1.4808807</Y>
-          <Z>1.3190002</Z>
-        </Vector3>
-        <bool name="Massless">true</bool>
-        <token name="Material">272</token>
-        <Content name="MeshContent">
-          <uri>rbxassetid://78703347220436</uri>
-        </Content>
-        <Vector3 name="size">
-          <X>1.5549927</X>
-          <Y>1.4808807</Y>
-          <Z>1.3190002</Z>
-        </Vector3>
-        <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
-        </Content>
-      </Properties>
-    </Item>
-    <Item class="MeshPart" referent="11">
-      <Properties>
-        <string name="Name">RightFoot</string>
-        <bool name="Anchored">false</bool>
-        <CoordinateFrame name="CFrame">
-          <X>0.4900055</X>
-          <Y>0.2501068</Y>
+          <X>-0.4900055</X>
+          <Y>0.20758057</Y>
           <Z>-0.2250061</Z>
           <R00>-1</R00>
           <R01>0</R01>
@@ -304,32 +185,32 @@
         <Color3uint8 name="Color3uint8">16777215</Color3uint8>
         <Vector3 name="InitialSize">
           <X>0.66999817</X>
-          <Y>0.50019836</Y>
+          <Y>0.41516113</Y>
           <Z>0.94999695</Z>
         </Vector3>
         <bool name="Massless">true</bool>
         <token name="Material">272</token>
         <Content name="MeshContent">
-          <uri>rbxassetid://111815362884278</uri>
+          <uri>rbxassetid://104050363560621</uri>
         </Content>
         <Vector3 name="size">
           <X>0.66999817</X>
-          <Y>0.50019836</Y>
+          <Y>0.41516113</Y>
           <Z>0.94999695</Z>
         </Vector3>
         <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
+          <uri>rbxassetid://87913145309130</uri>
         </Content>
       </Properties>
     </Item>
-    <Item class="MeshPart" referent="12">
+    <Item class="MeshPart" referent="8">
       <Properties>
-        <string name="Name">RightHand</string>
+        <string name="Name">Head</string>
         <bool name="Anchored">false</bool>
         <CoordinateFrame name="CFrame">
-          <X>1.2749939</X>
-          <Y>2.1410065</Y>
-          <Z>-0.21000671</Z>
+          <X>-0.036727905</X>
+          <Y>4.0474243</Y>
+          <Z>-0.28100586</Z>
           <R00>-1</R00>
           <R01>0</R01>
           <R02>-0</R02>
@@ -345,101 +226,24 @@
         <bool name="CanTouch">false</bool>
         <Color3uint8 name="Color3uint8">16777215</Color3uint8>
         <Vector3 name="InitialSize">
-          <X>0.55999756</X>
-          <Y>0.46643066</Y>
-          <Z>0.5700073</Z>
+          <X>1.9831543</X>
+          <Y>1.6362</Y>
+          <Z>1.3560028</Z>
         </Vector3>
         <bool name="Massless">true</bool>
         <token name="Material">272</token>
         <Content name="MeshContent">
-          <uri>rbxassetid://129984350937195</uri>
+          <uri>rbxassetid://110476376928731</uri>
         </Content>
         <Vector3 name="size">
-          <X>0.55999756</X>
-          <Y>0.46643066</Y>
-          <Z>0.5700073</Z>
+          <X>1.9831543</X>
+          <Y>1.6362</Y>
+          <Z>1.3560028</Z>
         </Vector3>
         <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
+          <uri>rbxassetid://87913145309130</uri>
         </Content>
       </Properties>
-    </Item>
-    <Item class="MeshPart" referent="13">
-      <Properties>
-        <string name="Name">RightUpperLeg</string>
-        <bool name="Anchored">false</bool>
-        <CoordinateFrame name="CFrame">
-          <X>0.40750122</X>
-          <Y>1.8568268</Y>
-          <Z>0.024002075</Z>
-          <R00>-1</R00>
-          <R01>0</R01>
-          <R02>-0</R02>
-          <R10>0</R10>
-          <R11>1</R11>
-          <R12>0</R12>
-          <R20>0</R20>
-          <R21>0</R21>
-          <R22>-1</R22>
-        </CoordinateFrame>
-        <bool name="CanCollide">false</bool>
-        <bool name="CanQuery">false</bool>
-        <bool name="CanTouch">false</bool>
-        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
-        <Vector3 name="InitialSize">
-          <X>0.6450043</X>
-          <Y>1.078598</Y>
-          <Z>0.69000244</Z>
-        </Vector3>
-        <bool name="Massless">true</bool>
-        <token name="Material">272</token>
-        <Content name="MeshContent">
-          <uri>rbxassetid://88134830323582</uri>
-        </Content>
-        <Vector3 name="size">
-          <X>0.6450043</X>
-          <Y>1.078598</Y>
-          <Z>0.69000244</Z>
-        </Vector3>
-        <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
-        </Content>
-      </Properties>
-      <Item class="Motor6D" referent="14">
-        <Properties>
-          <string name="Name">RightLowerLeg</string>
-          <CoordinateFrame name="C0">
-            <X>-0.03250122</X>
-            <Y>-0.41583252</Y>
-            <Z>0.042007446</Z>
-            <R00>-1</R00>
-            <R01>0</R01>
-            <R02>0</R02>
-            <R10>0</R10>
-            <R11>1</R11>
-            <R12>0</R12>
-            <R20>0</R20>
-            <R21>0</R21>
-            <R22>-1</R22>
-          </CoordinateFrame>
-          <CoordinateFrame name="C1">
-            <X>0.009002686</X>
-            <Y>0.47373962</Y>
-            <Z>0.008010864</Z>
-            <R00>-1</R00>
-            <R01>0</R01>
-            <R02>0</R02>
-            <R10>0</R10>
-            <R11>1</R11>
-            <R12>0</R12>
-            <R20>0</R20>
-            <R21>0</R21>
-            <R22>-1</R22>
-          </CoordinateFrame>
-          <Ref name="Part0">13</Ref>
-          <Ref name="Part1">15</Ref>
-        </Properties>
-      </Item>
     </Item>
     <Item class="MeshPart" referent="3">
       <Properties>
@@ -447,7 +251,7 @@
         <bool name="Anchored">false</bool>
         <CoordinateFrame name="CFrame">
           <X>0</X>
-          <Y>2.5059967</Y>
+          <Y>2.093979</Y>
           <Z>0.05000305</Z>
           <R00>-1</R00>
           <R01>0</R01>
@@ -465,29 +269,29 @@
         <Color3uint8 name="Color3uint8">16777215</Color3uint8>
         <Vector3 name="InitialSize">
           <X>1.449997</X>
-          <Y>0.7299957</Y>
+          <Y>0.6338959</Y>
           <Z>0.9299927</Z>
         </Vector3>
         <bool name="Massless">true</bool>
         <token name="Material">272</token>
         <Content name="MeshContent">
-          <uri>rbxassetid://118890943734193</uri>
+          <uri>rbxassetid://90972122490689</uri>
         </Content>
         <Vector3 name="size">
           <X>1.449997</X>
-          <Y>0.7299957</Y>
+          <Y>0.6338959</Y>
           <Z>0.9299927</Z>
         </Vector3>
         <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
+          <uri>rbxassetid://87913145309130</uri>
         </Content>
       </Properties>
-      <Item class="Motor6D" referent="16">
+      <Item class="Motor6D" referent="9">
         <Properties>
           <string name="Name">Waist</string>
           <CoordinateFrame name="C0">
             <X>0</X>
-            <Y>0.18499756</Y>
+            <Y>0.15855408</Y>
             <Z>-0.02999878</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -501,7 +305,7 @@
           </CoordinateFrame>
           <CoordinateFrame name="C1">
             <X>-0.020004272</X>
-            <Y>-0.55000305</Y>
+            <Y>-0.48399353</Y>
             <Z>-0.053756714</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -514,15 +318,15 @@
             <R22>-1</R22>
           </CoordinateFrame>
           <Ref name="Part0">3</Ref>
-          <Ref name="Part1">17</Ref>
+          <Ref name="Part1">10</Ref>
         </Properties>
       </Item>
-      <Item class="Motor6D" referent="18">
+      <Item class="Motor6D" referent="11">
         <Properties>
           <string name="Name">RightUpperLeg</string>
           <CoordinateFrame name="C0">
             <X>-0.3999939</X>
-            <Y>-0.19499207</Y>
+            <Y>-0.17584229</Y>
             <Z>0.010009766</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -536,7 +340,7 @@
           </CoordinateFrame>
           <CoordinateFrame name="C1">
             <X>0.007507324</X>
-            <Y>0.45417786</Y>
+            <Y>0.3748474</Y>
             <Z>-0.015991211</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -549,15 +353,15 @@
             <R22>-1</R22>
           </CoordinateFrame>
           <Ref name="Part0">3</Ref>
-          <Ref name="Part1">13</Ref>
+          <Ref name="Part1">12</Ref>
         </Properties>
       </Item>
-      <Item class="Motor6D" referent="19">
+      <Item class="Motor6D" referent="13">
         <Properties>
           <string name="Name">LeftUpperLeg</string>
           <CoordinateFrame name="C0">
             <X>0.3999939</X>
-            <Y>-0.19499207</Y>
+            <Y>-0.17584229</Y>
             <Z>0.010009766</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -571,7 +375,7 @@
           </CoordinateFrame>
           <CoordinateFrame name="C1">
             <X>-0.007507324</X>
-            <Y>0.45417786</Y>
+            <Y>0.3748474</Y>
             <Z>-0.018997192</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -584,18 +388,18 @@
             <R22>-1</R22>
           </CoordinateFrame>
           <Ref name="Part0">3</Ref>
-          <Ref name="Part1">20</Ref>
+          <Ref name="Part1">14</Ref>
         </Properties>
       </Item>
     </Item>
-    <Item class="MeshPart" referent="21">
+    <Item class="MeshPart" referent="15">
       <Properties>
-        <string name="Name">LeftUpperArm</string>
+        <string name="Name">RightHand</string>
         <bool name="Anchored">false</bool>
         <CoordinateFrame name="CFrame">
-          <X>-1.0549927</X>
-          <Y>3.3182526</Y>
-          <Z>0.054992676</Z>
+          <X>1.3137512</X>
+          <Y>1.7457733</Y>
+          <Z>-0.22000122</Z>
           <R00>-1</R00>
           <R01>0</R01>
           <R02>-0</R02>
@@ -611,186 +415,32 @@
         <bool name="CanTouch">false</bool>
         <Color3uint8 name="Color3uint8">16777215</Color3uint8>
         <Vector3 name="InitialSize">
-          <X>0.6799927</X>
-          <Y>0.8887024</Y>
-          <Z>0.6799927</Z>
+          <X>0.6824951</X>
+          <Y>0.48202515</Y>
+          <Z>0.6000061</Z>
         </Vector3>
         <bool name="Massless">true</bool>
         <token name="Material">272</token>
         <Content name="MeshContent">
-          <uri>rbxassetid://90854369367489</uri>
+          <uri>rbxassetid://104753717123140</uri>
         </Content>
         <Vector3 name="size">
-          <X>0.6799927</X>
-          <Y>0.8887024</Y>
-          <Z>0.6799927</Z>
+          <X>0.6824951</X>
+          <Y>0.48202515</Y>
+          <Z>0.6000061</Z>
         </Vector3>
         <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
-        </Content>
-      </Properties>
-      <Item class="Motor6D" referent="22">
-        <Properties>
-          <string name="Name">LeftLowerArm</string>
-          <CoordinateFrame name="C0">
-            <X>0.10501099</X>
-            <Y>-0.40725708</Y>
-            <Z>0.069992065</Z>
-            <R00>-1</R00>
-            <R01>0</R01>
-            <R02>0</R02>
-            <R10>0</R10>
-            <R11>1</R11>
-            <R12>0</R12>
-            <R20>0</R20>
-            <R21>0</R21>
-            <R22>-1</R22>
-          </CoordinateFrame>
-          <CoordinateFrame name="C1">
-            <X>-0.05000305</X>
-            <Y>0.3136444</Y>
-            <Z>-0.05999756</Z>
-            <R00>-1</R00>
-            <R01>0</R01>
-            <R02>0</R02>
-            <R10>0</R10>
-            <R11>1</R11>
-            <R12>0</R12>
-            <R20>0</R20>
-            <R21>0</R21>
-            <R22>-1</R22>
-          </CoordinateFrame>
-          <Ref name="Part0">21</Ref>
-          <Ref name="Part1">4</Ref>
-        </Properties>
-      </Item>
-    </Item>
-    <Item class="MeshPart" referent="9">
-      <Properties>
-        <string name="Name">RightLowerArm</string>
-        <bool name="Anchored">false</bool>
-        <CoordinateFrame name="CFrame">
-          <X>1.2100067</X>
-          <Y>2.597351</Y>
-          <Z>-0.07499695</Z>
-          <R00>-1</R00>
-          <R01>0</R01>
-          <R02>-0</R02>
-          <R10>0</R10>
-          <R11>1</R11>
-          <R12>0</R12>
-          <R20>0</R20>
-          <R21>0</R21>
-          <R22>-1</R22>
-        </CoordinateFrame>
-        <bool name="CanCollide">false</bool>
-        <bool name="CanQuery">false</bool>
-        <bool name="CanTouch">false</bool>
-        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
-        <Vector3 name="InitialSize">
-          <X>0.6199951</X>
-          <Y>0.7931061</Y>
-          <Z>0.66999817</Z>
-        </Vector3>
-        <bool name="Massless">true</bool>
-        <token name="Material">272</token>
-        <Content name="MeshContent">
-          <uri>rbxassetid://72732965392047</uri>
-        </Content>
-        <Vector3 name="size">
-          <X>0.6199951</X>
-          <Y>0.7931061</Y>
-          <Z>0.66999817</Z>
-        </Vector3>
-        <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
-        </Content>
-      </Properties>
-      <Item class="Motor6D" referent="23">
-        <Properties>
-          <string name="Name">RightHand</string>
-          <CoordinateFrame name="C0">
-            <X>-0.07998657</X>
-            <Y>-0.346344</Y>
-            <Z>0.09500122</Z>
-            <R00>-1</R00>
-            <R01>0</R01>
-            <R02>0</R02>
-            <R10>0</R10>
-            <R11>1</R11>
-            <R12>0</R12>
-            <R20>0</R20>
-            <R21>0</R21>
-            <R22>-1</R22>
-          </CoordinateFrame>
-          <CoordinateFrame name="C1">
-            <X>-0.01499939</X>
-            <Y>0.11000061</Y>
-            <Z>-0.040008545</Z>
-            <R00>-1</R00>
-            <R01>0</R01>
-            <R02>0</R02>
-            <R10>0</R10>
-            <R11>1</R11>
-            <R12>0</R12>
-            <R20>0</R20>
-            <R21>0</R21>
-            <R22>-1</R22>
-          </CoordinateFrame>
-          <Ref name="Part0">9</Ref>
-          <Ref name="Part1">12</Ref>
-        </Properties>
-      </Item>
-    </Item>
-    <Item class="MeshPart" referent="6">
-      <Properties>
-        <string name="Name">LeftHand</string>
-        <bool name="Anchored">false</bool>
-        <CoordinateFrame name="CFrame">
-          <X>-1.2749939</X>
-          <Y>2.1410065</Y>
-          <Z>-0.21000671</Z>
-          <R00>-1</R00>
-          <R01>0</R01>
-          <R02>-0</R02>
-          <R10>0</R10>
-          <R11>1</R11>
-          <R12>0</R12>
-          <R20>0</R20>
-          <R21>0</R21>
-          <R22>-1</R22>
-        </CoordinateFrame>
-        <bool name="CanCollide">false</bool>
-        <bool name="CanQuery">false</bool>
-        <bool name="CanTouch">false</bool>
-        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
-        <Vector3 name="InitialSize">
-          <X>0.55999756</X>
-          <Y>0.46643066</Y>
-          <Z>0.5700073</Z>
-        </Vector3>
-        <bool name="Massless">true</bool>
-        <token name="Material">272</token>
-        <Content name="MeshContent">
-          <uri>rbxassetid://102536369390006</uri>
-        </Content>
-        <Vector3 name="size">
-          <X>0.55999756</X>
-          <Y>0.46643066</Y>
-          <Z>0.5700073</Z>
-        </Vector3>
-        <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
+          <uri>rbxassetid://87913145309130</uri>
         </Content>
       </Properties>
     </Item>
-    <Item class="MeshPart" referent="24">
+    <Item class="MeshPart" referent="16">
       <Properties>
-        <string name="Name">LeftFoot</string>
+        <string name="Name">RightFoot</string>
         <bool name="Anchored">false</bool>
         <CoordinateFrame name="CFrame">
-          <X>-0.4900055</X>
-          <Y>0.2501068</Y>
+          <X>0.4900055</X>
+          <Y>0.20758057</Y>
           <Z>-0.2250061</Z>
           <R00>-1</R00>
           <R01>0</R01>
@@ -808,31 +458,31 @@
         <Color3uint8 name="Color3uint8">16777215</Color3uint8>
         <Vector3 name="InitialSize">
           <X>0.66999817</X>
-          <Y>0.50019836</Y>
+          <Y>0.41516113</Y>
           <Z>0.94999695</Z>
         </Vector3>
         <bool name="Massless">true</bool>
         <token name="Material">272</token>
         <Content name="MeshContent">
-          <uri>rbxassetid://104527804828411</uri>
+          <uri>rbxassetid://75204310028617</uri>
         </Content>
         <Vector3 name="size">
           <X>0.66999817</X>
-          <Y>0.50019836</Y>
+          <Y>0.41516113</Y>
           <Z>0.94999695</Z>
         </Vector3>
         <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
+          <uri>rbxassetid://87913145309130</uri>
         </Content>
       </Properties>
     </Item>
-    <Item class="MeshPart" referent="17">
+    <Item class="MeshPart" referent="10">
       <Properties>
         <string name="Name">UpperTorso</string>
         <bool name="Anchored">false</bool>
         <CoordinateFrame name="CFrame">
           <X>-0.020004272</X>
-          <Y>3.2409973</Y>
+          <Y>2.7365265</Y>
           <Z>0.026245117</Z>
           <R00>-1</R00>
           <R01>0</R01>
@@ -850,29 +500,29 @@
         <Color3uint8 name="Color3uint8">16777215</Color3uint8>
         <Vector3 name="InitialSize">
           <X>1.7400055</X>
-          <Y>1.3600006</Y>
+          <Y>1.1967926</Y>
           <Z>1.0774994</Z>
         </Vector3>
         <bool name="Massless">true</bool>
         <token name="Material">272</token>
         <Content name="MeshContent">
-          <uri>rbxassetid://113832273367111</uri>
+          <uri>rbxassetid://74005162820083</uri>
         </Content>
         <Vector3 name="size">
           <X>1.7400055</X>
-          <Y>1.3600006</Y>
+          <Y>1.1967926</Y>
           <Z>1.0774994</Z>
         </Vector3>
         <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
+          <uri>rbxassetid://87913145309130</uri>
         </Content>
       </Properties>
-      <Item class="Motor6D" referent="25">
+      <Item class="Motor6D" referent="17">
         <Properties>
           <string name="Name">Neck</string>
           <CoordinateFrame name="C0">
             <X>-0.020004272</X>
-            <Y>0.7100067</Y>
+            <Y>0.62480164</Y>
             <Z>0.17623901</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -885,9 +535,9 @@
             <R22>-1</R22>
           </CoordinateFrame>
           <CoordinateFrame name="C1">
-            <X>0.0025024414</X>
-            <Y>-0.6204376</Y>
-            <Z>-0.059509277</Z>
+            <X>-0.036727905</X>
+            <Y>-0.6860962</Y>
+            <Z>-0.13101196</Z>
             <R00>-1</R00>
             <R01>0</R01>
             <R02>0</R02>
@@ -898,16 +548,16 @@
             <R21>0</R21>
             <R22>-1</R22>
           </CoordinateFrame>
-          <Ref name="Part0">17</Ref>
-          <Ref name="Part1">10</Ref>
+          <Ref name="Part0">10</Ref>
+          <Ref name="Part1">8</Ref>
         </Properties>
       </Item>
-      <Item class="Motor6D" referent="26">
+      <Item class="Motor6D" referent="18">
         <Properties>
           <string name="Name">LeftUpperArm</string>
           <CoordinateFrame name="C0">
             <X>0.81999207</X>
-            <Y>0.33999634</Y>
+            <Y>0.2992096</Y>
             <Z>-0.008758545</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -921,7 +571,7 @@
           </CoordinateFrame>
           <CoordinateFrame name="C1">
             <X>-0.21499634</X>
-            <Y>0.2627411</Y>
+            <Y>0.23123169</Y>
             <Z>0.019989014</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -933,16 +583,16 @@
             <R21>0</R21>
             <R22>-1</R22>
           </CoordinateFrame>
-          <Ref name="Part0">17</Ref>
-          <Ref name="Part1">21</Ref>
+          <Ref name="Part0">10</Ref>
+          <Ref name="Part1">19</Ref>
         </Properties>
       </Item>
-      <Item class="Motor6D" referent="27">
+      <Item class="Motor6D" referent="20">
         <Properties>
           <string name="Name">RightUpperArm</string>
           <CoordinateFrame name="C0">
             <X>-0.8600006</X>
-            <Y>0.33999634</Y>
+            <Y>0.2992096</Y>
             <Z>-0.008758545</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -956,7 +606,7 @@
           </CoordinateFrame>
           <CoordinateFrame name="C1">
             <X>0.22750854</X>
-            <Y>0.2627411</Y>
+            <Y>0.23123169</Y>
             <Z>0.012496948</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -968,19 +618,19 @@
             <R21>0</R21>
             <R22>-1</R22>
           </CoordinateFrame>
-          <Ref name="Part0">17</Ref>
-          <Ref name="Part1">7</Ref>
+          <Ref name="Part0">10</Ref>
+          <Ref name="Part1">21</Ref>
         </Properties>
       </Item>
     </Item>
-    <Item class="MeshPart" referent="15">
+    <Item class="MeshPart" referent="19">
       <Properties>
-        <string name="Name">RightLowerLeg</string>
+        <string name="Name">LeftUpperArm</string>
         <bool name="Anchored">false</bool>
         <CoordinateFrame name="CFrame">
-          <X>0.44900513</X>
-          <Y>0.96725464</Y>
-          <Z>-0.009994507</Z>
+          <X>-1.0549927</X>
+          <Y>2.8045044</Y>
+          <Z>0.054992676</Z>
           <R00>-1</R00>
           <R01>0</R01>
           <R02>-0</R02>
@@ -996,31 +646,31 @@
         <bool name="CanTouch">false</bool>
         <Color3uint8 name="Color3uint8">16777215</Color3uint8>
         <Vector3 name="InitialSize">
-          <X>0.6179962</X>
-          <Y>1.2149963</Y>
-          <Z>0.5700073</Z>
+          <X>0.6799927</X>
+          <Y>0.7820587</Y>
+          <Z>0.6799927</Z>
         </Vector3>
         <bool name="Massless">true</bool>
         <token name="Material">272</token>
         <Content name="MeshContent">
-          <uri>rbxassetid://76445320355818</uri>
+          <uri>rbxassetid://123222047193617</uri>
         </Content>
         <Vector3 name="size">
-          <X>0.6179962</X>
-          <Y>1.2149963</Y>
-          <Z>0.5700073</Z>
+          <X>0.6799927</X>
+          <Y>0.7820587</Y>
+          <Z>0.6799927</Z>
         </Vector3>
         <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
+          <uri>rbxassetid://87913145309130</uri>
         </Content>
       </Properties>
-      <Item class="Motor6D" referent="28">
+      <Item class="Motor6D" referent="22">
         <Properties>
-          <string name="Name">RightFoot</string>
+          <string name="Name">LeftLowerArm</string>
           <CoordinateFrame name="C0">
-            <X>-0.041000366</X>
-            <Y>-0.5162506</Y>
-            <Z>0.010009766</Z>
+            <X>0.10501099</X>
+            <Y>-0.35836792</Y>
+            <Z>0.069992065</Z>
             <R00>-1</R00>
             <R01>0</R01>
             <R02>0</R02>
@@ -1032,9 +682,9 @@
             <R22>-1</R22>
           </CoordinateFrame>
           <CoordinateFrame name="C1">
-            <X>0</X>
-            <Y>0.20089722</Y>
-            <Z>-0.20500183</Z>
+            <X>-0.04750061</X>
+            <Y>0.27337646</Y>
+            <Z>-0.06500244</Z>
             <R00>-1</R00>
             <R01>0</R01>
             <R02>0</R02>
@@ -1045,18 +695,214 @@
             <R21>0</R21>
             <R22>-1</R22>
           </CoordinateFrame>
-          <Ref name="Part0">15</Ref>
-          <Ref name="Part1">11</Ref>
+          <Ref name="Part0">19</Ref>
+          <Ref name="Part1">4</Ref>
         </Properties>
       </Item>
     </Item>
-    <Item class="MeshPart" referent="20">
+    <Item class="MeshPart" referent="23">
+      <Properties>
+        <string name="Name">RightLowerArm</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>1.2075043</X>
+          <Y>2.17276</Y>
+          <Z>-0.08000183</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.68499756</X>
+          <Y>0.69317627</Y>
+          <Z>0.7200012</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://71141239011971</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.68499756</X>
+          <Y>0.69317627</Y>
+          <Z>0.7200012</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://87913145309130</uri>
+        </Content>
+      </Properties>
+      <Item class="Motor6D" referent="24">
+        <Properties>
+          <string name="Name">RightHand</string>
+          <CoordinateFrame name="C0">
+            <X>-0.08248901</X>
+            <Y>-0.3044281</Y>
+            <Z>0.08999634</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>0.023757935</X>
+            <Y>0.122558594</Y>
+            <Z>-0.05000305</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <Ref name="Part0">23</Ref>
+          <Ref name="Part1">15</Ref>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="6">
+      <Properties>
+        <string name="Name">LeftHand</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>-1.3137512</X>
+          <Y>1.7457733</Y>
+          <Z>-0.22000122</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.6824951</X>
+          <Y>0.48202515</Y>
+          <Z>0.6000061</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://71296993599648</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.6824951</X>
+          <Y>0.48202515</Y>
+          <Z>0.6000061</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://87913145309130</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MeshPart" referent="21">
+      <Properties>
+        <string name="Name">RightUpperArm</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>1.0675049</X>
+          <Y>2.8045044</Y>
+          <Z>0.04750061</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.70500183</X>
+          <Y>0.7820587</Y>
+          <Z>0.6950073</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://123623895304694</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.70500183</X>
+          <Y>0.7820587</Y>
+          <Z>0.6950073</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://87913145309130</uri>
+        </Content>
+      </Properties>
+      <Item class="Motor6D" referent="25">
+        <Properties>
+          <string name="Name">RightLowerArm</string>
+          <CoordinateFrame name="C0">
+            <X>-0.09249878</X>
+            <Y>-0.35836792</Y>
+            <Z>0.0625</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>0.04750061</X>
+            <Y>0.27337646</Y>
+            <Z>-0.06500244</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <Ref name="Part0">21</Ref>
+          <Ref name="Part1">23</Ref>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="14">
       <Properties>
         <string name="Name">LeftUpperLeg</string>
         <bool name="Anchored">false</bool>
         <CoordinateFrame name="CFrame">
           <X>-0.40750122</X>
-          <Y>1.8568268</Y>
+          <Y>1.5432892</Y>
           <Z>0.020996094</Z>
           <R00>-1</R00>
           <R01>0</R01>
@@ -1074,29 +920,29 @@
         <Color3uint8 name="Color3uint8">16777215</Color3uint8>
         <Vector3 name="InitialSize">
           <X>0.6450043</X>
-          <Y>1.078598</Y>
+          <Y>0.89949036</Y>
           <Z>0.69599915</Z>
         </Vector3>
         <bool name="Massless">true</bool>
         <token name="Material">272</token>
         <Content name="MeshContent">
-          <uri>rbxassetid://108181398188910</uri>
+          <uri>rbxassetid://136859382049458</uri>
         </Content>
         <Vector3 name="size">
           <X>0.6450043</X>
-          <Y>1.078598</Y>
+          <Y>0.89949036</Y>
           <Z>0.69599915</Z>
         </Vector3>
         <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
+          <uri>rbxassetid://87913145309130</uri>
         </Content>
       </Properties>
-      <Item class="Motor6D" referent="29">
+      <Item class="Motor6D" referent="26">
         <Properties>
           <string name="Name">LeftLowerLeg</string>
           <CoordinateFrame name="C0">
             <X>0.03250122</X>
-            <Y>-0.41583252</Y>
+            <Y>-0.34725952</Y>
             <Z>0.039001465</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -1110,7 +956,7 @@
           </CoordinateFrame>
           <CoordinateFrame name="C1">
             <X>-0.009002686</X>
-            <Y>0.47373962</Y>
+            <Y>0.393219</Y>
             <Z>0.008010864</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -1122,18 +968,18 @@
             <R21>0</R21>
             <R22>-1</R22>
           </CoordinateFrame>
-          <Ref name="Part0">20</Ref>
-          <Ref name="Part1">30</Ref>
+          <Ref name="Part0">14</Ref>
+          <Ref name="Part1">27</Ref>
         </Properties>
       </Item>
     </Item>
-    <Item class="MeshPart" referent="30">
+    <Item class="MeshPart" referent="28">
       <Properties>
-        <string name="Name">LeftLowerLeg</string>
+        <string name="Name">RightLowerLeg</string>
         <bool name="Anchored">false</bool>
         <CoordinateFrame name="CFrame">
-          <X>-0.44900513</X>
-          <Y>0.96725464</Y>
+          <X>0.44900513</X>
+          <Y>0.80281067</Y>
           <Z>-0.009994507</Z>
           <R00>-1</R00>
           <R01>0</R01>
@@ -1151,21 +997,175 @@
         <Color3uint8 name="Color3uint8">16777215</Color3uint8>
         <Vector3 name="InitialSize">
           <X>0.6179962</X>
-          <Y>1.2149963</Y>
+          <Y>1.0084534</Y>
           <Z>0.5700073</Z>
         </Vector3>
         <bool name="Massless">true</bool>
         <token name="Material">272</token>
         <Content name="MeshContent">
-          <uri>rbxassetid://84892091903272</uri>
+          <uri>rbxassetid://85103680765067</uri>
         </Content>
         <Vector3 name="size">
           <X>0.6179962</X>
-          <Y>1.2149963</Y>
+          <Y>1.0084534</Y>
           <Z>0.5700073</Z>
         </Vector3>
         <Content name="TextureContent">
-          <uri>rbxassetid://92585505945255</uri>
+          <uri>rbxassetid://87913145309130</uri>
+        </Content>
+      </Properties>
+      <Item class="Motor6D" referent="29">
+        <Properties>
+          <string name="Name">RightFoot</string>
+          <CoordinateFrame name="C0">
+            <X>-0.041000366</X>
+            <Y>-0.42848206</Y>
+            <Z>0.010009766</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>0</X>
+            <Y>0.16674805</Y>
+            <Z>-0.20500183</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <Ref name="Part0">28</Ref>
+          <Ref name="Part1">16</Ref>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="12">
+      <Properties>
+        <string name="Name">RightUpperLeg</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0.40750122</X>
+          <Y>1.5432892</Y>
+          <Z>0.024002075</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.6450043</X>
+          <Y>0.89949036</Y>
+          <Z>0.69000244</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://93325674201771</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.6450043</X>
+          <Y>0.89949036</Y>
+          <Z>0.69000244</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://87913145309130</uri>
+        </Content>
+      </Properties>
+      <Item class="Motor6D" referent="30">
+        <Properties>
+          <string name="Name">RightLowerLeg</string>
+          <CoordinateFrame name="C0">
+            <X>-0.03250122</X>
+            <Y>-0.34725952</Y>
+            <Z>0.042007446</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>0.009002686</X>
+            <Y>0.393219</Y>
+            <Z>0.008010864</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <Ref name="Part0">12</Ref>
+          <Ref name="Part1">28</Ref>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="27">
+      <Properties>
+        <string name="Name">LeftLowerLeg</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>-0.44900513</X>
+          <Y>0.80281067</Y>
+          <Z>-0.009994507</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.6179962</X>
+          <Y>1.0084534</Y>
+          <Z>0.5700073</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://108481200328555</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.6179962</X>
+          <Y>1.0084534</Y>
+          <Z>0.5700073</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://87913145309130</uri>
         </Content>
       </Properties>
       <Item class="Motor6D" referent="31">
@@ -1173,7 +1173,7 @@
           <string name="Name">LeftFoot</string>
           <CoordinateFrame name="C0">
             <X>0.041000366</X>
-            <Y>-0.5162506</Y>
+            <Y>-0.42848206</Y>
             <Z>0.010009766</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -1187,7 +1187,7 @@
           </CoordinateFrame>
           <CoordinateFrame name="C1">
             <X>-0</X>
-            <Y>0.20089722</Y>
+            <Y>0.16674805</Y>
             <Z>-0.20500183</Z>
             <R00>-1</R00>
             <R01>0</R01>
@@ -1199,8 +1199,8 @@
             <R21>0</R21>
             <R22>-1</R22>
           </CoordinateFrame>
-          <Ref name="Part0">30</Ref>
-          <Ref name="Part1">24</Ref>
+          <Ref name="Part0">27</Ref>
+          <Ref name="Part1">7</Ref>
         </Properties>
       </Item>
     </Item>
