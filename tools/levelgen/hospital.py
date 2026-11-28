@@ -1,4 +1,4 @@
-"""Level_3 · Hospital San Judas. Cuatro pabellones de 4 plantas + azotea alrededor de un parque de rehabilitación con puestos de
+"""Level_2 · Hospital San Judas. Cuatro pabellones de 4 plantas + azotea alrededor de un parque de rehabilitación con puestos de
 comida. Pasarelas acristaladas en las esquinas (planta 1 y 3) unen los pabellones en anillo."""
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ FILLER = ["Sala de espera", "Almacén", "Baños", "Vestuario", "Sala de médicos
 
 
 class Hospital(Building):
-    NAME = "Level_3"
+    NAME = "Level_2"
     THEME = THEME
     ROOM_DECOR = {
         "Urgencias": (["cot", "cot", "cabinet"], 0.6, []),

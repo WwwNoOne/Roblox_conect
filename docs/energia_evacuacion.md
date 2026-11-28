@@ -8,7 +8,7 @@ Implementa el bucle de la revisión del GDD del 28/11/2026: el avance depende de
 * **Generadores necesarios** según el tamaño del grupo: `Config.Objectives.Generator.NeededByPlayers = {2, 3, 3, 4, 4}` (1 a 5 jugadores), más `Spare` de reserva.
 * **Iluminación por sectores** (`SectorLighting.client`, `Config.Power`): cada generador colocado define un sector y cada luz del mapa pertenece al más cercano. Sin energía solo quedan tenues los circuitos principales (30 % de las luces, el 35 % de ellas intermitentes). Los tubos de neón se apagan con su luz. Al reparar el generador vuelve la luz original del sector.
 * **Alerta:** al completar la energía requerida, aviso «¡ALERTA!…» y las luces encendidas laten en rojo hasta que el ascensor baja. `Runs.AlertStarted` queda listo para que las criaturas pasen a búsqueda activa cuando vuelvan.
-* **Evacuación:** cualquier vivo dentro del ascensor baja en cuanto hay energía, sin cuenta atrás. Quien siga fuera sube a bordo (`Config.Run.BoardStragglers`), provisional hasta el rescate. En el último nivel (Level_6), evacuar gana la partida (`Evacuated`). Se retiró la baliza (`BeaconService`).
+* **Evacuación:** cualquier vivo dentro del ascensor baja en cuanto hay energía, sin cuenta atrás. Quien siga fuera sube a bordo (`Config.Run.BoardStragglers`), provisional hasta el rescate. En el último nivel (Level_5), evacuar gana la partida (`Evacuated`). Se retiró la baliza (`BeaconService`).
 * **Reloj:** 10 min por piso. Al llegar a 0 se pierde la partida (`TimeUp`), decisión del 28/11/2026.
 * **Criaturas desactivadas:** `Config.Monster.Enabled = false` (no aparecen ni se construye la navegación). Ponerlo a `true` las devuelve.
 

@@ -34,16 +34,17 @@ local Run = table.freeze({
 	-- true = se sube a bordo (comportamiento provisional anterior).
 	BoardStragglers = false,
 	Stages = table.freeze({
-		-- Level_2 (pantano) retirado el 2026-11-28: su diseño daba problemas; se rehará más adelante (export en assets_build).
+		-- 2026-11-28: el pantano (antiguo Level_2) se retiró por problemas de diseño y los niveles se renumeraron en orden. Su export
+		-- queda en assets_build/exports/Pantano_retirado.rbxmx para rehacerlo más adelante.
 		table.freeze({ Kind = "Level", Map = "Level_1" }), -- Fábrica
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_3", Part = true }), -- Hospital
+		table.freeze({ Kind = "Level", Map = "Level_2", Part = true }), -- Hospital
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_4", Terminal = true, ShortCircuit = true }), -- Escuela
+		table.freeze({ Kind = "Level", Map = "Level_3", Terminal = true, ShortCircuit = true }), -- Escuela
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_5", Part = true, ShortCircuit = true }), -- Mansión
+		table.freeze({ Kind = "Level", Map = "Level_4", Part = true, ShortCircuit = true }), -- Mansión
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_6", Part = true, Terminal = true, ShortCircuit = true }), -- Centro comercial (final)
+		table.freeze({ Kind = "Level", Map = "Level_5", Part = true, Terminal = true, ShortCircuit = true }), -- Centro comercial (final)
 	}),
 })
 
@@ -257,7 +258,7 @@ local LevelAtmosphere = table.freeze({
 			BloomSize = 30,
 			BloomThreshold = 1.4,
 		}),
-		Level_3 = table.freeze({ -- hospital: fluorescente frío, niebla gris azulada sobre la ciudad
+		Level_2 = table.freeze({ -- hospital: fluorescente frío, niebla gris azulada sobre la ciudad
 			ClockTime = 0.5,
 			Brightness = 0.6,
 			Ambient = { 40, 44, 48 },
@@ -278,7 +279,7 @@ local LevelAtmosphere = table.freeze({
 			BloomSize = 30,
 			BloomThreshold = 1.3,
 		}),
-		Level_4 = table.freeze({ -- escuela: farolas sodio, niebla templada
+		Level_3 = table.freeze({ -- escuela: farolas sodio, niebla templada
 			ClockTime = 23.5,
 			Brightness = 0.8,
 			Ambient = { 42, 38, 36 },
@@ -299,7 +300,7 @@ local LevelAtmosphere = table.freeze({
 			BloomSize = 30,
 			BloomThreshold = 1.3,
 		}),
-		Level_5 = table.freeze({ -- mansión: luna fría y niebla densa entre los setos
+		Level_4 = table.freeze({ -- mansión: luna fría y niebla densa entre los setos
 			ClockTime = 1,
 			Brightness = 0.9,
 			Ambient = { 34, 32, 40 },
@@ -320,7 +321,7 @@ local LevelAtmosphere = table.freeze({
 			BloomSize = 34,
 			BloomThreshold = 1.2,
 		}),
-		Level_6 = table.freeze({ -- centro comercial: neones de tiendas, niebla urbana anaranjada
+		Level_5 = table.freeze({ -- centro comercial: neones de tiendas, niebla urbana anaranjada
 			ClockTime = 0,
 			Brightness = 0.5,
 			Ambient = { 42, 40, 44 },
@@ -786,10 +787,10 @@ local Audio = table.freeze({
 		Lobby = "Lobby", -- fuera de partida
 		Levels = table.freeze({
 			Level_1 = "Nivel(1)",
-			Level_3 = "Pendiente(2)",
-			Level_4 = "Nivel(1)",
-			Level_5 = "Nivel(2)",
-			Level_6 = "Pendiente(2)",
+			Level_2 = "Pendiente(2)",
+			Level_3 = "Nivel(1)",
+			Level_4 = "Nivel(2)",
+			Level_5 = "Pendiente(2)",
 		}),
 		Volume = 0.22,
 		FadeSeconds = 2.5, -- cruce entre pistas; en la Parada y los viajes la música se desvanece

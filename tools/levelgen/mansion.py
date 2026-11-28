@@ -1,4 +1,4 @@
-"""Level_5 · Mansión Valcárcel. Mansión de 3 plantas + sótano + ático: vestíbulo de doble altura con escalera imperial y galería,
+"""Level_4 · Mansión Valcárcel. Mansión de 3 plantas + sótano + ático: vestíbulo de doble altura con escalera imperial y galería,
 escalera de servicio del sótano al ático. Fuera: jardín cerrado por tapia, laberinto de setos y una piscina rodeada de setos."""
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ WALLPAPER = [(120, 64, 66), (70, 96, 80), (96, 84, 120), (150, 130, 96)]
 
 
 class Mansion(Building):
-    NAME = "Level_5"
+    NAME = "Level_4"
     THEME = THEME
     ROOM_DECOR = {
         "Comedor": (["fireplace", "painting", "grandclock", "painting"], 0.4, [("long_table", 15, 9, 1)]),

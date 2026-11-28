@@ -55,7 +55,7 @@ El resto de atributos (puntos de entrada/salida, `PromptAttachment`, escala 1.5 
 | `creature_acosador_final_01` | Variante 2.5D del Acosador con persecución lenta y persistente en el tramo final. `Category = "Stalker"`, `Behavior = "FinalPursuit"`. Ver [docs/criaturas.md](docs/criaturas.md#25-variante--acosador-del-tramo-final-creature_acosador_final_01). | 2 PNG 1024² + `.rbxmx` |
 
 ## Prioridad 2 **[POR DEFINIR]**
-`Level_2`, `Level_3` (propuesta de temáticas: piscina vacía / almacén / hotel / estacionamiento), más tipos de criaturas, kit modular de pasillos y salas, props de puzzle (palancas, teclados, fusibles), lobby y traje/linterna del jugador.
+Más niveles, incluido un sustituto del pantano retirado (propuesta de temáticas: piscina vacía / almacén / hotel / estacionamiento), más tipos de criaturas, kit modular de pasillos y salas, props de puzzle (palancas, teclados, fusibles), lobby y traje/linterna del jugador.
 
 ## Lobby
 Escena simple con `LobbySpawn1…4` y `RoomTerminal` (+ `Screen`, `PromptAttachment`). El Ascensor real (`Workspace.Inicial.Elevator`) está encajado en la pared norte (`NorthWall_West` + `NorthWall_Lintel`) y se entra andando por su `Gate.Door` (26/11: sustituye al antiguo `ElevatorPreview` decorativo).

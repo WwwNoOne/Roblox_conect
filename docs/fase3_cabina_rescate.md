@@ -14,12 +14,12 @@ Valores de prueba en `Config.Cabin`, `Config.Rescue` y en las etapas de `Config.
 | Etapa | Objetivos |
 | :-- | :-- |
 | Level_1 (Fábrica) | Generadores |
-| Level_3 (Hospital) | Generadores + bobina |
-| Level_4 (Escuela) | Generadores + terminal + cortocircuito |
-| Level_5 (Mansión) | Generadores + bobina + cortocircuito |
-| Level_6 (Centro comercial) | Todo (final) |
+| Level_2 (Hospital) | Generadores + bobina |
+| Level_3 (Escuela) | Generadores + terminal + cortocircuito |
+| Level_4 (Mansión) | Generadores + bobina + cortocircuito |
+| Level_5 (Centro comercial) | Todo (final) |
 
-Level_2 (pantano) se retiró el 28/11/2026: su diseño daba problemas. Se quitó de las etapas, de la ambientación y de la música, y el mapa se borró del place. Su export sigue en `assets_build/exports/Level_2.rbxmx` para rehacerlo más adelante.
+El pantano (antiguo Level_2) se retiró el 28/11/2026: su diseño daba problemas. Se quitó de las etapas, de la ambientación y de la música, y el mapa se borró del place. Los demás niveles se renumeraron en orden (Hospital = Level_2 … Centro comercial = Level_5). El export del pantano queda en `assets_build/exports/Pantano_retirado.rbxmx` para rehacerlo más adelante.
 
 * **Bobina** (`Part`): aparece en `PartSpawn` o, sin él, en el `MachineSpawn` libre más lejano. Se recoge con E y ocupa una ranura. Se instala en la **estación de reparación** (la antigua `SellStation`, o un `RepairStation` si Codex lo entrega), manteniendo E 2 s. Si muere quien la lleva, cae al suelo.
 * **Terminal** (`Terminal`): modelo de piezas (`Props.BuildTerminal`) en `TerminalSpawn` o en un `MachineSpawn` libre. Se hackea con el mismo minijuego de interruptores que las persianas.
@@ -29,7 +29,7 @@ Level_2 (pantano) se retiró el 28/11/2026: su diseño daba problemas. Se quitó
 ## Estación de Control (integrada en la cabina)
 Prompt en `Equipment.ControlStation`. El panel nuevo usa el estilo del HUD (`HudStyle`) y tiene tres pestañas:
 * **[1] Radar · holograma 3D** (cambio del 28/11/2026 tras la prueba con 2 jugadores: la silueta 2D no se entendía en mapas de varias plantas):
-  * El servidor empaqueta las paredes y suelos del mapa en un buffer de 19 bytes por pieza (Level_3: 3446 piezas, 64 KB) y el cliente monta la maqueta en un `ViewportFrame`.
+  * El servidor empaqueta las paredes y suelos del mapa en un buffer de 19 bytes por pieza (hospital, Level_2: 3446 piezas, 64 KB) y el cliente monta la maqueta en un `ViewportFrame`.
   * Se gira arrastrando, la rueda acerca y gira sola despacio.
   * **Plantas:** se detectan por la altura de los suelos y solo cuentan las que tienen superficie real. Al elegir una, se ocultan las de arriba y se atenúan las de abajo.
   * Puntos blancos de movimiento (compañeros y criaturas, sin distinguir), objetivos (G, T, B; en verde si están hechos) y el ascensor, proyectados sobre la maqueta.
@@ -52,13 +52,13 @@ Prompt en `Equipment.ControlStation`. El panel nuevo usa el estilo del HUD (`Hud
 4. Si el piso termina con la celda cerrada, los encerrados mueren y pasan a espectador.
 
 ## Pruebas (Play, 1 cliente)
-* **Level_3:** terminal colocada y 4 cámaras (salida + 3 sectores). Respuestas de la Estación de Control:
+* **Hospital (hoy Level_2; entonces con terminal):** terminal colocada y 4 cámaras (salida + 3 sectores). Respuestas de la Estación de Control:
   * Radar y silueta.
   * La cámara de salida se ve; la de un sector sin energía da `CAMERA_OFF`.
   * La persiana se abre a distancia y el código resuelve un paso.
   * La batería se descuenta.
 * Objetivos completos → alerta → puerta trabada. La palanca se niega («Cortocircuito…»). Se destraba en la estación de reparación y la palanca baja.
-* **Level_2:** bobina en el mapa. Fuera al bajar → retenido en la sala de espera. En el siguiente piso, celda con la secuencia visible, señal desde dentro y botones bloqueados desde dentro. Al cerrarse el piso, el encerrado muere.
+* **Pantano (antiguo Level_2, ya retirado):** bobina en el mapa. Fuera al bajar → retenido en la sala de espera. En el siguiente piso, celda con la secuencia visible, señal desde dentro y botones bloqueados desde dentro. Al cerrarse el piso, el encerrado muere.
 * Gancho de pruebas solo en Studio: `ServerStorage.AdminRun:Invoke("Complete" | "Info" | "Zone", n | "Depart")`.
 
 **Pendiente:**

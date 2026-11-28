@@ -1,6 +1,6 @@
 """Marco para niveles de arquitectura dibujados a mano (hospital, escuela, mansión, centro comercial).
 
-A diferencia de Level_1/Level_2 (crecimiento en raíz), aquí cada mapa coloca sus edificios, plantas, salas, pasillos, escaleras y
+A diferencia de Level_1/Pantano_retirado (crecimiento en raíz), aquí cada mapa coloca sus edificios, plantas, salas, pasillos, escaleras y
 exteriores con coordenadas de celda. El marco se encarga de:
   * Plan: autoría (area, connect, open_between, stairwell en zigzag, flight) y validación (todo alcanzable desde el ascensor).
   * ArchLevel: geometría para N plantas (sótano negativo, azoteas), muros interiores a dos tonos, fachadas con ventanas, vallas,

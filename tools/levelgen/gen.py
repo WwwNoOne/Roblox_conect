@@ -1,4 +1,4 @@
-"""Genera los niveles: python3 tools/levelgen/gen.py [level1|level2|all] [--seed N]
+"""Genera los niveles: python3 tools/levelgen/gen.py [level1|level2..level5|arch|all|pantano] [--seed N]
 
 Escribe assets_build/exports/Level_N.rbxmx y Level_N_Planta.png y muestra un resumen (piezas, luces, marcadores)."""
 from __future__ import annotations
@@ -37,20 +37,20 @@ def run(which: str, seed: int | None, out_dir: str):
         rbx.write_rbxmx(B.root, os.path.join(out_dir, "Level_1.rbxmx"), primary=lvl.dock)
         plan.render(lvl.lay, os.path.join(out_dir, "Level_1_Planta.png"), "Level_1 · Complejo Fabril", level1.C, B.markers, lvl.labels)
         report("Level_1", lvl, B)
-    if which in ("level2", "all"):
+    if which == "pantano":  # retirado de la rotación (2026-11-28); solo a petición
         import level2
         lvl = level2.Level2(seed or 5)
         B = lvl.build()
         polish.clean(B.root)
         polish.enclose(B)
-        rbx.write_rbxmx(B.root, os.path.join(out_dir, "Level_2.rbxmx"), primary=lvl.dock)
-        plan.render(lvl.lay, os.path.join(out_dir, "Level_2_Planta.png"), "Level_2 · Pantano de la Esclusa", level2.C, B.markers,
+        rbx.write_rbxmx(B.root, os.path.join(out_dir, "Pantano_retirado.rbxmx"), primary=lvl.dock)
+        plan.render(lvl.lay, os.path.join(out_dir, "Pantano_retirado_Planta.png"), "Pantano de la Esclusa (retirado)", level2.C, B.markers,
                     lvl.labels, theme=level2.PLAN_THEME)
-        report("Level_2", lvl, B)
-    arch_levels = {"level3": ("hospital", "Hospital", "Level_3", "Level_3 · Hospital San Judas"),
-                   "level4": ("school", "School", "Level_4", "Level_4 · Escuela"),
-                   "level5": ("mansion", "Mansion", "Level_5", "Level_5 · Mansión"),
-                   "level6": ("mall", "Mall", "Level_6", "Level_6 · Centro comercial")}
+        report("Pantano_retirado", lvl, B)
+    arch_levels = {"level2": ("hospital", "Hospital", "Level_2", "Level_2 · Hospital San Judas"),
+                   "level3": ("school", "School", "Level_3", "Level_3 · Escuela"),
+                   "level4": ("mansion", "Mansion", "Level_4", "Level_4 · Mansión"),
+                   "level5": ("mall", "Mall", "Level_5", "Level_5 · Centro comercial")}
     for key, (mod, cls, name, title) in arch_levels.items():
         if which not in (key, "all", "arch"):
             continue

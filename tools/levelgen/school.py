@@ -1,4 +1,4 @@
-"""Level_4 · Escuela. Edificio en L de 3 plantas + azotea; dentro de la L, el patio de juegos cerrado por una tapia, con un autobús
+"""Level_3 · Escuela. Edificio en L de 3 plantas + azotea; dentro de la L, el patio de juegos cerrado por una tapia, con un autobús
 escolar abandonado. Pasillos con taquillas (escondites) que miran al patio."""
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ THEME = {
 
 
 class School(Building):
-    NAME = "Level_4"
+    NAME = "Level_3"
     THEME = THEME
     ROOM_DECOR = {
         "Aula": (["blackboard", "cabinet", "bookcase"], 0.25, [("school_desk", 3.6, 4.6, -2)]),

@@ -10,7 +10,7 @@ class PolishTests(unittest.TestCase):
   polish.clean(root)
   self.assertEqual(len(overlaps(root)),0)
  def test_crossed_silhouettes_and_markers_survive(self):
-  root=rbx.model(None,'Level_2')
+  root=rbx.model(None,'Pantano_retirado')
   for angle in [0,90]: rbx.ellipsoid(root,'Silueta',(0,0,0),(10,20,.4),(50,70,50),rot=rbx.rot_y(angle))
   for _ in range(2): rbx.part(root,'Escondite',(0,0,0),(2,6,2),(0,0,0),transparency=1)
   polish.clean(root)
@@ -46,7 +46,7 @@ class PolishTests(unittest.TestCase):
 
 class RoundingRegression(unittest.TestCase):
  def test_nearly_coplanar_books(self):
-  root=rbx.model(None,'Level_4')
+  root=rbx.model(None,'Level_3')
   rbx.box(root,'Cuerpo',0,7,0,9,0,1,(100,100,100))
   rbx.box(root,'Libros',1,3,7,8.9998,0,1.6,(200,100,100))
   polish.clean(root)

@@ -1,4 +1,4 @@
-# Niveles generados (Level_1 a Level_6)
+# Niveles generados (Level_1 a Level_5)
 
 Los dos niveles salen de un generador en Python ([tools/levelgen](../tools/levelgen)) que escribe `assets_build/exports/Level_N.rbxmx` y la planta `Level_N_Planta.png`. Rehechos el 26/11/2026 porque los mapas anteriores eran pequeños, con forma de cuadrado y salas abiertas.
 
@@ -16,15 +16,15 @@ Los mapas son **fijos**: la semilla está en el código y el resultado se guarda
 | Etapa | Mapa | Bioma | Cuota |
 | --- | --- | --- | ---: |
 | 1 | Level_1 | Complejo Fabril | 400 |
-| 2 | Level_2 | Pantano de la Esclusa | 200 |
-| 3 | Level_3 | Hospital San Judas | 500 |
-| 4 | Level_4 | Escuela | 600 |
-| 5 | Level_5 | Mansión Valcárcel | 700 |
-| 6 | Level_6 | Centro comercial (final, `BeaconSite`) | — |
+| 2 | pantano (antiguo Level_2) | Pantano de la Esclusa | 200 |
+| 3 | Level_2 | Hospital San Judas | 500 |
+| 4 | Level_3 | Escuela | 600 |
+| 5 | Level_4 | Mansión Valcárcel | 700 |
+| 6 | Level_5 | Centro comercial (final, `BeaconSite`) | — |
 
 Hay una Parada entre cada nivel. Las cuotas son valores de prueba (T08).
 
-## Niveles de arquitectura (Level_3 a Level_6)
+## Niveles de arquitectura (Level_2 a Level_5)
 
 Estos cuatro no crecen en raíz: se dibujan en `tools/levelgen/<mapa>.py` con el marco `arch.py`. El marco hace lo siguiente:
 - Define el `Plan` con áreas, uniones y cajas de escalera en zigzag de 2 × 5 celdas que suben cualquier número de plantas.
@@ -45,7 +45,7 @@ Los muebles nuevos están en `props.py`.
 
 Los suelos exteriores decorativos rodean el mapa sin cruzarlo, para no atravesar el sótano.
 
-La misma semilla da siempre el mismo mapa. Por defecto, Level_1 usa la semilla 27 y Level_2 la 5.
+La misma semilla da siempre el mismo mapa. Por defecto, Level_1 usa la semilla 27 y pantano (antiguo Level_2) la 5.
 
 ## Forma: raíz y grafo, dos plantas
 
@@ -59,7 +59,7 @@ El generador trabaja sobre una rejilla de celdas con dos plantas (`layout.py`):
   - En el segundo piso hay pasillos, salas, pasarelas sobre pilotes y casas del árbol.
 - **Validación.** Al generar se poda lo que no se alcanza desde el ascensor. Hoy el 100% de las celdas pisables es alcanzable y todas las escaleras tienen sus dos extremos unidos.
 
-| | Level_1 · Complejo Fabril | Level_2 · Pantano de la Esclusa |
+| | Level_1 · Complejo Fabril | pantano (antiguo Level_2) · Pantano de la Esclusa |
 | --- | --- | --- |
 | Tamaño | 840 × 840 studs (celda 10) | 864 × 864 studs (celda 12) |
 | Piezas | ~11.200 | ~16.600 |
@@ -128,11 +128,11 @@ Medido en Studio con los 6 mapas importados. No bloquea la partida, pero hay que
 | Mapa | Puntos | Componente mayor | Sueltos | Construcción |
 |---|---|---|---|---|
 | Level_1 Fábrica | 2664 | 2664 | 0 | 0,22 s |
-| Level_2 Pantano | 2150 | 1810 | **340** (1 aislado) | 0,17 s |
-| Level_3 Hospital | 7950 | 7945 | 5 | 2,43 s |
-| Level_4 Escuela | 4374 | 4374 | 0 | 0,87 s |
-| Level_5 Mansión | 7134 | 7134 | 0 | 1,29 s |
-| Level_6 Centro comercial | 9004 | 8972 | 32 (14 aislados) | 1,57 s |
+| pantano (antiguo Level_2) Pantano | 2150 | 1810 | **340** (1 aislado) | 0,17 s |
+| Level_2 Hospital | 7950 | 7945 | 5 | 2,43 s |
+| Level_3 Escuela | 4374 | 4374 | 0 | 0,87 s |
+| Level_4 Mansión | 7134 | 7134 | 0 | 1,29 s |
+| Level_5 Centro comercial | 9004 | 8972 | 32 (14 aislados) | 1,57 s |
 
 - El Pantano es el caso grave. Probablemente sean las casas del árbol y los puentes colgantes, o sus escaleras, que no enlazan con la malla del suelo (diferencia de altura > 10 studs o el rayo de la planta no los toca). Revisar `NavFloors` y las uniones.
 - Para medirlo: en Play (servidor), sacar cada mapa de `ServerStorage.MapStorage` a `Workspace.Maps`, `MapNav.Build(map)` y contar el componente conexo mayor de `nav.adj`.
@@ -142,11 +142,11 @@ Medido en Studio con los 6 mapas importados. No bloquea la partida, pero hay que
 | Mapa | Visibles | Duplicadas | Ejemplos |
 |---|---|---|---|
 | Level_1 | 9730 | 0 | — |
-| Level_2 | 14133 | **764** | `Casa_del_árbol_*.Alacena.Tarro`, `Vegetacion.Siluetas.Silueta` |
-| Level_3 | 16909 | 0 | — |
-| Level_4 | 8018 | 151 | `Limites.Silueta` |
-| Level_5 | 5950 | 430 | `Estructura.Vanos.Barandilla.Poste` |
-| Level_6 | 14175 | 14 | `Estructura.Vanos.Barandilla.Poste` |
+| pantano (antiguo Level_2) | 14133 | **764** | `Casa_del_árbol_*.Alacena.Tarro`, `Vegetacion.Siluetas.Silueta` |
+| Level_2 | 16909 | 0 | — |
+| Level_3 | 8018 | 151 | `Limites.Silueta` |
+| Level_4 | 5950 | 430 | `Estructura.Vanos.Barandilla.Poste` |
+| Level_5 | 14175 | 14 | `Estructura.Vanos.Barandilla.Poste` |
 
 - Los postes de barandilla salen repetidos donde se juntan dos tramos. Se arregla en `arch.py` deduplicando por posición al emitir.
 - Solo se contaron duplicados exactos. Faltan los solapes parciales (suelos o muros que se pisan a medias y parpadean); hay que revisarlos a ojo o con `GetPartsInPart`.

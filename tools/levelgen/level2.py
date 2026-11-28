@@ -1,4 +1,4 @@
-"""Level_2 · Pantano de la Esclusa. Senderos entre muros de maleza (pasillos), claros con colinas, cabañas, pasarelas sobre pilotes,
+"""Pantano_retirado · Pantano de la Esclusa. Senderos entre muros de maleza (pasillos), claros con colinas, cabañas, pasarelas sobre pilotes,
 casas del árbol y puentes colgantes (segundo piso). Siempre de noche, niebla, estilo plástico. Límites: anillos de árboles 2.5D.
 
 Reutiliza el crecimiento y los marcadores de Level1; cambia la lectura de cada espacio y toda la geometría.
@@ -48,7 +48,7 @@ def generate(seed):
 
 class Level2(Level1):
     CELL, LH, CEIL1 = C, H, CEIL1
-    NAME = "Level_2"
+    NAME = "Pantano_retirado"
 
     def generate(self, seed):
         return generate(seed)

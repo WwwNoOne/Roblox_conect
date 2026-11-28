@@ -24,7 +24,7 @@ Contrato entre el trabajo de mapas, ambientación y sonido (Codex) y el código 
 
 ### Nombres y lugar
 
-- Cada nivel es un `Model` llamado exactamente `Level_1` … `Level_6`, dentro de `Workspace.Maps`. Al jugar, `Runs` los aparta a `ServerStorage.MapStorage` y solo carga el de la etapa actual.
+- Cada nivel es un `Model` llamado exactamente `Level_1` … `Level_5`, dentro de `Workspace.Maps`. Al jugar, `Runs` los aparta a `ServerStorage.MapStorage` y solo carga el de la etapa actual.
 - **Nada suelto en la raíz del `Workspace`.** Ejemplo real: `Workspace.zona` (700×1×700, visible y con colisión, a altura 49,5) atravesaba el Nivel 1 a la altura de la cabeza y bloqueaba a los jugadores. Todo lo del nivel va dentro de su modelo; las pruebas, en `ServerStorage`.
 - Que las cajas de los mapas se solapen entre sí no importa en partida, pero cada mapa debe ser autosuficiente (su suelo, sus límites, sus luces).
 
@@ -40,7 +40,7 @@ Contrato entre el trabajo de mapas, ambientación y sonido (Codex) y el código 
 | `PuzzleSpawn` | Attachment | En `Cofre##` y en `Puerta##`. Las puertas llevan `Width` y `Height`; el vano mide 10 × 9 con pared de 1. |
 | `TreasureSpawn` | Attachment | Tesoros. |
 | `Escondite` | BasePart | Ver «Escondites». |
-| `Beacon` | Model | Solo en el nivel final (`Level_6`). Si falta, el código pone una baliza provisional. |
+| `Beacon` | Model | Solo en el nivel final (`Level_5`). Si falta, el código pone una baliza provisional. |
 
 ### Suelo y red de las criaturas
 

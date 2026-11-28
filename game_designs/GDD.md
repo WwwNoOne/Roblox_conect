@@ -6,6 +6,8 @@
 >
 > **Rediseño (2026-11-28):** el avance depende de la energía y la evacuación. Esta revisión define el diseño objetivo; el prototipo puede conservar sistemas anteriores hasta su migración.
 >
+> **Ajustes tras las pruebas (2026-11-28):** reloj a 0 = derrota; se baja con una palanca en la cabina (sin botón Avanzar); la Estación de Control va integrada en la cabina; la batería de la cabina empieza al 50 % y cada generador reparado la llena; el radar es un holograma 3D con filtro por plantas. El pantano (antiguo `Level_2`) se retiró y los niveles se renumeraron en orden (§3).
+>
 > Las secciones marcadas **[POR DEFINIR]** se detallarán más adelante. No implementarlas hasta que se definan.
 
 ## 1. Concepto
@@ -17,10 +19,10 @@ De **1 a 5 jugadores** (solitario y cooperativo) descienden por biomas liminales
 3. **Preparación:** la cabina arranca con batería limitada. El equipo consulta los objetivos, el mutador activo y las cámaras disponibles.
 4. **Exploración y energía:** localizar generadores por su indicador cercano y chispas, calibrarlos y evitar amenazas. Cada reparación ilumina su sector, recarga la cabina y habilita cámaras. Las monedas y los archivos confidenciales justifican desvíos opcionales.
 5. **Desbloqueo:** alcanzar la energía requerida y cumplir el objetivo adicional del piso, si lo hay. Puede ser instalar una pieza o hackear una terminal.
-6. **Clímax y escape:** al completar los objetivos obligatorios empieza la alerta roja y las criaturas buscan activamente. En ciertos pisos, un cortocircuito exige destrabar las puertas desde `RepairStation`. Con los objetivos obligatorios cumplidos, el Ascensor puede bajar si al menos un jugador vivo está dentro. Si quedan compañeros vivos fuera, se habilita su rescate en el siguiente piso jugable.
-7. **Parada:** comprar equipo con el fondo común antes del siguiente piso. En el último nivel, evacuar completa la partida. **[POR DEFINIR]** regla al vencer el reloj, destino de quienes queden fuera al evacuar el último piso y número definitivo de pisos. Si todos mueren, derrota.
+6. **Clímax y escape:** al completar los objetivos obligatorios empieza la alerta roja y las criaturas buscan activamente. En ciertos pisos, un cortocircuito exige destrabar las puertas desde `RepairStation`. Con los objetivos obligatorios cumplidos, el Ascensor baja al accionar la **palanca de descenso** de la cabina, con al menos un jugador vivo dentro y la puerta sin trabar. Si quedan compañeros vivos fuera, se habilita su rescate en el siguiente piso jugable.
+7. **Parada:** comprar equipo con el fondo común antes del siguiente piso. En el último nivel, evacuar completa la partida. **[POR DEFINIR]** destino de quienes queden fuera al evacuar el último piso y número definitivo de pisos. Si todos mueren, derrota.
 
-Secuencia de prueba: `Level_1 → Parada → Level_2 → Parada → Level_3`. Los objetivos de estos tres pisos se ilustran en §3.
+Secuencia de prueba (5 pisos): `Level_1 → Parada → Level_2 → Parada → Level_3 → Parada → Level_4 → Parada → Level_5`. Los objetivos de cada piso están en §3 («Rotación actual»).
 
 ## 3. Mecánicas
 
@@ -33,10 +35,10 @@ Secuencia de prueba: `Level_1 → Parada → Level_2 → Parada → Level_3`. Lo
 
 ### Temporizador
 * **10 minutos por nivel (600 s)** como valor inicial de prueba. Tras las pruebas se evaluará si hace falta más tiempo. Avisos a 2 min, 1 min, 30 s y 10 s. Reloj arriba al centro (ámbar < 2 min, rojo < 1 min).
-* **[POR DEFINIR]** si al agotarse se pierde o se activa una salida de emergencia. Definir si la alerta y un posible cortocircuito usan el mismo reloj o una ventana de evacuación propia.
+* Al agotarse, **se pierde la partida** (decisión 2026-11-28; una salida de emergencia queda como posible variante). La alerta y el cortocircuito usan el mismo reloj del piso.
 
 ### Ascensor
-* Cabina transitable compartida: puerta, `RepairStation`, indicador de estado y **Estación de Control** (§6). Se conserva el modelo `submarine_A01_v2` renombrado a **Ascensor** (ver `creation_models.md`).
+* Cabina transitable compartida: puerta, **palanca de descenso** (en la Parada, «Continuar viaje»; en el último piso, «Evacuar»), `RepairStation`, indicador de estado y **Estación de Control** integrada (§6). Se conserva el modelo `submarine_A01_v2` renombrado a **Ascensor** (ver `creation_models.md`).
 * **Indicador del Ascensor:** rombo con la distancia sobre el Ascensor o flecha al borde de la pantalla si está fuera de vista; se oculta cuando se está cerca. Solo en niveles.
 * **Eliminado:** casco compartido, presión, implosión. La batería de la cabina alimenta la Estación de Control (§6).
 
@@ -49,9 +51,21 @@ Principios de diseño espacial:
 * **Verticalidad táctica:** pasarelas, escaleras y plataformas altas como rutas de escape o zonas de riesgo/recompensa.
 * **Escondites** repartidos en pasillos y salas.
 
+Niveles actuales (numerados en el orden de juego):
+
+| Nivel | Bioma |
+| :-- | :-- |
+| `Level_1` | Fábrica / complejo industrial |
+| `Level_2` | Hospital (varias plantas) |
+| `Level_3` | Escuela |
+| `Level_4` | Mansión |
+| `Level_5` | Centro comercial (final) |
+
+El pantano (antiguo `Level_2`) se retiró el 2026-11-28 porque su diseño daba problemas. Se rehará de otra manera más adelante; su export está en `assets_build/exports/Pantano_retirado.rbxmx`.
+
 Ejemplos de biomas (**[POR DEFINIR]** número final y temática; ver `creation_models.md`):
 * **Cerrado (Fábrica / Complejo industrial):** pasillos estrechos, luz artificial controlada, puertas de seguridad electrónicas, pasarelas metálicas sobre maquinaria.
-* **Abierto ilusorio (Pantano / Exterior):** mapa delimitado por obstáculos naturales y niebla densa (`Lighting.Atmosphere`); pasarelas de madera sobre agua que ralentiza y hace ruido; **perímetro exterior de castigo** donde una criatura embosca a quien salga de los límites. (Es un charco de ambientación, no el sistema de agua oceánico eliminado.)
+* **Abierto ilusorio (Pantano / Exterior; pendiente de rehacer):** mapa delimitado por obstáculos naturales y niebla densa (`Lighting.Atmosphere`); pasarelas de madera sobre agua que ralentiza y hace ruido; **perímetro exterior de castigo** donde una criatura embosca a quien salga de los límites. (Es un charco de ambientación, no el sistema de agua oceánico eliminado.)
 
 Cada nivel contiene `ElevatorDock`, `MachineSpawn`, marcadores de puzzles, `CreatureSpawn`, `Patrol` y puntos de aparición de monedas o suministros. **[POR DEFINIR]** si se reutilizan los `TreasureSpawn` actuales para monedas.
 
@@ -64,7 +78,15 @@ Cada nivel contiene `ElevatorDock`, `MachineSpawn`, marcadores de puzzles, `Crea
 * **Pieza del Ascensor:** en ciertos pisos o mutadores, recuperar una bobina o módulo en una sala cerrada e instalarlo en `RepairStation`. Ocupa un espacio, sin penalización de velocidad. Un cortocircuito de clímax puede exigir que el Operador o el primer jugador que regrese destrabe las puertas con una interacción breve. **[POR DEFINIR]** pisos y condiciones del cortocircuito.
 * **Terminales, cajas fuertes y puertas:** el hackeo puede ser un objetivo del piso. Las cajas fuertes dan monedas o suministros. Se reaprovechan los diales y los paneles de interruptores de las puertas; fallar puede alertar a criaturas cercanas.
 * **Escondites:** interactuar con `E`; algunas criaturas pueden descubrir al jugador si se quedan cerca.
-* **Rotación ilustrativa:** Nivel 1, dos generadores. Nivel 2, dos generadores y una pieza. Nivel 3, tres generadores y un hackeo. Las cantidades son ejemplos de diseño.
+* **Rotación actual** (valores de prueba; los generadores escalan con el grupo):
+
+| Nivel | Objetivos obligatorios |
+| :-- | :-- |
+| `Level_1` | Generadores |
+| `Level_2` | Generadores y pieza del Ascensor |
+| `Level_3` | Generadores, hackeo de terminal y cortocircuito |
+| `Level_4` | Generadores, pieza del Ascensor y cortocircuito |
+| `Level_5` | Generadores, pieza, hackeo y cortocircuito (final) |
 
 ### Rescate de compañeros
 * Si el Ascensor baja y deja a uno o más compañeros vivos fuera, todos aparecen encerrados juntos en una sola sala de servicio del siguiente piso jugable. Si hay una Parada intermedia, el rescate empieza al entrar al piso. Quienes ya murieron siguen como espectadores.
@@ -125,10 +147,11 @@ De 3 a 4 espacios por jugador (**[POR DEFINIR]** capacidad base); acceso con `1`
 5. **Escalado por jugadores:** número de generadores y agresividad de la IA se ajustan automáticamente al número de jugadores (1 a 5).
 
 ## 6. Estación de Control (cooperativo y solitario)
-Estación integrada (o adyacente) dentro de la zona segura del Ascensor, para que un jugador asuma el rol de **Operador** mientras el resto explora.
+Estación **integrada en la cabina** del Ascensor (decisión 2026-11-28), para que un jugador asuma el rol de **Operador** mientras el resto explora.
 
-* **Mapa radar táctico:** silueta del piso y puntos en movimiento, sin distinguir claramente aliados de enemigos (tensión en la comunicación).
-* **Cámaras de seguridad (CCTV):** vigilar intersecciones clave y detectar amenazas silenciosas. Cada generador recarga batería y habilita cámaras de su sector. **[POR DEFINIR]** carga inicial, consumo y servicios disponibles cuando se agota.
+* **Mapa radar táctico (holograma 3D):** maqueta del piso que se puede girar y acercar, con filtro por plantas para los mapas de varios pisos. Muestra puntos en movimiento sin distinguir claramente aliados de enemigos (tensión en la comunicación), los objetivos y el Ascensor.
+* **Cámaras de seguridad (CCTV):** vigilar intersecciones clave y detectar amenazas silenciosas. Cada generador habilita las cámaras de su sector.
+* **Batería de la cabina:** empieza al 50 % en cada piso y cada generador reparado la llena al 100 %. El radar y las cámaras gastan mientras se usan; las acciones remotas tienen un coste fijo. Sin batería no funciona ningún servicio de la estación.
 * **Soporte remoto (con enfriamiento/energía):** abrir o cerrar puertas de seguridad a distancia, activar alarmas o luces en salas lejanas para distraer, enviar códigos de desbloqueo para acelerar hackeos.
 * **Modo solitario:** antes de salir se pueden revisar cámaras y radar para trazar una ruta. La tableta comprable extiende el radar fuera del Ascensor. **[POR DEFINIR]** autonomía de la tableta.
 

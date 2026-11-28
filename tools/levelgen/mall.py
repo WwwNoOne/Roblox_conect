@@ -1,4 +1,4 @@
-"""Level_6 · Centro comercial Galerías del Norte (nivel final, con baliza). Dos edificios largos unidos en H por un cuerpo central
+"""Level_5 · Centro comercial Galerías del Norte (nivel final, con baliza). Dos edificios largos unidos en H por un cuerpo central
 (patio de comidas abajo, cine arriba); a cada lado del cuerpo central, un aparcamiento. En cada edificio, atrio de doble altura con
 pasarelas y escaleras mecánicas, tiendas a ambos lados; azoteas por las escaleras de servicio."""
 from __future__ import annotations
@@ -22,7 +22,7 @@ STORES = ["Ropa", "Juguetería", "Electrónica", "Zapatería", "Librería", "Dep
 
 
 class Mall(Building):
-    NAME = "Level_6"
+    NAME = "Level_5"
     THEME = THEME
     ROOM_DECOR = {
         "Ropa": (["fitting", "fitting", "counter"], 0.3, [("clothes_rack", 6.5, 2.5, -4), ("mannequin", 2, 2, 2)]),
