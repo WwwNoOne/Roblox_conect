@@ -105,6 +105,21 @@ El modelo tiene seis mallas corporales y seis `Motor6D` con los pivotes del Dumm
 
 Cada boceto R15 tiene 15 mallas rígidas, 15 uniones `Motor6D`, `HumanoidRootPart` con pivote en el suelo, frente `−Z` y un `AnimationController` con `Animator`. La carpeta `ClipsEditables` contiene `Idle`, `Walk`, `Run` y `Attack`. El marcador `Contact` está a 0,28 s. El GLB contiene la geometría segmentada y su atlas mate de 128 × 128 px. [Vista frontal, tres cuartos y posterior](assets_build/exports/zombies/Vista_Zombis.png).
 
+### Arma de referencia para primera persona
+
+`Pistola_LowPoly` es un accesorio de primera persona de 1.296 triángulos. La plantilla está en `ServerStorage.GameAssets.Weapons.Pistola_LowPoly`. [Rig en Roblox](assets_build/exports/weapons/Pistola_LowPoly.rbxmx) · [GLB](assets_build/exports/weapons/Pistola_LowPoly.glb) · [Vistas en Studio](assets_build/exports/weapons/Vista_Pistola_LowPoly.jpg).
+
+| Elemento | Uso en el modelo |
+| :-- | :-- |
+| `ViewmodelRoot` | `PrimaryPart` con pivote en la empuñadura y frente hacia −Z. |
+| `Frame` | Cuerpo, con un `Motor6D` al pivote para el retroceso y la inclinación. |
+| `Slide`, `Magazine`, `Trigger` | Corredera, cargador y gatillo, articulados de forma independiente con `Motor6D`. |
+| `RightGripAttachment`, `SupportGripAttachment` | Marcadores de las manos en `Frame`. |
+| `Muzzle`, `Aim` | Marcador de efectos en `Frame` y referencia de mira en `Slide`. |
+| `ClipsEditables` | `Idle`, `Fire` y `Reload`. Marcadores visuales `MuzzleFX`, `MagazineOut` y `MagazineIn`. |
+
+Las piezas tienen colisión, consultas y toque desactivados. La integración en juego deberá montar el modelo en la cámara, alinear las manos con los marcadores y disparar los clips según el estado del arma.
+
 ### Máquinas y puzzles
 `machine_comm`: `Body`, `PromptAttachment`, `Screen`, `StatusLight`. `puzzle_door`: `Door`, `Frame`, `PromptAttachment`, `StatusLight`. `puzzle_chest`: `Handle`/`Lid`, `PromptAttachment`.
 

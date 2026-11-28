@@ -1,0 +1,2191 @@
+<roblox version="4">
+  <Item class="Model" referent="0">
+    <Properties>
+      <string name="Name">Pistola_LowPoly</string>
+      <BinaryString name="AttributesSerialize">AgAAAAkAAABUcmlhbmdsZXMFAACiRAkAAABWaWV3bW9kZWwDAQ==</BinaryString>
+      <Ref name="PrimaryPart">1</Ref>
+    </Properties>
+    <Item class="Part" referent="1">
+      <Properties>
+        <string name="Name">ViewmodelRoot</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>-0.4900055</Y>
+          <Z>0.4900055</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <int name="RootPriority">127</int>
+        <Vector3 name="size">
+          <X>0.13999939</X>
+          <Y>0.13999939</Y>
+          <Z>0.13999939</Z>
+        </Vector3>
+        <float name="Transparency">1</float>
+      </Properties>
+      <Item class="Motor6D" referent="2">
+        <Properties>
+          <string name="Name">Weapon</string>
+          <CoordinateFrame name="C0">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>0</X>
+            <Y>-0.07901001</Y>
+            <Z>-0.661499</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <Ref name="Part0">1</Ref>
+          <Ref name="Part1">3</Ref>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="4">
+      <Properties>
+        <string name="Name">Trigger</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>-0.12950134</Y>
+          <Z>-0.20550537</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.15400696</X>
+          <Y>0.24499512</Y>
+          <Z>0.18099976</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://106690962501499</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.15400696</X>
+          <Y>0.24499512</Y>
+          <Z>0.18099976</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://134592994707895</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MeshPart" referent="3">
+      <Properties>
+        <string name="Name">Frame</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>-0.41099548</Y>
+          <Z>-0.17149353</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.6049957</X>
+          <Y>1.1779938</Y>
+          <Z>2.0870056</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://94069444028888</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.6049957</X>
+          <Y>1.1779938</Y>
+          <Z>2.0870056</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://134592994707895</uri>
+        </Content>
+      </Properties>
+      <Item class="Motor6D" referent="5">
+        <Properties>
+          <string name="Name">Slide</string>
+          <CoordinateFrame name="C0">
+            <X>0</X>
+            <Y>0.7310028</Y>
+            <Z>0.08850098</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>0</X>
+            <Y>-0.07649231</Y>
+            <Z>-0.01499939</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <Ref name="Part0">3</Ref>
+          <Ref name="Part1">6</Ref>
+        </Properties>
+      </Item>
+      <Item class="Motor6D" referent="7">
+        <Properties>
+          <string name="Name">Magazine</string>
+          <CoordinateFrame name="C0">
+            <X>0</X>
+            <Y>-0.63900757</Y>
+            <Z>-0.7114868</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>0</X>
+            <Y>-0.20150757</Y>
+            <Z>0.005004883</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <Ref name="Part0">3</Ref>
+          <Ref name="Part1">8</Ref>
+        </Properties>
+      </Item>
+      <Item class="Motor6D" referent="9">
+        <Properties>
+          <string name="Name">Trigger</string>
+          <CoordinateFrame name="C0">
+            <X>0</X>
+            <Y>0.39698792</Y>
+            <Z>0.006500244</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>0</X>
+            <Y>0.115493774</Y>
+            <Z>-0.027511597</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <Ref name="Part0">3</Ref>
+          <Ref name="Part1">4</Ref>
+        </Properties>
+      </Item>
+      <Item class="Attachment" referent="10">
+        <Properties>
+          <string name="Name">RightGripAttachment</string>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>-0.07901001</Y>
+            <Z>-0.661499</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+        </Properties>
+      </Item>
+      <Item class="Attachment" referent="11">
+        <Properties>
+          <string name="Name">SupportGripAttachment</string>
+          <CoordinateFrame name="CFrame">
+            <X>0.27000427</X>
+            <Y>-0.029006958</Y>
+            <Z>-0.47149658</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+        </Properties>
+      </Item>
+      <Item class="Attachment" referent="12">
+        <Properties>
+          <string name="Name">Muzzle</string>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0.7319946</Y>
+            <Z>1.1285095</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="8">
+      <Properties>
+        <string name="Name">Magazine</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>-0.8484955</Y>
+          <Z>0.54499817</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.5700073</X>
+          <Y>0.5469971</Y>
+          <Z>0.7400055</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://106944579538819</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.5700073</X>
+          <Y>0.5469971</Y>
+          <Z>0.7400055</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://134592994707895</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MeshPart" referent="6">
+      <Properties>
+        <string name="Name">Slide</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0.39649963</Y>
+          <Z>-0.2749939</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.6459961</X>
+          <Y>0.49699402</Y>
+          <Z>2.020996</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://73201992705016</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.6459961</X>
+          <Y>0.49699402</Y>
+          <Z>2.020996</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://134592994707895</uri>
+        </Content>
+      </Properties>
+      <Item class="Attachment" referent="13">
+        <Properties>
+          <string name="Name">Aim</string>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0.21949768</Y>
+            <Z>-0.8939972</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="AnimationController" referent="14">
+      <Properties>
+        <string name="Name">AnimationController</string>
+      </Properties>
+      <Item class="Animator" referent="15">
+        <Properties>
+          <string name="Name">Animator</string>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="16">
+      <Properties>
+        <string name="Name">ClipsEditables</string>
+      </Properties>
+      <Item class="KeyframeSequence" referent="17">
+        <Properties>
+          <string name="Name">Idle</string>
+          <bool name="Loop">true</bool>
+          <token name="Priority">0</token>
+        </Properties>
+        <Item class="Keyframe" referent="18">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0</float>
+          </Properties>
+          <Item class="Pose" referent="19">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="20">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="21">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="22">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="23">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="24">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">1.1</float>
+          </Properties>
+          <Item class="Pose" referent="25">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="26">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0.009002686</X>
+                  <Y>-0.013000488</Y>
+                  <Z>0.005996704</Z>
+                  <R00>0.9997864</R00>
+                  <R01>-0.017456055</R01>
+                  <R02>0.010467529</R02>
+                  <R10>0.017288208</R10>
+                  <R11>0.99972534</R11>
+                  <R12>0.015701294</R12>
+                  <R20>-0.0107421875</R20>
+                  <R21>-0.0155181885</R21>
+                  <R22>0.9998169</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="27">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="28">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="29">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="30">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">2.2</float>
+          </Properties>
+          <Item class="Pose" referent="31">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="32">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="33">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="34">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="35">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="KeyframeSequence" referent="36">
+        <Properties>
+          <string name="Name">Fire</string>
+          <bool name="Loop">false</bool>
+          <token name="Priority">2</token>
+        </Properties>
+        <Item class="Keyframe" referent="37">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0</float>
+          </Properties>
+          <Item class="Pose" referent="38">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="39">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="40">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="41">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="42">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="43">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.022</float>
+          </Properties>
+          <Item class="Pose" referent="44">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="45">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>0.9984741</R00>
+                  <R01>-0.052322388</R01>
+                  <R02>-0.017456055</R02>
+                  <R10>0.047561646</R10>
+                  <R11>0.97698975</R11>
+                  <R12>-0.20788574</R12>
+                  <R20>0.027923584</R20>
+                  <R21>0.20672607</R21>
+                  <R22>0.9779968</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="46">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0.2400055</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="47">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="48">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>0.9781494</R11>
+                    <R12>0.20791626</R12>
+                    <R20>0</R20>
+                    <R21>-0.20791626</R21>
+                    <R22>0.9781494</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+          <Item class="KeyframeMarker" referent="49">
+            <Properties>
+              <string name="Name">MuzzleFX</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="50">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.073</float>
+          </Properties>
+          <Item class="Pose" referent="51">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="52">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>0.9996643</R00>
+                  <R01>-0.02268982</R01>
+                  <R02>-0.01222229</R02>
+                  <R10>0.021530151</R10>
+                  <R11>0.9959564</R11>
+                  <R12>-0.087142944</R12>
+                  <R20>0.014144897</R20>
+                  <R21>0.08685303</R21>
+                  <R22>0.99612427</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="53">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0.08000183</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="54">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="55">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>0.9986267</R11>
+                    <R12>0.052337646</R12>
+                    <R20>0</R20>
+                    <R21>-0.052337646</R21>
+                    <R22>0.9986267</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="56">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.108</float>
+          </Properties>
+          <Item class="Pose" referent="57">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="58">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>0.99938965</R11>
+                  <R12>-0.03489685</R12>
+                  <R20>0</R20>
+                  <R21>0.03489685</R21>
+                  <R22>0.99938965</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="59">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="60">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="61">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="62">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.18</float>
+          </Properties>
+          <Item class="Pose" referent="63">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="64">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="65">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="66">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="67">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="KeyframeSequence" referent="68">
+        <Properties>
+          <string name="Name">Reload</string>
+          <bool name="Loop">false</bool>
+          <token name="Priority">2</token>
+        </Properties>
+        <Item class="Keyframe" referent="69">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0</float>
+          </Properties>
+          <Item class="Pose" referent="70">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="71">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="72">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="73">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="74">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="75">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.19</float>
+          </Properties>
+          <Item class="Pose" referent="76">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="77">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>0.8935852</R00>
+                  <R01>0.3978424</R01>
+                  <R02>0.20791626</R02>
+                  <R10>-0.44552612</R10>
+                  <R11>0.84269714</R11>
+                  <R12>0.30226135</R12>
+                  <R20>-0.0549469</R20>
+                  <R21>-0.36273193</R21>
+                  <R22>0.93026733</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="78">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0.19999695</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="79">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="80">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="81">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.43</float>
+          </Properties>
+          <Item class="Pose" referent="82">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="83">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>0.8935852</R00>
+                  <R01>0.3978424</R01>
+                  <R02>0.20791626</R02>
+                  <R10>-0.44552612</R10>
+                  <R11>0.84269714</R11>
+                  <R12>0.30226135</R12>
+                  <R20>-0.0549469</R20>
+                  <R21>-0.36273193</R21>
+                  <R22>0.93026733</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="84">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0.19999695</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="85">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>-0.21000671</X>
+                    <Y>-0.58000183</Y>
+                    <Z>0.13999939</Z>
+                    <R00>0.9659271</R00>
+                    <R01>0.25881958</R01>
+                    <R02>0</R02>
+                    <R10>-0.2556305</R10>
+                    <R11>0.9540405</R11>
+                    <R12>0.1564331</R12>
+                    <R20>0.040481567</R20>
+                    <R21>-0.15110779</R21>
+                    <R22>0.98768616</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="86">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+          <Item class="KeyframeMarker" referent="87">
+            <Properties>
+              <string name="Name">MagazineOut</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="88">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.66</float>
+          </Properties>
+          <Item class="Pose" referent="89">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="90">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>0.8935852</R00>
+                  <R01>0.3978424</R01>
+                  <R02>0.20791626</R02>
+                  <R10>-0.44552612</R10>
+                  <R11>0.84269714</R11>
+                  <R12>0.30226135</R12>
+                  <R20>-0.0549469</R20>
+                  <R21>-0.36273193</R21>
+                  <R22>0.93026733</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="91">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0.19999695</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="92">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>-0.41999817</X>
+                    <Y>-1.550003</Y>
+                    <Z>0.2899933</Z>
+                    <R00>0.9115448</R00>
+                    <R01>0.38693237</R01>
+                    <R02>-0.13917542</R02>
+                    <R10>-0.40342712</R10>
+                    <R11>0.90701294</R11>
+                    <R12>-0.12068176</R12>
+                    <R20>0.07954407</R20>
+                    <R21>0.16615295</R21>
+                    <R22>0.98287964</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="93">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="94">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.82</float>
+          </Properties>
+          <Item class="Pose" referent="95">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="96">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>0.8935852</R00>
+                  <R01>0.3978424</R01>
+                  <R02>0.20791626</R02>
+                  <R10>-0.44552612</R10>
+                  <R11>0.84269714</R11>
+                  <R12>0.30226135</R12>
+                  <R20>-0.0549469</R20>
+                  <R21>-0.36273193</R21>
+                  <R22>0.93026733</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="97">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0.19999695</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="98">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>-0.41999817</X>
+                    <Y>-1.550003</Y>
+                    <Z>0.2899933</Z>
+                    <R00>0.9115448</R00>
+                    <R01>0.38693237</R01>
+                    <R02>-0.13917542</R02>
+                    <R10>-0.40342712</R10>
+                    <R11>0.90701294</R11>
+                    <R12>-0.12068176</R12>
+                    <R20>0.07954407</R20>
+                    <R21>0.16615295</R21>
+                    <R22>0.98287964</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="99">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="100">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">1.04</float>
+          </Properties>
+          <Item class="Pose" referent="101">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="102">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>0.8935852</R00>
+                  <R01>0.3978424</R01>
+                  <R02>0.20791626</R02>
+                  <R10>-0.44552612</R10>
+                  <R11>0.84269714</R11>
+                  <R12>0.30226135</R12>
+                  <R20>-0.0549469</R20>
+                  <R21>-0.36273193</R21>
+                  <R22>0.93026733</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="103">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0.19999695</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="104">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>-0.21000671</X>
+                    <Y>-0.58000183</Y>
+                    <Z>0.13999939</Z>
+                    <R00>0.9659271</R00>
+                    <R01>0.25881958</R01>
+                    <R02>0</R02>
+                    <R10>-0.2556305</R10>
+                    <R11>0.9540405</R11>
+                    <R12>0.1564331</R12>
+                    <R20>0.040481567</R20>
+                    <R21>-0.15110779</R21>
+                    <R22>0.98768616</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="105">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="106">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">1.22</float>
+          </Properties>
+          <Item class="Pose" referent="107">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="108">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>0.8935852</R00>
+                  <R01>0.3978424</R01>
+                  <R02>0.20791626</R02>
+                  <R10>-0.44552612</R10>
+                  <R11>0.84269714</R11>
+                  <R12>0.30226135</R12>
+                  <R20>-0.0549469</R20>
+                  <R21>-0.36273193</R21>
+                  <R22>0.93026733</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="109">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0.19999695</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="110">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="111">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+          <Item class="KeyframeMarker" referent="112">
+            <Properties>
+              <string name="Name">MagazineIn</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="113">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">1.34</float>
+          </Properties>
+          <Item class="Pose" referent="114">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="115">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>0.9686279</R00>
+                  <R01>0.20588684</R01>
+                  <R02>0.13917542</R02>
+                  <R10>-0.2316742</R10>
+                  <R11>0.9507599</R11>
+                  <R12>0.20588684</R12>
+                  <R20>-0.0899353</R20>
+                  <R21>-0.2316742</R21>
+                  <R22>0.9686279</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="116">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="117">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="118">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="119">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">1.54</float>
+          </Properties>
+          <Item class="Pose" referent="120">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="121">
+              <Properties>
+                <string name="Name">Frame</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="122">
+                <Properties>
+                  <string name="Name">Slide</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="123">
+                <Properties>
+                  <string name="Name">Magazine</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+              <Item class="Pose" referent="124">
+                <Properties>
+                  <string name="Name">Trigger</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>
