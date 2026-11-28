@@ -21,7 +21,18 @@ export type HudPayload = {
 
 -- Minijuego de un generador: la aguja va de 0 a 1 y vuelve en `period` segundos por tramo, desde la hora de servidor `t0`.
 export type GeneratorChallenge = { t0: number, period: number, center: number, width: number }
-export type GeneratorOpen = { label: string, steps: number, done: number, challenge: GeneratorChallenge }
+-- Variantes: Calibration (aguja), Wires (cables) y Lever (palanca con sobrecargas). Ventanas rojas en hora de servidor.
+export type WiresState = { colors: { number }, terminals: { number }, connected: { boolean } }
+export type LeverState = { progress: number, windows: { { number } }, seconds: number, warn: number }
+export type GeneratorOpen = {
+	label: string,
+	variant: string,
+	steps: number,
+	done: number,
+	challenge: GeneratorChallenge?,
+	wires: WiresState?,
+	lever: LeverState?,
+}
 export type SafeOpen = { label: string, numbers: number, steps: number, step: number, lockedUntil: number }
 -- Puerta con panel de interruptores: lights[i] encendida; presses usadas de budget antes del cortocircuito.
 export type DoorOpen = { label: string, lights: { boolean }, presses: number, budget: number, lockedUntil: number }

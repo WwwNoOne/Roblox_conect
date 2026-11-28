@@ -1,7 +1,10 @@
 --!strict
 -- Minijuegos de los objetivos (los abre el servidor con PuzzleOpen; cada acción la valida ObjectiveService):
---   * Generador: una aguja recorre el medidor; [Espacio]/[E]/clic la fija. Dentro de la franja = fase estable; fuera = chispazo y se
---     pierde una fase. Config.Objectives.Generator.Steps fases lo reparan.
+--   * Generador (tres variantes, Config.Objectives.Generator.Variants):
+--       - Calibración: una aguja recorre el medidor; [Espacio]/[E]/clic la fija. Dentro de la franja = fase estable; fuera = chispazo y
+--         se pierde una fase. Config.Objectives.Generator.Steps fases lo reparan.
+--       - Cables: cada cable con la terminal de su color ([1-4] cable y [1-4] terminal, o clic). Error = chispazo.
+--       - Palanca: mantener [Espacio]/clic empuja; soltar en ámbar; empujar en rojo = sobrecarga y se pierde avance.
 --   * Caja fuerte: dial de 0 a Numbers-1. [A]/[D], flechas o rueda giran; al pasar por el número correcto suena un clic y se enciende
 --     el piloto. [Espacio]/[E] fija el número. Un número incorrecto reinicia la combinación y bloquea el dial unos segundos.
 --   * Puerta: panel de interruptores. Cada palanca invierte su luz y las de al lado; hay que encenderlas todas antes de gastar las
@@ -253,7 +256,7 @@ local function openGenerator(id: string, data: Types.GeneratorOpen)
 	local hitBtn = button("FIJAR [ESPACIO]", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 234), Size = UDim2.fromOffset(240, 42), TextSize = 17 }, root)
 	hitBtn.BackgroundColor3 = Color3.fromRGB(64, 54, 26)
 
-	local challenge = data.challenge
+	local challenge = data.challenge :: Types.GeneratorChallenge
 	local done = data.done
 	local busy = false
 	local frozenAt: number? = nil -- congela la aguja mientras se espera la respuesta
@@ -358,6 +361,317 @@ local function openGenerator(id: string, data: Types.GeneratorOpen)
 			needle.BackgroundColor3 = if inside then GREEN else PAPER
 		end,
 		cleanup = function()
+			for _, c in conns do
+				c:Disconnect()
+			end
+		end,
+	})
+end
+
+-- ===== Generador · cables =====
+-- Cables a la izquierda, terminales a la derecha en otro orden. Elegir un cable (clic o 1-4) y luego su terminal (clic o 1-4).
+local WIRE_COLORS = { Color3.fromRGB(220, 60, 50), Color3.fromRGB(70, 130, 240), Color3.fromRGB(240, 210, 60), Color3.fromRGB(90, 210, 100) }
+local WIRE_NAMES = { "ROJO", "AZUL", "AMARILLO", "VERDE" }
+
+local function openWires(id: string, data: Types.GeneratorOpen)
+	local w = data.wires :: Types.WiresState
+	local n = #w.colors
+	local root = panel({ Name = "Generator", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(640, 380) }, gui)
+	text({ Text = string.upper(data.label) .. " · CONEXIÓN DE CABLES", TextSize = 18, FontFace = MONO_BOLD, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(24, 18), Size = UDim2.fromOffset(500, 22) }, root)
+	text({ Text = "Conecta cada cable con la terminal de su color. [1-4] cable, luego [1-4] terminal.", TextSize = 13, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(24, 44), Size = UDim2.fromOffset(560, 18) }, root)
+	local closeBtn = button("SALIR [Q]", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -18, 0, 16), Size = UDim2.fromOffset(110, 30) }, root)
+	local board = new("Frame", { Position = UDim2.fromOffset(24, 76), Size = UDim2.new(1, -48, 0, 230), BackgroundColor3 = Color3.fromRGB(26, 25, 21), BorderSizePixel = 0 }, root)
+	new("UIStroke", { Color = PAPER, Transparency = 0.7 }, board)
+	local status = text({ Text = "ELIGE UN CABLE", TextSize = 16, FontFace = MONO_BOLD, TextColor3 = DIM, Position = UDim2.fromOffset(24, 318), Size = UDim2.new(1, -48, 0, 24) }, root)
+
+	local connected = table.clone(w.connected)
+	local selected: number? = nil
+	local lockedUntil = 0
+	local busy = false
+	local rowH = 230 / n
+	local wireBtns: { TextButton } = {}
+	local termBtns: { TextButton } = {}
+	local lines: { Frame } = {}
+
+	local function yOf(i: number): number
+		return (i - 0.5) * rowH
+	end
+	-- Línea recta entre dos puntos del tablero (para los cables conectados).
+	local function drawLine(i: number, a: Vector2, b: Vector2, color: Color3)
+		local d = b - a
+		local line = lines[i] or new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), BorderSizePixel = 0, ZIndex = 2 }, board)
+		lines[i] = line
+		line.Size = UDim2.fromOffset(d.Magnitude, 6)
+		line.Position = UDim2.fromOffset((a.X + b.X) / 2, (a.Y + b.Y) / 2)
+		line.Rotation = math.deg(math.atan2(d.Y, d.X))
+		line.BackgroundColor3 = color
+	end
+
+	local function refresh()
+		local boardW = 640 - 48 -- ancho del tablero en unidades del panel (la UIScale de la pantalla no cuenta)
+		for i = 1, n do
+			local wb = wireBtns[i]
+			wb.BackgroundTransparency = if connected[i] then 0.6 elseif selected == i then 0 else 0.25
+			local stroke = wb:FindFirstChildOfClass("UIStroke")
+			if stroke then
+				stroke.Transparency = if selected == i then 0 else 0.75
+				stroke.Color = if selected == i then PAPER else PAPER
+				stroke.Thickness = if selected == i then 3 else 1
+			end
+			if connected[i] then
+				local ti = table.find(w.terminals, w.colors[i]) :: number
+				drawLine(i, Vector2.new(120, yOf(i)), Vector2.new(boardW - 120, yOf(ti)), WIRE_COLORS[w.colors[i]])
+			end
+		end
+		local done = 0
+		for _, c in connected do
+			if c then
+				done += 1
+			end
+		end
+		if done >= n then
+			status.Text = "GENERADOR EN LÍNEA"
+			status.TextColor3 = GREEN
+		elseif workspace:GetServerTimeNow() < lockedUntil then
+			status.Text = "¡CORTOCIRCUITO! ESPERA…"
+			status.TextColor3 = RED
+		elseif selected then
+			status.Text = string.format("CABLE %s → ELIGE TERMINAL", WIRE_NAMES[w.colors[selected]])
+			status.TextColor3 = AMBER
+		else
+			status.Text = string.format("ELIGE UN CABLE · %d/%d CONECTADOS", done, n)
+			status.TextColor3 = DIM
+		end
+	end
+
+	for i = 1, n do
+		local c = w.colors[i]
+		local wb = button(tostring(i), { Position = UDim2.fromOffset(14, yOf(i) - 20), Size = UDim2.fromOffset(106, 40), TextSize = 15 }, board)
+		wb.BackgroundColor3 = WIRE_COLORS[c]
+		wb.TextColor3 = INK
+		wireBtns[i] = wb
+		local t = w.terminals[i]
+		local tb = button(tostring(i), { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, yOf(i) - 20), Size = UDim2.fromOffset(106, 40), TextSize = 15 }, board)
+		tb.BackgroundColor3 = Color3.fromRGB(40, 38, 32)
+		local lamp = new("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.5, 0), Size = UDim2.fromOffset(22, 22), BackgroundColor3 = WIRE_COLORS[t], BorderSizePixel = 0 }, tb)
+		new("UICorner", { CornerRadius = UDim.new(1, 0) }, lamp)
+		termBtns[i] = tb
+	end
+
+	local function connect(ti: number)
+		local wi = selected
+		if busy or not wi then
+			return
+		end
+		busy = true
+		local ok, r = pcall(function()
+			return puzzleAction:InvokeServer(id, "Wire", { wi, ti })
+		end)
+		busy = false
+		if not session or session.id ~= id or not ok or type(r) ~= "table" or not r.ok then
+			return
+		end
+		selected = nil
+		connected = r.connected or connected
+		if r.correct then
+			play("Lock", 1.1)
+		else
+			lockedUntil = r.lockedUntil or lockedUntil
+			play("Spark")
+			shake(root, 14)
+			board.BackgroundColor3 = Color3.fromRGB(70, 20, 14)
+			TweenService:Create(board, TweenInfo.new(0.5), { BackgroundColor3 = Color3.fromRGB(26, 25, 21) }):Play()
+		end
+		refresh()
+		if r.finished then
+			play("Lock", 0.9)
+			task.delay(0.9, function()
+				if session and session.id == id then
+					close(false)
+				end
+			end)
+		end
+	end
+
+	local conns: { RBXScriptConnection } = {}
+	table.insert(conns, closeBtn.Activated:Connect(function()
+		close(true)
+	end))
+	for i = 1, n do
+		table.insert(conns, wireBtns[i].Activated:Connect(function()
+			if not connected[i] then
+				selected = i
+				refresh()
+			end
+		end))
+		table.insert(conns, termBtns[i].Activated:Connect(function()
+			task.spawn(connect, i)
+		end))
+	end
+	task.defer(refresh)
+
+	local DIGITS = { [Enum.KeyCode.One] = 1, [Enum.KeyCode.Two] = 2, [Enum.KeyCode.Three] = 3, [Enum.KeyCode.Four] = 4 }
+	begin({
+		kind = "Generator",
+		id = id,
+		root = root,
+		closing = false,
+		onKey = function(key, down)
+			local d = DIGITS[key]
+			if not down or not d or d > n then
+				return
+			end
+			if selected then
+				task.spawn(connect, d)
+			elseif not connected[d] then
+				selected = d
+				refresh()
+			end
+		end,
+		onStep = function(_dt)
+			if lockedUntil > 0 and workspace:GetServerTimeNow() >= lockedUntil then
+				lockedUntil = 0
+				refresh()
+			end
+		end,
+		cleanup = function()
+			for _, c in conns do
+				c:Disconnect()
+			end
+		end,
+	})
+end
+
+-- ===== Generador · palanca =====
+-- Mantener [Espacio]/clic empuja la palanca y llena la barra. Ámbar = va a haber sobrecarga: suelta. Rojo = sobrecarga: si sigues
+-- empujando, chispazo y pierdes avance. El servidor integra el tiempo (hora de servidor) y valida.
+local function openLever(id: string, data: Types.GeneratorOpen)
+	local l = data.lever :: Types.LeverState
+	local root = panel({ Name = "Generator", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(560, 380) }, gui)
+	text({ Text = string.upper(data.label) .. " · RESTABLECER CIRCUITO", TextSize = 18, FontFace = MONO_BOLD, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(24, 18), Size = UDim2.fromOffset(440, 22) }, root)
+	text({ Text = "Mantén para empujar la palanca. Suelta cuando la luz pase a ámbar; no empujes en rojo.", TextSize = 13, TextColor3 = DIM, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(24, 44), Size = UDim2.fromOffset(400, 34) }, root)
+	local closeBtn = button("SALIR [Q]", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -18, 0, 16), Size = UDim2.fromOffset(110, 30) }, root)
+	-- Barra de avance vertical y luz de estado.
+	local track = new("Frame", { Position = UDim2.fromOffset(60, 96), Size = UDim2.fromOffset(70, 230), BackgroundColor3 = Color3.fromRGB(26, 25, 21), BorderSizePixel = 0 }, root)
+	new("UIStroke", { Color = PAPER, Transparency = 0.7 }, track)
+	local fill = new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.fromScale(1, l.progress), BackgroundColor3 = AMBER, BorderSizePixel = 0 }, track)
+	local handle = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(110, 18), BackgroundColor3 = PAPER, BorderSizePixel = 0, ZIndex = 3 }, track)
+	local light = new("Frame", { Position = UDim2.fromOffset(180, 110), Size = UDim2.fromOffset(90, 90), BackgroundColor3 = GREEN, BorderSizePixel = 0 }, root)
+	new("UICorner", { CornerRadius = UDim.new(1, 0) }, light)
+	local lightLabel = text({ Text = "ESTABLE", TextSize = 16, FontFace = MONO_BOLD, Position = UDim2.fromOffset(290, 140), Size = UDim2.fromOffset(240, 24), TextXAlignment = Enum.TextXAlignment.Left }, root)
+	local status = text({ Text = "", TextSize = 15, FontFace = MONO_BOLD, TextColor3 = DIM, Position = UDim2.fromOffset(180, 230), Size = UDim2.fromOffset(350, 24), TextXAlignment = Enum.TextXAlignment.Left }, root)
+	local pushBtn = button("EMPUJAR [ESPACIO]", { Position = UDim2.fromOffset(180, 270), Size = UDim2.fromOffset(240, 46), TextSize = 16 }, root)
+	pushBtn.BackgroundColor3 = Color3.fromRGB(64, 54, 26)
+
+	local progress = l.progress
+	local holding = false
+	local nextTick = 0
+	local finished = false
+
+	local function phaseAt(t: number): string
+		for _, win in l.windows do
+			if t >= win[1] and t < win[2] then
+				return "Red"
+			elseif t >= win[1] - l.warn and t < win[1] then
+				return "Warn"
+			end
+		end
+		return "Green"
+	end
+
+	local function send(state: string)
+		local t = workspace:GetServerTimeNow()
+		task.spawn(function()
+			local ok, r = pcall(function()
+				return puzzleAction:InvokeServer(id, "Lever", { state = state, t = t })
+			end)
+			if not session or session.id ~= id or not ok or type(r) ~= "table" or not r.ok then
+				return
+			end
+			progress = r.progress or progress
+			if r.failed then
+				holding = false
+				play("Spark")
+				shake(root, 16)
+				status.Text = "¡SOBRECARGA! AVANCE PERDIDO"
+				status.TextColor3 = RED
+			end
+			if r.finished and not finished then
+				finished = true
+				holding = false
+				progress = 1
+				status.Text = "GENERADOR EN LÍNEA"
+				status.TextColor3 = GREEN
+				play("Lock", 0.9)
+				task.delay(0.9, function()
+					if session and session.id == id then
+						close(false)
+					end
+				end)
+			end
+		end)
+	end
+
+	local function setHold(on: boolean)
+		if finished or on == holding then
+			return
+		end
+		holding = on
+		if on then
+			status.Text = ""
+		end
+		send(if on then "Down" else "Up")
+		nextTick = os.clock() + Config.Objectives.Generator.Lever.TickSeconds
+	end
+
+	local conns: { RBXScriptConnection } = {}
+	table.insert(conns, closeBtn.Activated:Connect(function()
+		close(true)
+	end))
+	table.insert(conns, pushBtn.MouseButton1Down:Connect(function()
+		setHold(true)
+	end))
+	table.insert(conns, pushBtn.MouseButton1Up:Connect(function()
+		setHold(false)
+	end))
+	table.insert(conns, pushBtn.MouseLeave:Connect(function()
+		setHold(false)
+	end))
+	table.insert(conns, pushBtn.TouchLongPress:Connect(function(_, state)
+		setHold(state ~= Enum.UserInputState.End)
+	end))
+
+	begin({
+		kind = "Generator",
+		id = id,
+		root = root,
+		closing = false,
+		onKey = function(key, down)
+			if key == Enum.KeyCode.Space or key == Enum.KeyCode.E or key == Enum.KeyCode.ButtonA then
+				setHold(down)
+			end
+		end,
+		onStep = function(dt)
+			local t = workspace:GetServerTimeNow()
+			local phase = phaseAt(t)
+			light.BackgroundColor3 = if phase == "Red" then RED elseif phase == "Warn" then AMBER else GREEN
+			lightLabel.Text = if phase == "Red" then "¡SOBRECARGA!" elseif phase == "Warn" then "SUELTA YA" else "ESTABLE"
+			lightLabel.TextColor3 = light.BackgroundColor3
+			if holding and not finished then
+				progress = math.min(1, progress + dt / l.seconds) -- predicción; el servidor corrige
+				if os.clock() >= nextTick then
+					nextTick = os.clock() + Config.Objectives.Generator.Lever.TickSeconds
+					send("Hold")
+				end
+			end
+			fill.Size = UDim2.fromScale(1, progress)
+			handle.Position = UDim2.fromScale(0.5, 1 - progress)
+			pushBtn.BackgroundColor3 = if holding then Color3.fromRGB(110, 90, 36) else Color3.fromRGB(64, 54, 26)
+		end,
+		cleanup = function()
+			if holding then
+				send("Up")
+			end
 			for _, c in conns do
 				c:Disconnect()
 			end
@@ -802,7 +1116,14 @@ end
 
 puzzleOpen.OnClientEvent:Connect(function(kind: string, id: string, data: any)
 	if kind == "Generator" then
-		openGenerator(id, data)
+		local variant = (data :: any).variant
+		if variant == "Wires" then
+			openWires(id, data)
+		elseif variant == "Lever" then
+			openLever(id, data)
+		else
+			openGenerator(id, data)
+		end
 	elseif kind == "Safe" then
 		openSafe(id, data)
 	elseif kind == "Door" then

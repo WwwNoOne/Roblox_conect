@@ -374,6 +374,22 @@ local Objectives = table.freeze({
 		NoiseRadius = 70, -- ruido al fallar (T05: lo oirán las criaturas)
 		RepairedNoiseRadius = 110,
 		HoldSeconds = 0.3,
+		-- Variantes de reparación (GDD §3): se reparten al azar entre los generadores del piso sin repetir mientras queden. El
+		-- progreso de cada generador se conserva si se interrumpe la reparación. Reparto provisional (el GDD lo deja por definir).
+		Variants = { "Calibration", "Wires", "Lever" },
+		-- Cables: conectar cada cable con la terminal de su color (orden de las terminales al azar). Error = chispazo y ruido.
+		Wires = table.freeze({ Count = 4, WrongLockout = 1.0 }),
+		-- Palanca: mantener para empujarla y restablecer el circuito. Cada RedEvery s hay una sobrecarga (aviso ámbar WarnSeconds antes,
+		-- roja RedSeconds): si sigues empujando en rojo, chispazo, ruido y se pierde FailLoss del avance.
+		Lever = table.freeze({
+			Seconds = 4.5, -- segundos empujando para completarla
+			RedEvery = { 1.1, 2.0 }, -- pausa entre sobrecargas
+			RedSeconds = 0.8,
+			WarnSeconds = 0.5,
+			Grace = 0.15, -- margen de latencia al entrar en rojo
+			FailLoss = 0.35,
+			TickSeconds = 0.25, -- el cliente informa mientras empuja
+		}),
 	}),
 	Safe = table.freeze({
 		Template = "Safe", -- Model opcional en GameAssets (contrato: Body, Door [Model con Hinge], Dial, PromptAttachment, StatusLight, LootPoint)

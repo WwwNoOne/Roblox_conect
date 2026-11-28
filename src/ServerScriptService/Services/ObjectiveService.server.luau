@@ -54,6 +54,9 @@ type Generator = {
 	operator: Player?,
 	challenge: Types.GeneratorChallenge?,
 	lastHit: number,
+	variant: string, -- "Calibration" | "Wires" | "Lever" (Config.Objectives.Generator.Variants)
+	wires: { colors: { number }, terminals: { number }, connected: { boolean }, lockedUntil: number }?,
+	lever: { progress: number, holdStart: number?, windows: { { number } } }?,
 }
 
 type Safe = {
@@ -200,15 +203,34 @@ local function needleAt(c: Types.GeneratorChallenge, t: number): number
 	return if m <= 1 then m else 2 - m
 end
 
+-- Avance 0..1 según la variante.
+local function progressOf(g: Generator): number
+	if g.repaired then
+		return 1
+	elseif g.variant == "Wires" and g.wires then
+		local n = 0
+		for _, c in g.wires.connected do
+			if c then
+				n += 1
+			end
+		end
+		return n / #g.wires.connected
+	elseif g.variant == "Lever" and g.lever then
+		return g.lever.progress
+	end
+	return g.done / G.Steps
+end
+
 local function refreshGenerator(g: Generator)
-	g.model:SetAttribute("Progress", g.done / G.Steps)
+	local progress = progressOf(g)
+	g.model:SetAttribute("Progress", progress)
 	g.model:SetAttribute("State", if g.repaired then "Repaired" else "Broken")
 	if g.repaired then
 		setLight(g.model, GREEN)
 		setScreen(g, "EN LÍNEA", GREEN)
-	elseif g.done > 0 then
+	elseif progress > 0 then
 		setLight(g.model, AMBER)
-		setScreen(g, string.format("FASE %d/%d", g.done, G.Steps), AMBER)
+		setScreen(g, string.format("REPARANDO %d%%", math.floor(progress * 100)), AMBER)
 	else
 		setLight(g.model, RED)
 		setScreen(g, "SIN ENERGÍA", RED)
@@ -266,14 +288,135 @@ local function completeGenerator(g: Generator, by: Player)
 	end
 end
 
+-- Sobrecargas de la palanca: ventanas rojas {inicio, fin} en hora de servidor durante los próximos 120 s.
+local function leverWindows(from: number): { { number } }
+	local L = G.Lever
+	local list = {}
+	local t = from + rng:NextNumber(L.RedEvery[1], L.RedEvery[2]) + L.WarnSeconds
+	while t < from + 120 do
+		table.insert(list, { t, t + L.RedSeconds })
+		t += L.RedSeconds + rng:NextNumber(L.RedEvery[1], L.RedEvery[2]) + L.WarnSeconds
+	end
+	return list
+end
+
+local function wiresData(g: Generator): Types.WiresState?
+	local w = g.wires
+	return if w then { colors = table.clone(w.colors), terminals = table.clone(w.terminals), connected = table.clone(w.connected) } else nil
+end
+
+local function leverData(g: Generator): Types.LeverState?
+	local l = g.lever
+	return if l then { progress = l.progress, windows = l.windows, seconds = G.Lever.Seconds, warn = G.Lever.WarnSeconds } else nil
+end
+
 local function openGenerator(g: Generator, player: Player)
+	if g.variant == "Lever" and g.lever then
+		g.lever.holdStart = nil
+		g.lever.windows = leverWindows(now())
+	end
 	local data: Types.GeneratorOpen = {
 		label = g.label,
+		variant = g.variant,
 		steps = G.Steps,
 		done = g.done,
-		challenge = newChallenge(g),
+		challenge = if g.variant == "Calibration" then newChallenge(g) else nil,
+		wires = wiresData(g),
+		lever = leverData(g),
 	}
 	puzzleOpen:FireClient(player, "Generator", g.id, data)
+end
+
+local function generatorFail(g: Generator)
+	g.model:SetAttribute("SparkAt", now()) -- ObjectiveFx: chispas y sacudida
+	playSound(g.model, "Spark")
+	Noise.Emit(g.model:GetPivot().Position, G.NoiseRadius, "Generator")
+end
+
+-- Cables: conectar el cable `w` (1..Count) con la terminal `t`. arg = { w, t }.
+local function generatorWire(g: Generator, player: Player, arg: unknown): { [string]: any }
+	local w = g.wires
+	if g.repaired or not w or type(arg) ~= "table" then
+		return { ok = false }
+	end
+	local wi, ti = (arg :: any)[1], (arg :: any)[2]
+	if type(wi) ~= "number" or type(ti) ~= "number" or not w.colors[wi] or not w.terminals[ti] then
+		return { ok = false }
+	end
+	local t = now()
+	if t < w.lockedUntil then
+		return { ok = false, err = "LOCKED", lockedUntil = w.lockedUntil }
+	end
+	if w.connected[wi] then
+		return { ok = true, correct = true, connected = table.clone(w.connected) }
+	end
+	if w.terminals[ti] ~= w.colors[wi] then
+		w.lockedUntil = t + G.Wires.WrongLockout
+		generatorFail(g)
+		return { ok = true, correct = false, connected = table.clone(w.connected), lockedUntil = w.lockedUntil }
+	end
+	w.connected[wi] = true
+	playSound(g.model, "Lever")
+	refreshGenerator(g)
+	if progressOf(g) >= 1 then
+		completeGenerator(g, player)
+		release(g, "Done")
+		return { ok = true, correct = true, connected = table.clone(w.connected), finished = true }
+	end
+	return { ok = true, correct = true, connected = table.clone(w.connected) }
+end
+
+-- Palanca: arg = { state = "Down" | "Hold" | "Up", t = hora de servidor del cliente }. El servidor integra el tiempo empujando
+-- y comprueba si se cruzó una sobrecarga roja.
+local function generatorLever(g: Generator, player: Player, arg: unknown): { [string]: any }
+	local l = g.lever
+	if g.repaired or not l or type(arg) ~= "table" then
+		return { ok = false }
+	end
+	local L = G.Lever
+	local serverNow = now()
+	local state = (arg :: any).state
+	local ct = (arg :: any).t
+	local at = if type(ct) == "number" and ct == ct then math.clamp(ct, serverNow - G.MaxClockSkew, serverNow + 0.05) else serverNow
+	local function redAt(a: number, b: number): number?
+		for _, win in l.windows do
+			local start = win[1] + L.Grace
+			if start < win[2] and b > start and a < win[2] then
+				return math.max(a, start)
+			end
+		end
+		return nil
+	end
+	local failed = false
+	if l.holdStart then
+		local from = math.min(l.holdStart, at)
+		local red = redAt(from, at)
+		local untilT = red or at
+		l.progress = math.min(1, l.progress + math.max(0, untilT - from) / L.Seconds)
+		if red and l.progress < 1 then
+			failed = true
+			l.progress = math.max(0, l.progress - L.FailLoss)
+			l.holdStart = nil
+		else
+			l.holdStart = if state == "Up" then nil else at
+		end
+	elseif state == "Down" or state == "Hold" then
+		if redAt(at, at + 0.01) then
+			failed = true
+		else
+			l.holdStart = at
+		end
+	end
+	if failed then
+		generatorFail(g)
+	end
+	refreshGenerator(g)
+	if l.progress >= 1 then
+		completeGenerator(g, player)
+		release(g, "Done")
+		return { ok = true, progress = 1, finished = true }
+	end
+	return { ok = true, progress = l.progress, failed = failed, holding = l.holdStart ~= nil }
 end
 
 local function generatorHit(g: Generator, player: Player, t: unknown): { [string]: any }
@@ -806,7 +949,10 @@ local function spawnObjectives(run: Runs.Run)
 	local byPlayers = G.NeededByPlayers
 	local needed = math.min(#machines, byPlayers[math.clamp(players, 1, #byPlayers)])
 	local count = math.min(#machines, needed + G.Spare)
+	local variants = table.clone(G.Variants)
+	shuffle(variants)
 	for i = 1, count do
+		local variant = variants[(i - 1) % #variants + 1]
 		local model = Props.Make("Generator")
 		model.Name = "Generator_" .. i
 		Props.Place(model, machines[i].WorldPosition, ignore, solids)
@@ -822,7 +968,30 @@ local function spawnObjectives(run: Runs.Run)
 			operator = nil,
 			challenge = nil,
 			lastHit = 0,
+			variant = variant,
+			wires = nil,
+			lever = nil,
 		}
+		if variant == "Wires" then
+			local colors = {}
+			for k = 1, G.Wires.Count do
+				colors[k] = k
+			end
+			local terminals = table.clone(colors)
+			repeat
+				shuffle(terminals)
+				local same = 0
+				for k, v in terminals do
+					if colors[k] == v then
+						same += 1
+					end
+				end
+			until same < 2 -- que no queden casi todas enfrente de su cable
+			g.wires = { colors = colors, terminals = terminals, connected = table.create(G.Wires.Count, false), lockedUntil = 0 }
+		elseif variant == "Lever" then
+			g.lever = { progress = 0, holdStart = nil, windows = {} }
+		end
+		model:SetAttribute("Variant", variant)
 		g.prompt = makePrompt(g, "Reparar", G.HoldSeconds)
 		g.prompt.Triggered:Connect(function(player)
 			tryUse(g, player)
@@ -1130,8 +1299,12 @@ puzzleAction.OnServerInvoke = function(player: Player, id: unknown, action: unkn
 		release(o, "TooFar")
 		return { ok = false, err = "TOO_FAR" }
 	end
-	if o.kind == "Generator" and action == "Hit" then
+	if o.kind == "Generator" and action == "Hit" and (o :: Generator).variant == "Calibration" then
 		return generatorHit(o :: Generator, player, arg)
+	elseif o.kind == "Generator" and action == "Wire" then
+		return generatorWire(o :: Generator, player, arg)
+	elseif o.kind == "Generator" and action == "Lever" then
+		return generatorLever(o :: Generator, player, arg)
 	elseif o.kind == "Safe" and action == "Probe" then
 		return safeProbe(o :: Safe, player, arg)
 	elseif o.kind == "Safe" and action == "Lock" then
