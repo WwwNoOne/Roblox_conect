@@ -86,14 +86,24 @@ Los scripts buscan por **nombre exacto** (sensible a mayúsculas) con `FindFirst
 Opcional: `Bounds`. El ascensor debe quedar oculto en un nicho/cuarto de acople; `Gate.ExitPoint` da al área explorable.
 
 ### Enemigos del próximo prototipo
-La dirección visual **chunky low poly** está en el [GDD](game_designs/GDD.md#dirección-artística-y-señales-de-combate). Para `Level_1` se prepararon dos modelos de revisión para el enemigo básico. La variante de mantenimiento cambia indumentaria, silueta y ritmo de paso. Las funciones y el contrato de integración del próximo prototipo quedan **[POR DEFINIR]**.
+La [guía de estilo de enemigos](docs/enemy_style_guide.md) fija las proporciones, el rig, los biseles y el presupuesto de cada arquetipo. Las funciones de combate, la aparición en oleadas y el contrato de integración quedan **[POR DEFINIR]**.
+
+| Modelo | Arquetipo y nivel | Triángulos | Archivos |
+| :-- | :-- | --: | :-- |
+| `Zombie_Clasico` | Horda básica, nivel 1. Piel verde, ropa café y brazos al frente en reposo | 1.012 | [Rig en Roblox](assets_build/exports/zombies/Zombie_Clasico.rbxmx) · [GLB](assets_build/exports/zombies/Zombie_Clasico.glb) · [Vista en Studio](assets_build/exports/zombies/Vista_Zombie_Clasico.jpg) |
+
+El modelo tiene seis mallas corporales y seis `Motor6D` con los pivotes del Dummy R6. La cara y la costura de la cintura son cinco detalles soldados, con colisión, consultas y toque desactivados. `HumanoidRootPart` es la `PrimaryPart`, con pivote en el suelo y frente hacia −Z. La carpeta `ClipsEditables` contiene `Idle`, `Walk`, `Run` y `Attack`, con el marcador `Contact` a 0,28 s. La plantilla de arte está en `ServerStorage.GameAssets.Creatures.Zombie_Clasico`. La integración de juego tendrá que definir las hitboxes y los disparadores de animación.
+
+#### Bocetos previos de fábrica
+
+`Zombie_Operario` y `Zombie_Mantenimiento` se conservan como referencias de una exploración previa, con presupuestos superiores al rango vigente de la horda.
 
 | Modelo de revisión | Apariencia | Triángulos | Archivos |
 | :-- | :-- | --: | :-- |
 | `Zombie_Operario` | Uniforme azul, cabeza grande, ojos marfil, puños anchos y degradado por altura | 1.920 | [Rig en Roblox](assets_build/exports/zombies/Zombie_Operario.rbxmx) · [GLB](assets_build/exports/zombies/Zombie_Operario.glb) |
 | `Zombie_Mantenimiento` | Casco ocre, peto gris, guante y bandas reflectantes | 2.024 | [Rig en Roblox](assets_build/exports/zombies/Zombie_Mantenimiento.rbxmx) · [GLB](assets_build/exports/zombies/Zombie_Mantenimiento.glb) |
 
-Cada `.rbxmx` tiene 15 mallas rígidas, 15 uniones `Motor6D`, `HumanoidRootPart` con pivote en el suelo, frente `−Z` y un `AnimationController` con `Animator`. La carpeta `ClipsEditables` contiene `Idle`, `Walk`, `Run` y `Attack`. El marcador `Contact` está a 0,28 s. El GLB contiene la geometría segmentada y su atlas mate de 128 × 128 px. [Vista frontal, tres cuartos y posterior](assets_build/exports/zombies/Vista_Zombis.png).
+Cada boceto R15 tiene 15 mallas rígidas, 15 uniones `Motor6D`, `HumanoidRootPart` con pivote en el suelo, frente `−Z` y un `AnimationController` con `Animator`. La carpeta `ClipsEditables` contiene `Idle`, `Walk`, `Run` y `Attack`. El marcador `Contact` está a 0,28 s. El GLB contiene la geometría segmentada y su atlas mate de 128 × 128 px. [Vista frontal, tres cuartos y posterior](assets_build/exports/zombies/Vista_Zombis.png).
 
 ### Máquinas y puzzles
 `machine_comm`: `Body`, `PromptAttachment`, `Screen`, `StatusLight`. `puzzle_door`: `Door`, `Frame`, `PromptAttachment`, `StatusLight`. `puzzle_chest`: `Handle`/`Lid`, `PromptAttachment`.

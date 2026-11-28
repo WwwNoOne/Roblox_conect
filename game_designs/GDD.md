@@ -153,9 +153,9 @@ El prototipo usará modelos propios para las armas.
 
 ### Dirección artística y señales de combate
 
-* **Chunky low poly 3D.** Volúmenes compactos, proporciones exageradas, facetas grandes y biseles cortos e irregulares. Cabezas, manos, hombros y extremidades deben comunicar el rol a distancia. Las criaturas no humanoides pueden usar volúmenes orgánicos y segmentados.
-* **Color y detalle.** Materiales mate, de tres a cinco colores dominantes por criatura y acentos luminosos puntuales cuando ayuden a leer la cara o el rol. Dientes, placas, garras y ropa rasgada se resuelven con formas grandes. Las expresiones son caricaturescas, con terror estilizado y sin gore realista. Un degradado suave de arriba abajo y cambios de tono por faceta dan volumen incluso con poca luz.
-* **Coherencia por piso.** La silueta y los materiales mantienen el lenguaje visual del bestiario. El uniforme, los accesorios y la paleta conectan a cada enemigo con su bioma. Los primeros zombis llevan ropa industrial de la fábrica de `Level_1`.
+* La [guía de estilo y arquitectura de enemigos](../docs/enemy_style_guide.md) define la dirección **chunky low poly**. Los modelos parten de un rig modular R6 o R15, con volúmenes geométricos biselados, materiales mate y acentos `Neon` en hasta el 10 % de la superficie.
+* **Silueta por rol.** La horda usa proporciones clásicas. Los enemigos especializados deforman la silueta y los jefes pueden combinar bloques de forma asimétrica. El uniforme, los accesorios y la paleta conectan cada variante con su bioma.
+* **Primer enemigo de horda.** `Zombie_Clasico` es el modelo de referencia de nivel 1, con rig R6, piel verde mate, ropa café y brazos al frente en reposo. Su ficha de entrega está en [Modelos requeridos](../creation_models.md#enemigos-del-próximo-prototipo).
 * Distinguir disparos, impactos, recargas y eliminaciones por el sonido. Mostrar reacciones al daño y usar señales reconocibles para enemigos especiales y llegadas de oleadas.
 * Reforzar el progreso de generadores y la evacuación con señales claras. La música dinámica y las alarmas pueden acompañar los cambios de intensidad. **[POR DEFINIR]** Si las bajas múltiples, las rachas o sus recompensas aportan valor sin saturar el HUD.
 

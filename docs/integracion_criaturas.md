@@ -1,6 +1,6 @@
 # Integración de criaturas 2.5D y Screamer 2D (T05)
 
-> **Histórico (2026-11-28).** El prototipo 2.5D y su implementación se retiraron. La dirección vigente de enemigos y oleadas está en el [GDD](../game_designs/GDD.md). Los archivos retirados se pueden consultar en Git hasta el commit `92c2faa`.
+> **Histórico (2026-11-28).** El prototipo 2.5D y su implementación se retiraron. El diseño vigente de enemigos 3D está en la [guía de estilo](enemy_style_guide.md) y las oleadas se describen en el [GDD](../game_designs/GDD.md). Los archivos retirados se pueden consultar en Git hasta el commit `92c2faa`.
 
 > **Fecha:** 2026-11-26 · **Estado:** Implementado, revisado y probado en Play con 1 cliente (ver §4). Los `.rbxmx` ya están en `ServerStorage.GameAssets.Creatures`. Pendiente: pruebas con 2+ clientes.
 >
