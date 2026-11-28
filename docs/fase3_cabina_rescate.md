@@ -13,12 +13,13 @@ Valores de prueba en `Config.Cabin`, `Config.Rescue` y en las etapas de `Config.
 ## Objetivos por etapa
 | Etapa | Objetivos |
 | :-- | :-- |
-| Level_1 | Generadores |
-| Level_2 | Generadores + bobina |
-| Level_3 | Generadores + terminal + cortocircuito |
-| Level_4 | Generadores + bobina + cortocircuito |
-| Level_5 | Generadores + terminal |
-| Level_6 | Todo (final) |
+| Level_1 (Fábrica) | Generadores |
+| Level_3 (Hospital) | Generadores + bobina |
+| Level_4 (Escuela) | Generadores + terminal + cortocircuito |
+| Level_5 (Mansión) | Generadores + bobina + cortocircuito |
+| Level_6 (Centro comercial) | Todo (final) |
+
+Level_2 (pantano) se retiró el 28/11/2026: su diseño daba problemas. Se quitó de las etapas, de la ambientación y de la música, y el mapa se borró del place. Su export sigue en `assets_build/exports/Level_2.rbxmx` para rehacerlo más adelante.
 
 * **Bobina** (`Part`): aparece en `PartSpawn` o, sin él, en el `MachineSpawn` libre más lejano. Se recoge con E y ocupa una ranura. Se instala en la **estación de reparación** (la antigua `SellStation`, o un `RepairStation` si Codex lo entrega), manteniendo E 2 s. Si muere quien la lleva, cae al suelo.
 * **Terminal** (`Terminal`): modelo de piezas (`Props.BuildTerminal`) en `TerminalSpawn` o en un `MachineSpawn` libre. Se hackea con el mismo minijuego de interruptores que las persianas.

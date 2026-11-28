@@ -16,7 +16,7 @@ local Upgrades = table.freeze({
 })
 
 -- Partida (T03). TODOS son valores de prueba a calibrar en T08.
--- Etapas en orden: Fábrica -> Pantano -> Hospital -> Escuela -> Mansión -> Centro comercial (final), con una Parada entre cada
+-- Etapas en orden: Fábrica -> Hospital -> Escuela -> Mansión -> Centro comercial (final), con una Parada entre cada
 -- nivel. Map = carpeta en Workspace.Maps.
 -- Kind "Level": se sale a explorar (puerta abierta). Kind "Parada": nadie sale; se vende/compra desde dentro.
 -- Rediseño 2026-11-28 (GDD §2): sin cuota de tesoros. Se baja con la palanca de la cabina cuando se cumplen los objetivos
@@ -34,15 +34,14 @@ local Run = table.freeze({
 	-- true = se sube a bordo (comportamiento provisional anterior).
 	BoardStragglers = false,
 	Stages = table.freeze({
-		table.freeze({ Kind = "Level", Map = "Level_1" }),
+		-- Level_2 (pantano) retirado el 2026-11-28: su diseño daba problemas; se rehará más adelante (export en assets_build).
+		table.freeze({ Kind = "Level", Map = "Level_1" }), -- Fábrica
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_2", Part = true }),
+		table.freeze({ Kind = "Level", Map = "Level_3", Part = true }), -- Hospital
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_3", Terminal = true, ShortCircuit = true }), -- Hospital
+		table.freeze({ Kind = "Level", Map = "Level_4", Terminal = true, ShortCircuit = true }), -- Escuela
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_4", Part = true, ShortCircuit = true }), -- Escuela
-		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_5", Terminal = true }), -- Mansión
+		table.freeze({ Kind = "Level", Map = "Level_5", Part = true, ShortCircuit = true }), -- Mansión
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
 		table.freeze({ Kind = "Level", Map = "Level_6", Part = true, Terminal = true, ShortCircuit = true }), -- Centro comercial (final)
 	}),
@@ -257,27 +256,6 @@ local LevelAtmosphere = table.freeze({
 			BloomIntensity = 0.6,
 			BloomSize = 30,
 			BloomThreshold = 1.4,
-		}),
-		Level_2 = table.freeze({ -- pantano de noche: luna fría, niebla verdosa baja
-			ClockTime = 0.2,
-			Brightness = 1.1,
-			Ambient = { 30, 40, 46 },
-			OutdoorAmbient = { 62, 82, 98 },
-			EnvironmentDiffuseScale = 0.25,
-			EnvironmentSpecularScale = 0.4,
-			ExposureCompensation = 0,
-			Density = 0.5,
-			Offset = 0.12,
-			Haze = 3,
-			Glare = 0.2,
-			Color = { 70, 92, 96 },
-			Decay = { 34, 46, 50 },
-			Tint = { 210, 228, 236 },
-			Contrast = 0.15,
-			Saturation = -0.15,
-			BloomIntensity = 0.8,
-			BloomSize = 34,
-			BloomThreshold = 1.2,
 		}),
 		Level_3 = table.freeze({ -- hospital: fluorescente frío, niebla gris azulada sobre la ciudad
 			ClockTime = 0.5,
@@ -808,7 +786,6 @@ local Audio = table.freeze({
 		Lobby = "Lobby", -- fuera de partida
 		Levels = table.freeze({
 			Level_1 = "Nivel(1)",
-			Level_2 = "Nivel(2)",
 			Level_3 = "Pendiente(2)",
 			Level_4 = "Nivel(1)",
 			Level_5 = "Nivel(2)",
