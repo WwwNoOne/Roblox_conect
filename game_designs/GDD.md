@@ -17,8 +17,8 @@ De **1 a 5 jugadores** (solitario y cooperativo) descienden por biomas liminales
 3. **Preparación:** la cabina arranca con batería limitada. El equipo consulta los objetivos, el mutador activo y las cámaras disponibles.
 4. **Exploración y energía:** localizar generadores por su indicador cercano y chispas, calibrarlos y evitar amenazas. Cada reparación ilumina su sector, recarga la cabina y habilita cámaras. Las monedas y los archivos confidenciales justifican desvíos opcionales.
 5. **Desbloqueo:** alcanzar la energía requerida y cumplir el objetivo adicional del piso, si lo hay. Puede ser instalar una pieza o hackear una terminal.
-6. **Clímax y escape:** al completar los objetivos obligatorios empieza la alerta roja y las criaturas buscan activamente. En ciertos pisos, un cortocircuito exige destrabar las puertas desde `RepairStation`. Volver al Ascensor y cerrar para bajar.
-7. **Parada:** comprar equipo con el fondo común antes del siguiente piso. En el último nivel, evacuar completa la partida. **[POR DEFINIR]** regla al vencer el reloj, quién puede cerrar con aliados vivos fuera, y número definitivo de pisos. Si todos mueren, derrota.
+6. **Clímax y escape:** al completar los objetivos obligatorios empieza la alerta roja y las criaturas buscan activamente. En ciertos pisos, un cortocircuito exige destrabar las puertas desde `RepairStation`. Con los objetivos obligatorios cumplidos, el Ascensor puede bajar si al menos un jugador vivo está dentro. Si quedan compañeros vivos fuera, se habilita su rescate en el siguiente piso jugable.
+7. **Parada:** comprar equipo con el fondo común antes del siguiente piso. En el último nivel, evacuar completa la partida. **[POR DEFINIR]** regla al vencer el reloj, destino de quienes queden fuera al evacuar el último piso y número definitivo de pisos. Si todos mueren, derrota.
 
 Secuencia de prueba: `Level_1 → Parada → Level_2 → Parada → Level_3`. Los objetivos de estos tres pisos se ilustran en §3.
 
@@ -65,6 +65,11 @@ Cada nivel contiene `ElevatorDock`, `MachineSpawn`, marcadores de puzzles, `Crea
 * **Terminales, cajas fuertes y puertas:** el hackeo puede ser un objetivo del piso. Las cajas fuertes dan monedas o suministros. Se reaprovechan los diales y los paneles de interruptores de las puertas; fallar puede alertar a criaturas cercanas.
 * **Escondites:** interactuar con `E`; algunas criaturas pueden descubrir al jugador si se quedan cerca.
 * **Rotación ilustrativa:** Nivel 1, dos generadores. Nivel 2, dos generadores y una pieza. Nivel 3, tres generadores y un hackeo. Las cantidades son ejemplos de diseño.
+
+### Rescate de compañeros
+* Si el Ascensor baja y deja a uno o más compañeros vivos fuera, todos aparecen encerrados juntos en una sola sala de servicio del siguiente piso jugable. Si hay una Parada intermedia, el rescate empieza al entrar al piso. Quienes ya murieron siguen como espectadores.
+* El resto del equipo recibe una pista para localizar la sala. Completar un único puzzle en la puerta libera a todos los retenidos. Una variante para probar es que desde dentro se vea una secuencia y desde fuera se introduzca en el panel, con señales disponibles para jugar sin voz.
+* El rescate es opcional y comparte los 10 minutos del piso. El equipo puede completar los objetivos y bajar sin rescatar. Si el piso termina con compañeros todavía encerrados, mueren y pasan a espectador.
 
 ### Cordura
 * Medidor independiente de `Health`. Se desgasta al permanecer en oscuridad total con la linterna apagada, mirar fijamente al Acosador, recibir el screamer del Acechador o presenciar la muerte de un aliado. El apagón y la alerta pueden añadir presión.
@@ -130,7 +135,7 @@ Estación integrada (o adyacente) dentro de la zona segura del Ascensor, para qu
 ## 7. Hoja de ruta sugerida (MVP)
 1. Probar un piso en solitario y en dúo con generadores, iluminación por sectores y evacuación. Validar orientación, interrupciones y clímax con el reloj de 10 minutos. Probar la calibración existente antes de incorporar cables y palanca.
 2. Añadir monedas, tienda de Parada, inventario y una herramienta de distracción. Después probar cordura y consumibles.
-3. Añadir variantes por piso: pieza del Ascensor, terminal y cortocircuito. Probar batería, radar y cámaras con el Operador.
+3. Añadir variantes por piso: pieza del Ascensor, terminal y cortocircuito. Probar el rescate entre dos pisos con varios compañeros retenidos, además de batería, radar y cámaras con el Operador.
 4. Añadir archivos, progreso permanente y cosméticos cuando esté validado el bucle.
 
 ## 8. Alcance
