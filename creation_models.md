@@ -150,7 +150,15 @@ El rifle tiene `SupportGripAttachment`, `Aim` y `Muzzle`, y sus clips incluyen `
 
 ### Suministros de munición
 
-`Municion_LowPoly` es una caja mediana de munición universal con 616 triángulos. La plantilla de Studio está en `ServerStorage.GameAssets.Items.Municion_LowPoly`. Su `PrimaryPart` se llama `Handle`, tiene el pivote centrado y mide aproximadamente 1 × 0,61 × 0,75 studs. Puede usarse para `MunicionM` al asignarla como modelo del suministro. [Modelo Roblox](assets_build/exports/supplies/Municion_LowPoly.rbxmx) · [GLB](assets_build/exports/supplies/Municion_LowPoly.glb).
+Las tres cajas de munición universal están en `ServerStorage.GameAssets.Items`. Comparten la malla original de 616 triángulos y las dimensiones de 1 × 0,6145 × 0,75 studs. La variante se distingue por la paleta y, en las dos nuevas, por el código de la tapa. [GLB de la malla compartida](assets_build/exports/supplies/Municion_LowPoly.glb).
+
+| Suministro | Plantilla | Identificación |
+| :-- | :-- | :-- |
+| `MunicionP` | [`Municion_LowPoly`](assets_build/exports/supplies/Municion_LowPoly.rbxmx) | Pequeña, verde con franja amarilla. |
+| `MunicionM` | [`Municion_Mediana_LowPoly`](assets_build/exports/supplies/Municion_Mediana_LowPoly.rbxmx) | Mediana, azul con franja cian y código `M30`. |
+| `MunicionG` | [`Municion_Grande_LowPoly`](assets_build/exports/supplies/Municion_Grande_LowPoly.rbxmx) | Grande, cobriza con franja naranja y código `M50`. |
+
+Queda pendiente asignar las plantillas a los suministros en la configuración del juego.
 
 ### Máquinas y puzzles
 `machine_comm`: `Body`, `PromptAttachment`, `Screen`, `StatusLight`. `puzzle_door`: `Door`, `Frame`, `PromptAttachment`, `StatusLight`. `puzzle_chest`: `Handle`/`Lid`, `PromptAttachment`.

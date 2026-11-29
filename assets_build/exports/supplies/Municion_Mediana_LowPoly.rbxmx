@@ -1,0 +1,99 @@
+<roblox version="4">
+  <Item class="Model" referent="0">
+    <Properties>
+      <string name="Name">Municion_Mediana_LowPoly</string>
+      <BinaryString name="AttributesSerialize">AgAAAAQAAABHcmlwFAAAAAAAAAAAAAAAAAIJAAAAVHJpYW5nbGVzBQAAGkQ=</BinaryString>
+      <Ref name="PrimaryPart">1</Ref>
+    </Properties>
+    <Item class="MeshPart" referent="1">
+      <Properties>
+        <string name="Name">Handle</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>1</X>
+          <Y>0.61450195</Y>
+          <Z>0.75</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://77763215137355</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>1</X>
+          <Y>0.61450195</Y>
+          <Z>0.75</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://112547116602185</uri>
+        </Content>
+      </Properties>
+      <Item class="SurfaceGui" referent="2">
+        <Properties>
+          <string name="Name">CodigoDeCaja</string>
+          <token name="Face">1</token>
+          <float name="LightInfluence">0.65</float>
+          <float name="MaxDistance">0</float>
+          <float name="PixelsPerStud">180</float>
+          <token name="SizingMode">1</token>
+        </Properties>
+        <Item class="TextLabel" referent="3">
+          <Properties>
+            <string name="Name">Codigo</string>
+            <Color3 name="BackgroundColor3">
+              <R>0.38039216</R>
+              <G>0.80784315</G>
+              <B>0.85882354</B>
+            </Color3>
+            <int name="BorderSizePixel">0</int>
+            <Font name="FontFace">
+              <Family>
+                <url>rbxasset://fonts/families/GothamSSm.json</url>
+              </Family>
+              <Weight>700</Weight>
+              <Style>Normal</Style>
+            </Font>
+            <UDim2 name="Position">
+              <XS>0.65</XS>
+              <XO>0</XO>
+              <YS>0.67</YS>
+              <YO>0</YO>
+            </UDim2>
+            <float name="Rotation">-90</float>
+            <UDim2 name="Size">
+              <XS>0.27</XS>
+              <XO>0</XO>
+              <YS>0.24</YS>
+              <YO>0</YO>
+            </UDim2>
+            <string name="Text">M30</string>
+            <Color3 name="TextColor3">
+              <R>0.101960786</R>
+              <G>0.11764706</G>
+              <B>0.12941177</B>
+            </Color3>
+            <bool name="TextScaled">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>
