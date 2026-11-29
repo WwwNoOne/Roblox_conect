@@ -1,0 +1,2407 @@
+<roblox version="4">
+  <Item class="Folder" referent="RBX1">
+    <Properties>
+      <string name="Name">Arsenal_Referencias</string>
+    </Properties>
+    <Item class="Folder" referent="RBX2">
+      <Properties>
+        <string name="Name">Groza</string>
+      </Properties>
+      <Item class="Sound" referent="RBX3">
+        <Properties>
+          <string name="Name">Arsenal_Groza_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.006</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX4">
+        <Properties>
+          <string name="Name">Arsenal_Groza_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX5">
+        <Properties>
+          <string name="Name">Arsenal_Groza_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX6">
+        <Properties>
+          <string name="Name">Arsenal_Groza_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX7">
+        <Properties>
+          <string name="Name">Arsenal_Groza_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX8">
+      <Properties>
+        <string name="Name">G36</string>
+      </Properties>
+      <Item class="Sound" referent="RBX9">
+        <Properties>
+          <string name="Name">Arsenal_G36_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.042</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX10">
+        <Properties>
+          <string name="Name">Arsenal_G36_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX11">
+        <Properties>
+          <string name="Name">Arsenal_G36_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX12">
+        <Properties>
+          <string name="Name">Arsenal_G36_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX13">
+        <Properties>
+          <string name="Name">Arsenal_G36_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX14">
+      <Properties>
+        <string name="Name">BrowningBDA</string>
+      </Properties>
+      <Item class="Sound" referent="RBX15">
+        <Properties>
+          <string name="Name">Arsenal_BrowningBDA_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://121294663789364</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX16">
+        <Properties>
+          <string name="Name">Arsenal_BrowningBDA_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX17">
+        <Properties>
+          <string name="Name">Arsenal_BrowningBDA_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://123659428054178</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX18">
+        <Properties>
+          <string name="Name">Arsenal_BrowningBDA_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71791604912844</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX19">
+        <Properties>
+          <string name="Name">Arsenal_BrowningBDA_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://100786591801362</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX20">
+      <Properties>
+        <string name="Name">ACS</string>
+      </Properties>
+      <Item class="Sound" referent="RBX21">
+        <Properties>
+          <string name="Name">Arsenal_ACS_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://127847367223965</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.048</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX22">
+        <Properties>
+          <string name="Name">Arsenal_ACS_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX23">
+        <Properties>
+          <string name="Name">Arsenal_ACS_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.048</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX24">
+        <Properties>
+          <string name="Name">Arsenal_ACS_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.048</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX25">
+        <Properties>
+          <string name="Name">Arsenal_ACS_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.048</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX26">
+      <Properties>
+        <string name="Name">BenelliM4</string>
+      </Properties>
+      <Item class="Sound" referent="RBX27">
+        <Properties>
+          <string name="Name">Arsenal_BenelliM4_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://127847367223965</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX28">
+        <Properties>
+          <string name="Name">Arsenal_BenelliM4_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX29">
+        <Properties>
+          <string name="Name">Arsenal_BenelliM4_Cartucho</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97626065957516</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX30">
+        <Properties>
+          <string name="Name">Arsenal_BenelliM4_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://118533718026676</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX31">
+      <Properties>
+        <string name="Name">HKG11</string>
+      </Properties>
+      <Item class="Sound" referent="RBX32">
+        <Properties>
+          <string name="Name">Arsenal_HKG11_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.994</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX33">
+        <Properties>
+          <string name="Name">Arsenal_HKG11_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX34">
+        <Properties>
+          <string name="Name">Arsenal_HKG11_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.964</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX35">
+        <Properties>
+          <string name="Name">Arsenal_HKG11_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.964</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX36">
+        <Properties>
+          <string name="Name">Arsenal_HKG11_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.964</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX37">
+      <Properties>
+        <string name="Name">Striker12</string>
+      </Properties>
+      <Item class="Sound" referent="RBX38">
+        <Properties>
+          <string name="Name">Arsenal_Striker12_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://127847367223965</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX39">
+        <Properties>
+          <string name="Name">Arsenal_Striker12_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX40">
+        <Properties>
+          <string name="Name">Arsenal_Striker12_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX41">
+        <Properties>
+          <string name="Name">Arsenal_Striker12_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX42">
+        <Properties>
+          <string name="Name">Arsenal_Striker12_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX43">
+      <Properties>
+        <string name="Name">Saiga12</string>
+      </Properties>
+      <Item class="Sound" referent="RBX44">
+        <Properties>
+          <string name="Name">Arsenal_Saiga12_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://127847367223965</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.048</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX45">
+        <Properties>
+          <string name="Name">Arsenal_Saiga12_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX46">
+        <Properties>
+          <string name="Name">Arsenal_Saiga12_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.048</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX47">
+        <Properties>
+          <string name="Name">Arsenal_Saiga12_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.048</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX48">
+        <Properties>
+          <string name="Name">Arsenal_Saiga12_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.048</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX49">
+      <Properties>
+        <string name="Name">ColtPython</string>
+      </Properties>
+      <Item class="Sound" referent="RBX50">
+        <Properties>
+          <string name="Name">Arsenal_ColtPython_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109108727131456</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.892</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX51">
+        <Properties>
+          <string name="Name">Arsenal_ColtPython_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX52">
+        <Properties>
+          <string name="Name">Arsenal_ColtPython_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://123659428054178</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.91</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX53">
+        <Properties>
+          <string name="Name">Arsenal_ColtPython_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71791604912844</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.15</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX54">
+        <Properties>
+          <string name="Name">Arsenal_ColtPython_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://100786591801362</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.13</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX55">
+      <Properties>
+        <string name="Name">SteyrAUG</string>
+      </Properties>
+      <Item class="Sound" referent="RBX56">
+        <Properties>
+          <string name="Name">Arsenal_SteyrAUG_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.982</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX57">
+        <Properties>
+          <string name="Name">Arsenal_SteyrAUG_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX58">
+        <Properties>
+          <string name="Name">Arsenal_SteyrAUG_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX59">
+        <Properties>
+          <string name="Name">Arsenal_SteyrAUG_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX60">
+        <Properties>
+          <string name="Name">Arsenal_SteyrAUG_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX61">
+      <Properties>
+        <string name="Name">M249SAW</string>
+      </Properties>
+      <Item class="Sound" referent="RBX62">
+        <Properties>
+          <string name="Name">Arsenal_M249SAW_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.898</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX63">
+        <Properties>
+          <string name="Name">Arsenal_M249SAW_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX64">
+        <Properties>
+          <string name="Name">Arsenal_M249SAW_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://9116437310</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.92</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX65">
+        <Properties>
+          <string name="Name">Arsenal_M249SAW_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://9116437006</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.94</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX66">
+        <Properties>
+          <string name="Name">Arsenal_M249SAW_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.91</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX67">
+      <Properties>
+        <string name="Name">FNFiveSeven</string>
+      </Properties>
+      <Item class="Sound" referent="RBX68">
+        <Properties>
+          <string name="Name">Arsenal_FNFiveSeven_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://121294663789364</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX69">
+        <Properties>
+          <string name="Name">Arsenal_FNFiveSeven_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX70">
+        <Properties>
+          <string name="Name">Arsenal_FNFiveSeven_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://123659428054178</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX71">
+        <Properties>
+          <string name="Name">Arsenal_FNFiveSeven_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71791604912844</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX72">
+        <Properties>
+          <string name="Name">Arsenal_FNFiveSeven_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://100786591801362</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX73">
+      <Properties>
+        <string name="Name">XM8</string>
+      </Properties>
+      <Item class="Sound" referent="RBX74">
+        <Properties>
+          <string name="Name">Arsenal_XM8_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.042</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX75">
+        <Properties>
+          <string name="Name">Arsenal_XM8_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX76">
+        <Properties>
+          <string name="Name">Arsenal_XM8_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX77">
+        <Properties>
+          <string name="Name">Arsenal_XM8_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX78">
+        <Properties>
+          <string name="Name">Arsenal_XM8_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX79">
+      <Properties>
+        <string name="Name">HKP7</string>
+      </Properties>
+      <Item class="Sound" referent="RBX80">
+        <Properties>
+          <string name="Name">Arsenal_HKP7_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://121294663789364</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.988</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX81">
+        <Properties>
+          <string name="Name">Arsenal_HKP7_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX82">
+        <Properties>
+          <string name="Name">Arsenal_HKP7_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://123659428054178</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.988</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX83">
+        <Properties>
+          <string name="Name">Arsenal_HKP7_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71791604912844</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.988</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX84">
+        <Properties>
+          <string name="Name">Arsenal_HKP7_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://100786591801362</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.988</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX85">
+      <Properties>
+        <string name="Name">SAR80</string>
+      </Properties>
+      <Item class="Sound" referent="RBX86">
+        <Properties>
+          <string name="Name">Arsenal_SAR80_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.994</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX87">
+        <Properties>
+          <string name="Name">Arsenal_SAR80_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX88">
+        <Properties>
+          <string name="Name">Arsenal_SAR80_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.964</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX89">
+        <Properties>
+          <string name="Name">Arsenal_SAR80_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.964</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX90">
+        <Properties>
+          <string name="Name">Arsenal_SAR80_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.964</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX91">
+      <Properties>
+        <string name="Name">AA12</string>
+      </Properties>
+      <Item class="Sound" referent="RBX92">
+        <Properties>
+          <string name="Name">Arsenal_AA12_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://127847367223965</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX93">
+        <Properties>
+          <string name="Name">Arsenal_AA12_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX94">
+        <Properties>
+          <string name="Name">Arsenal_AA12_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX95">
+        <Properties>
+          <string name="Name">Arsenal_AA12_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX96">
+        <Properties>
+          <string name="Name">Arsenal_AA12_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX97">
+      <Properties>
+        <string name="Name">Colt2000</string>
+      </Properties>
+      <Item class="Sound" referent="RBX98">
+        <Properties>
+          <string name="Name">Arsenal_Colt2000_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://121294663789364</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX99">
+        <Properties>
+          <string name="Name">Arsenal_Colt2000_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX100">
+        <Properties>
+          <string name="Name">Arsenal_Colt2000_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://123659428054178</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX101">
+        <Properties>
+          <string name="Name">Arsenal_Colt2000_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71791604912844</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX102">
+        <Properties>
+          <string name="Name">Arsenal_Colt2000_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://100786591801362</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX103">
+      <Properties>
+        <string name="Name">NineA91</string>
+      </Properties>
+      <Item class="Sound" referent="RBX104">
+        <Properties>
+          <string name="Name">Arsenal_NineA91_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://91295750919859</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.096</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX105">
+        <Properties>
+          <string name="Name">Arsenal_NineA91_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX106">
+        <Properties>
+          <string name="Name">Arsenal_NineA91_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://138445957991832</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.036</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX107">
+        <Properties>
+          <string name="Name">Arsenal_NineA91_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71932648564258</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.036</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX108">
+        <Properties>
+          <string name="Name">Arsenal_NineA91_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://77679060669271</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.036</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX109">
+      <Properties>
+        <string name="Name">SA80Compacta</string>
+      </Properties>
+      <Item class="Sound" referent="RBX110">
+        <Properties>
+          <string name="Name">Arsenal_SA80Compacta_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://91295750919859</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.096</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX111">
+        <Properties>
+          <string name="Name">Arsenal_SA80Compacta_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX112">
+        <Properties>
+          <string name="Name">Arsenal_SA80Compacta_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://138445957991832</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.036</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX113">
+        <Properties>
+          <string name="Name">Arsenal_SA80Compacta_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71932648564258</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.036</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX114">
+        <Properties>
+          <string name="Name">Arsenal_SA80Compacta_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://77679060669271</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.036</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX115">
+      <Properties>
+        <string name="Name">M1911</string>
+      </Properties>
+      <Item class="Sound" referent="RBX116">
+        <Properties>
+          <string name="Name">Arsenal_M1911_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://121294663789364</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX117">
+        <Properties>
+          <string name="Name">Arsenal_M1911_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX118">
+        <Properties>
+          <string name="Name">Arsenal_M1911_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://123659428054178</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX119">
+        <Properties>
+          <string name="Name">Arsenal_M1911_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71791604912844</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX120">
+        <Properties>
+          <string name="Name">Arsenal_M1911_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://100786591801362</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX121">
+      <Properties>
+        <string name="Name">P90</string>
+      </Properties>
+      <Item class="Sound" referent="RBX122">
+        <Properties>
+          <string name="Name">Arsenal_P90_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://91295750919859</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.072</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX123">
+        <Properties>
+          <string name="Name">Arsenal_P90_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX124">
+        <Properties>
+          <string name="Name">Arsenal_P90_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://138445957991832</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX125">
+        <Properties>
+          <string name="Name">Arsenal_P90_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71932648564258</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX126">
+        <Properties>
+          <string name="Name">Arsenal_P90_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://77679060669271</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX127">
+      <Properties>
+        <string name="Name">Gyrojet</string>
+      </Properties>
+      <Item class="Sound" referent="RBX128">
+        <Properties>
+          <string name="Name">Arsenal_Gyrojet_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://121294663789364</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.796</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX129">
+        <Properties>
+          <string name="Name">Arsenal_Gyrojet_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX130">
+        <Properties>
+          <string name="Name">Arsenal_Gyrojet_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://123659428054178</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX131">
+        <Properties>
+          <string name="Name">Arsenal_Gyrojet_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71791604912844</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX132">
+        <Properties>
+          <string name="Name">Arsenal_Gyrojet_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://100786591801362</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.976</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX133">
+      <Properties>
+        <string name="Name">AR9</string>
+      </Properties>
+      <Item class="Sound" referent="RBX134">
+        <Properties>
+          <string name="Name">Arsenal_AR9_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://91295750919859</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.084</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX135">
+        <Properties>
+          <string name="Name">Arsenal_AR9_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX136">
+        <Properties>
+          <string name="Name">Arsenal_AR9_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://138445957991832</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.024</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX137">
+        <Properties>
+          <string name="Name">Arsenal_AR9_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71932648564258</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.024</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX138">
+        <Properties>
+          <string name="Name">Arsenal_AR9_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://77679060669271</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.024</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX139">
+      <Properties>
+        <string name="Name">NTW20</string>
+      </Properties>
+      <Item class="Sound" referent="RBX140">
+        <Properties>
+          <string name="Name">Arsenal_NTW20_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.782</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX141">
+        <Properties>
+          <string name="Name">Arsenal_NTW20_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX142">
+        <Properties>
+          <string name="Name">Arsenal_NTW20_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX143">
+        <Properties>
+          <string name="Name">Arsenal_NTW20_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX144">
+        <Properties>
+          <string name="Name">Arsenal_NTW20_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.012</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX145">
+        <Properties>
+          <string name="Name">Arsenal_NTW20_Ciclo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://111739166387436</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.86</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX146">
+      <Properties>
+        <string name="Name">M4A1</string>
+      </Properties>
+      <Item class="Sound" referent="RBX147">
+        <Properties>
+          <string name="Name">Arsenal_M4A1_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.982</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX148">
+        <Properties>
+          <string name="Name">Arsenal_M4A1_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX149">
+        <Properties>
+          <string name="Name">Arsenal_M4A1_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX150">
+        <Properties>
+          <string name="Name">Arsenal_M4A1_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX151">
+        <Properties>
+          <string name="Name">Arsenal_M4A1_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX152">
+      <Properties>
+        <string name="Name">AK47</string>
+      </Properties>
+      <Item class="Sound" referent="RBX153">
+        <Properties>
+          <string name="Name">Arsenal_AK47_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://133565629010948</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.91</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX154">
+        <Properties>
+          <string name="Name">Arsenal_AK47_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX155">
+        <Properties>
+          <string name="Name">Arsenal_AK47_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX156">
+        <Properties>
+          <string name="Name">Arsenal_AK47_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX157">
+        <Properties>
+          <string name="Name">Arsenal_AK47_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX158">
+      <Properties>
+        <string name="Name">G36C</string>
+      </Properties>
+      <Item class="Sound" referent="RBX159">
+        <Properties>
+          <string name="Name">Arsenal_G36C_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.982</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX160">
+        <Properties>
+          <string name="Name">Arsenal_G36C_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX161">
+        <Properties>
+          <string name="Name">Arsenal_G36C_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX162">
+        <Properties>
+          <string name="Name">Arsenal_G36C_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX163">
+        <Properties>
+          <string name="Name">Arsenal_G36C_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX164">
+      <Properties>
+        <string name="Name">SCARL</string>
+      </Properties>
+      <Item class="Sound" referent="RBX165">
+        <Properties>
+          <string name="Name">Arsenal_SCARL_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.03</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX166">
+        <Properties>
+          <string name="Name">Arsenal_SCARL_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX167">
+        <Properties>
+          <string name="Name">Arsenal_SCARL_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX168">
+        <Properties>
+          <string name="Name">Arsenal_SCARL_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX169">
+        <Properties>
+          <string name="Name">Arsenal_SCARL_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX170">
+      <Properties>
+        <string name="Name">MP5SD5</string>
+      </Properties>
+      <Item class="Sound" referent="RBX171">
+        <Properties>
+          <string name="Name">Arsenal_MP5SD5_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://6978704232</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.922</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX172">
+        <Properties>
+          <string name="Name">Arsenal_MP5SD5_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX173">
+        <Properties>
+          <string name="Name">Arsenal_MP5SD5_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://138445957991832</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX174">
+        <Properties>
+          <string name="Name">Arsenal_MP5SD5_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://71932648564258</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX175">
+        <Properties>
+          <string name="Name">Arsenal_MP5SD5_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://77679060669271</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.952</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX176">
+      <Properties>
+        <string name="Name">L85A2</string>
+      </Properties>
+      <Item class="Sound" referent="RBX177">
+        <Properties>
+          <string name="Name">Arsenal_L85A2_Disparo</string>
+          <Content name="SoundId">
+            <url>rbxassetid://109263102634810</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1.018</float>
+          <float name="RollOffMinDistance">20</float>
+          <float name="RollOffMaxDistance">130</float>
+          <float name="Volume">0.68</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX178">
+        <Properties>
+          <string name="Name">Arsenal_L85A2_Vacia</string>
+          <Content name="SoundId">
+            <url>rbxassetid://93457860586891</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">1</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX179">
+        <Properties>
+          <string name="Name">Arsenal_L85A2_CargadorFuera</string>
+          <Content name="SoundId">
+            <url>rbxassetid://97636980695613</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.988</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX180">
+        <Properties>
+          <string name="Name">Arsenal_L85A2_CargadorDentro</string>
+          <Content name="SoundId">
+            <url>rbxassetid://72314205764863</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.988</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+      <Item class="Sound" referent="RBX181">
+        <Properties>
+          <string name="Name">Arsenal_L85A2_Accion</string>
+          <Content name="SoundId">
+            <url>rbxassetid://130313217756085</url>
+          </Content>
+          <bool name="Playing">false</bool>
+          <bool name="Looped">false</bool>
+          <float name="PlaybackSpeed">0.988</float>
+          <float name="RollOffMinDistance">5</float>
+          <float name="RollOffMaxDistance">40</float>
+          <float name="Volume">0.48</float>
+          <token name="RollOffMode">1</token>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

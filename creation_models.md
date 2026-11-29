@@ -117,6 +117,12 @@ La configuración de oleadas y la lógica de combate quedan pendientes de integr
 
 Cada boceto R15 tiene 15 mallas rígidas, 15 uniones `Motor6D`, `HumanoidRootPart` con pivote en el suelo, frente `−Z` y un `AnimationController` con `Animator`. La carpeta `ClipsEditables` contiene `Idle`, `Walk`, `Run` y `Attack`. El marcador `Contact` está a 0,28 s. El GLB contiene la geometría segmentada y su atlas mate de 128 × 128 px. [Vista frontal, tres cuartos y posterior](assets_build/exports/zombies/Vista_Zombis.png).
 
+### Arsenal de las referencias
+
+La [armería de La Parada](docs/arsenal_referencias.md) contiene 30 armas low poly con mira,
+rig de primera persona, clips editables y banco de sonidos. La ficha enlaza los siete paquetes
+de modelos e identifica cada arma para el inventario y la tienda.
+
 ### Arma de referencia para primera persona
 
 `Pistola_LowPoly` es un accesorio de primera persona de 1.296 triángulos. La plantilla está en `ServerStorage.GameAssets.Weapons.Pistola_LowPoly`. [Rig en Roblox](assets_build/exports/weapons/Pistola_LowPoly.rbxmx) · [GLB](assets_build/exports/weapons/Pistola_LowPoly.glb) · [Vistas en Studio](assets_build/exports/weapons/Vista_Pistola_LowPoly.jpg).

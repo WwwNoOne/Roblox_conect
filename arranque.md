@@ -149,3 +149,10 @@ En `Overlay.Status`, cambiar `Track.Fill.Size.X.Scale` y el texto de `Percent` a
   vistas de escritorio y móvil probadas en Studio. La lista admite más filas a partir de la plantilla.
 - [ ] Conectar la interfaz con `ShopClient`, el catálogo del servidor y la compra existente.
   Ver [guía de integración](docs/tienda_ui.md).
+
+## Arsenal de referencias (2026-11-29)
+
+- [x] Entregados 30 modelos, 121 clips editables y un banco de 150 plantillas de sonido
+  en `assets_build/exports/arsenal/`. Ver [armería y contrato de integración](docs/arsenal_referencias.md).
+- [ ] Importar los paquetes al place, registrar las armas en inventario y tienda y
+  comprobar el encuadre y las recargas durante una partida.

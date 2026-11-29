@@ -1,0 +1,2413 @@
+[
+  {
+    "key": "Groza",
+    "label": "Groza",
+    "family": "Bullpup",
+    "kind": "mag",
+    "sight": "carry",
+    "parts": 113,
+    "scale": 0.29,
+    "reload": 1.93,
+    "aim": 1.159,
+    "muzzle": 1.53,
+    "clips": {
+      "Idle": {
+        "length": 1.724,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.5736,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 1.006,
+        "instance": "Arsenal_Groza_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_Groza_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Groza_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Groza_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Groza_Accion"
+      }
+    },
+    "model": "Groza_LowPoly",
+    "assetPackage": "Armas_Bullpups.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "G36",
+    "label": "G36",
+    "family": "Rifle",
+    "kind": "mag",
+    "sight": "carry",
+    "parts": 109,
+    "scale": 0.28,
+    "reload": 1.93,
+    "aim": 1.159,
+    "muzzle": 2.26,
+    "clips": {
+      "Idle": {
+        "length": 1.672,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.5268,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 1.042,
+        "instance": "Arsenal_G36_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_G36_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_G36_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_G36_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_G36_Accion"
+      }
+    },
+    "model": "G36_LowPoly",
+    "assetPackage": "Armas_Rifles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "BrowningBDA",
+    "label": "Browning BDA",
+    "family": "Pistola",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 76,
+    "scale": 0.4,
+    "reload": 1.52,
+    "aim": 0.839,
+    "muzzle": 1.07,
+    "clips": {
+      "Idle": {
+        "length": 1.828,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.15,
+        "markers": {
+          "0.021": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.52,
+        "markers": {
+          "0.4256": "MagazineOut",
+          "1.0944": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6672,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 121294663789364,
+        "length": 1.3437414965986394,
+        "name": "Pistola_Disparo",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_BrowningBDA_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_BrowningBDA_Vacia"
+      },
+      "MagOut": {
+        "id": 123659428054178,
+        "length": 0.75,
+        "name": "Pistola_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_BrowningBDA_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71791604912844,
+        "length": 1.1249886621315193,
+        "name": "Pistola_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_BrowningBDA_CargadorDentro"
+      },
+      "Slide": {
+        "id": 100786591801362,
+        "length": 0.75,
+        "name": "Pistola_Corredera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_BrowningBDA_Accion"
+      }
+    },
+    "model": "BrowningBDA_LowPoly",
+    "assetPackage": "Armas_Pistolas.rbxmx",
+    "inventoryCategory": "Secondary"
+  },
+  {
+    "key": "ACS",
+    "label": "ACS",
+    "family": "Escopeta",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 95,
+    "scale": 0.27,
+    "reload": 1.93,
+    "aim": 0.973,
+    "muzzle": 2.09,
+    "clips": {
+      "Idle": {
+        "length": 1.672,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.21,
+        "markers": {
+          "0.0294": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.5268,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 127847367223965,
+        "length": 2,
+        "name": "Escopeta_Disparo",
+        "source": "Proyecto",
+        "speed": 1.048,
+        "instance": "Arsenal_ACS_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_ACS_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.048,
+        "instance": "Arsenal_ACS_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.048,
+        "instance": "Arsenal_ACS_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 1.048,
+        "instance": "Arsenal_ACS_Accion"
+      }
+    },
+    "model": "ACS_LowPoly",
+    "assetPackage": "Armas_Escopetas.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "BenelliM4",
+    "label": "Benelli M4",
+    "family": "Escopeta",
+    "kind": "shell",
+    "sight": "post",
+    "parts": 85,
+    "scale": 0.27,
+    "reload": 0.76,
+    "aim": 0.923,
+    "muzzle": 2.56,
+    "clips": {
+      "Idle": {
+        "length": 1.776,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.21,
+        "markers": {
+          "0.0294": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 0.76,
+        "markers": {
+          "0.4028": "ReloadBeat"
+        }
+      },
+      "Inspect": {
+        "length": 1.6204,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 127847367223965,
+        "length": 2,
+        "name": "Escopeta_Disparo",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_BenelliM4_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_BenelliM4_Vacia"
+      },
+      "Shell": {
+        "id": 97626065957516,
+        "length": 0.8125170068027211,
+        "name": "Escopeta_Cartucho",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_BenelliM4_Cartucho"
+      },
+      "Slide": {
+        "id": 118533718026676,
+        "length": 0.6718820861678004,
+        "name": "Escopeta_Palanca",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_BenelliM4_Accion"
+      }
+    },
+    "model": "BenelliM4_LowPoly",
+    "assetPackage": "Armas_Escopetas.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "HKG11",
+    "label": "HK G11",
+    "family": "Bullpup",
+    "kind": "top",
+    "sight": "scope",
+    "parts": 131,
+    "scale": 0.29,
+    "reload": 2.18,
+    "aim": 1.179,
+    "muzzle": 1.58,
+    "clips": {
+      "Idle": {
+        "length": 1.724,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 2.18,
+        "markers": {
+          "0.6104": "MagazineOut",
+          "1.5696": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.5736,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 0.994,
+        "instance": "Arsenal_HKG11_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_HKG11_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.964,
+        "instance": "Arsenal_HKG11_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.964,
+        "instance": "Arsenal_HKG11_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 0.964,
+        "instance": "Arsenal_HKG11_Accion"
+      }
+    },
+    "model": "HKG11_LowPoly",
+    "assetPackage": "Armas_Bullpups.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "Striker12",
+    "label": "Striker 12",
+    "family": "Escopeta",
+    "kind": "drum",
+    "sight": "post",
+    "parts": 86,
+    "scale": 0.27,
+    "reload": 2.4,
+    "aim": 0.973,
+    "muzzle": 1.8,
+    "clips": {
+      "Idle": {
+        "length": 1.672,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.21,
+        "markers": {
+          "0.0294": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 2.4,
+        "markers": {
+          "0.672": "MagazineOut",
+          "1.728": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.5268,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 127847367223965,
+        "length": 2,
+        "name": "Escopeta_Disparo",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Striker12_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_Striker12_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Striker12_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Striker12_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Striker12_Accion"
+      }
+    },
+    "model": "Striker12_LowPoly",
+    "assetPackage": "Armas_Escopetas.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "Saiga12",
+    "label": "Saiga 12",
+    "family": "Escopeta",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 122,
+    "scale": 0.27,
+    "reload": 1.93,
+    "aim": 0.973,
+    "muzzle": 2.34,
+    "clips": {
+      "Idle": {
+        "length": 1.932,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.21,
+        "markers": {
+          "0.0294": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.7608,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 127847367223965,
+        "length": 2,
+        "name": "Escopeta_Disparo",
+        "source": "Proyecto",
+        "speed": 1.048,
+        "instance": "Arsenal_Saiga12_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_Saiga12_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.048,
+        "instance": "Arsenal_Saiga12_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.048,
+        "instance": "Arsenal_Saiga12_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 1.048,
+        "instance": "Arsenal_Saiga12_Accion"
+      }
+    },
+    "model": "Saiga12_LowPoly",
+    "assetPackage": "Armas_Escopetas.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "ColtPython",
+    "label": "Colt Python",
+    "family": "Pistola",
+    "kind": "revolver",
+    "sight": "post",
+    "parts": 62,
+    "scale": 0.4,
+    "reload": 2.15,
+    "aim": 0.969,
+    "muzzle": 1.46,
+    "clips": {
+      "Idle": {
+        "length": 1.724,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.15,
+        "markers": {
+          "0.021": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 2.15,
+        "markers": {
+          "0.6235": "MagazineOut",
+          "1.6555": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.5736,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109108727131456,
+        "length": 0.5180045351473923,
+        "name": "Revolver Close Shot",
+        "source": "Toolbox",
+        "creator": "ChipTheTrainer2",
+        "speed": 0.892,
+        "instance": "Arsenal_ColtPython_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_ColtPython_Vacia"
+      },
+      "MagOut": {
+        "id": 123659428054178,
+        "length": 0.75,
+        "name": "Pistola_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.91,
+        "instance": "Arsenal_ColtPython_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71791604912844,
+        "length": 1.1249886621315193,
+        "name": "Pistola_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.15,
+        "instance": "Arsenal_ColtPython_CargadorDentro"
+      },
+      "Slide": {
+        "id": 100786591801362,
+        "length": 0.75,
+        "name": "Pistola_Corredera",
+        "source": "Proyecto",
+        "speed": 1.13,
+        "instance": "Arsenal_ColtPython_Accion"
+      }
+    },
+    "model": "ColtPython_LowPoly",
+    "assetPackage": "Armas_Pistolas.rbxmx",
+    "inventoryCategory": "Secondary"
+  },
+  {
+    "key": "SteyrAUG",
+    "label": "Steyr AUG",
+    "family": "Bullpup",
+    "kind": "mag",
+    "sight": "scope",
+    "parts": 136,
+    "scale": 0.29,
+    "reload": 1.93,
+    "aim": 1.069,
+    "muzzle": 1.88,
+    "clips": {
+      "Idle": {
+        "length": 1.828,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6672,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 0.982,
+        "instance": "Arsenal_SteyrAUG_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_SteyrAUG_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_SteyrAUG_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_SteyrAUG_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_SteyrAUG_Accion"
+      }
+    },
+    "model": "SteyrAUG_LowPoly",
+    "assetPackage": "Armas_Bullpups.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "M249SAW",
+    "label": "M249 SAW",
+    "family": "Apoyo",
+    "kind": "box",
+    "sight": "aperture",
+    "parts": 139,
+    "scale": 0.24,
+    "reload": 2.95,
+    "aim": 1.153,
+    "muzzle": 2.62,
+    "clips": {
+      "Idle": {
+        "length": 1.776,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 2.95,
+        "markers": {
+          "0.826": "MagazineOut",
+          "2.124": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6204,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 0.898,
+        "instance": "Arsenal_M249SAW_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_M249SAW_Vacia"
+      },
+      "MagOut": {
+        "id": 9116437310,
+        "length": 0.9092291666666666,
+        "name": "Mail Box Lid Open Close Metal Flap 16 (SFX)",
+        "source": "Toolbox",
+        "creator": "ProSoundEffects",
+        "speed": 0.92,
+        "instance": "Arsenal_M249SAW_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 9116437006,
+        "length": 0.8943333333333333,
+        "name": "Mail Box Lid Open Close Metal Flap 14 (SFX)",
+        "source": "Toolbox",
+        "creator": "ProSoundEffects",
+        "speed": 0.94,
+        "instance": "Arsenal_M249SAW_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 0.91,
+        "instance": "Arsenal_M249SAW_Accion"
+      }
+    },
+    "model": "M249SAW_LowPoly",
+    "assetPackage": "Armas_Apoyo.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "FNFiveSeven",
+    "label": "FN Five-seveN",
+    "family": "Pistola",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 95,
+    "scale": 0.4,
+    "reload": 1.52,
+    "aim": 0.883,
+    "muzzle": 1.07,
+    "clips": {
+      "Idle": {
+        "length": 1.828,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.15,
+        "markers": {
+          "0.021": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.52,
+        "markers": {
+          "0.4256": "MagazineOut",
+          "1.0944": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6672,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 121294663789364,
+        "length": 1.3437414965986394,
+        "name": "Pistola_Disparo",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_FNFiveSeven_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_FNFiveSeven_Vacia"
+      },
+      "MagOut": {
+        "id": 123659428054178,
+        "length": 0.75,
+        "name": "Pistola_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_FNFiveSeven_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71791604912844,
+        "length": 1.1249886621315193,
+        "name": "Pistola_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_FNFiveSeven_CargadorDentro"
+      },
+      "Slide": {
+        "id": 100786591801362,
+        "length": 0.75,
+        "name": "Pistola_Corredera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_FNFiveSeven_Accion"
+      }
+    },
+    "model": "FNFiveSeven_LowPoly",
+    "assetPackage": "Armas_Pistolas.rbxmx",
+    "inventoryCategory": "Secondary"
+  },
+  {
+    "key": "XM8",
+    "label": "XM8",
+    "family": "Rifle",
+    "kind": "mag",
+    "sight": "reflect",
+    "parts": 108,
+    "scale": 0.28,
+    "reload": 1.93,
+    "aim": 1.069,
+    "muzzle": 2.04,
+    "clips": {
+      "Idle": {
+        "length": 1.932,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.7608,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 1.042,
+        "instance": "Arsenal_XM8_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_XM8_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_XM8_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_XM8_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_XM8_Accion"
+      }
+    },
+    "model": "XM8_LowPoly",
+    "assetPackage": "Armas_Rifles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "HKP7",
+    "label": "HK P7",
+    "family": "Pistola",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 79,
+    "scale": 0.4,
+    "reload": 1.52,
+    "aim": 0.819,
+    "muzzle": 0.98,
+    "clips": {
+      "Idle": {
+        "length": 1.776,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.15,
+        "markers": {
+          "0.021": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.52,
+        "markers": {
+          "0.4256": "MagazineOut",
+          "1.0944": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6204,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 121294663789364,
+        "length": 1.3437414965986394,
+        "name": "Pistola_Disparo",
+        "source": "Proyecto",
+        "speed": 0.988,
+        "instance": "Arsenal_HKP7_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_HKP7_Vacia"
+      },
+      "MagOut": {
+        "id": 123659428054178,
+        "length": 0.75,
+        "name": "Pistola_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.988,
+        "instance": "Arsenal_HKP7_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71791604912844,
+        "length": 1.1249886621315193,
+        "name": "Pistola_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.988,
+        "instance": "Arsenal_HKP7_CargadorDentro"
+      },
+      "Slide": {
+        "id": 100786591801362,
+        "length": 0.75,
+        "name": "Pistola_Corredera",
+        "source": "Proyecto",
+        "speed": 0.988,
+        "instance": "Arsenal_HKP7_Accion"
+      }
+    },
+    "model": "HKP7_LowPoly",
+    "assetPackage": "Armas_Pistolas.rbxmx",
+    "inventoryCategory": "Secondary"
+  },
+  {
+    "key": "SAR80",
+    "label": "SAR-80",
+    "family": "Rifle",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 114,
+    "scale": 0.28,
+    "reload": 1.93,
+    "aim": 0.923,
+    "muzzle": 2.42,
+    "clips": {
+      "Idle": {
+        "length": 1.776,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6204,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 0.994,
+        "instance": "Arsenal_SAR80_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_SAR80_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.964,
+        "instance": "Arsenal_SAR80_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.964,
+        "instance": "Arsenal_SAR80_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 0.964,
+        "instance": "Arsenal_SAR80_Accion"
+      }
+    },
+    "model": "SAR80_LowPoly",
+    "assetPackage": "Armas_Rifles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "AA12",
+    "label": "AA-12",
+    "family": "Escopeta",
+    "kind": "drum",
+    "sight": "post",
+    "parts": 97,
+    "scale": 0.27,
+    "reload": 2.4,
+    "aim": 0.973,
+    "muzzle": 2.28,
+    "clips": {
+      "Idle": {
+        "length": 1.724,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.21,
+        "markers": {
+          "0.0294": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 2.4,
+        "markers": {
+          "0.672": "MagazineOut",
+          "1.728": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.5736,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 127847367223965,
+        "length": 2,
+        "name": "Escopeta_Disparo",
+        "source": "Proyecto",
+        "speed": 1.0,
+        "instance": "Arsenal_AA12_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_AA12_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.0,
+        "instance": "Arsenal_AA12_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.0,
+        "instance": "Arsenal_AA12_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 1.0,
+        "instance": "Arsenal_AA12_Accion"
+      }
+    },
+    "model": "AA12_LowPoly",
+    "assetPackage": "Armas_Escopetas.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "Colt2000",
+    "label": "Colt 2000",
+    "family": "Pistola",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 86,
+    "scale": 0.4,
+    "reload": 1.52,
+    "aim": 0.883,
+    "muzzle": 1.17,
+    "clips": {
+      "Idle": {
+        "length": 1.88,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.15,
+        "markers": {
+          "0.021": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.52,
+        "markers": {
+          "0.4256": "MagazineOut",
+          "1.0944": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.714,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 121294663789364,
+        "length": 1.3437414965986394,
+        "name": "Pistola_Disparo",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Colt2000_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_Colt2000_Vacia"
+      },
+      "MagOut": {
+        "id": 123659428054178,
+        "length": 0.75,
+        "name": "Pistola_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Colt2000_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71791604912844,
+        "length": 1.1249886621315193,
+        "name": "Pistola_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Colt2000_CargadorDentro"
+      },
+      "Slide": {
+        "id": 100786591801362,
+        "length": 0.75,
+        "name": "Pistola_Corredera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Colt2000_Accion"
+      }
+    },
+    "model": "Colt2000_LowPoly",
+    "assetPackage": "Armas_Pistolas.rbxmx",
+    "inventoryCategory": "Secondary"
+  },
+  {
+    "key": "NineA91",
+    "label": "9A-91",
+    "family": "Subfusil",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 95,
+    "scale": 0.31,
+    "reload": 1.66,
+    "aim": 0.973,
+    "muzzle": 1.39,
+    "clips": {
+      "Idle": {
+        "length": 1.62,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.66,
+        "markers": {
+          "0.4648": "MagazineOut",
+          "1.1952": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.48,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 91295750919859,
+        "length": 0.9687528344671201,
+        "name": "Subfusil_Disparo",
+        "source": "Proyecto",
+        "speed": 1.096,
+        "instance": "Arsenal_NineA91_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_NineA91_Vacia"
+      },
+      "MagOut": {
+        "id": 138445957991832,
+        "length": 0.5624943310657596,
+        "name": "Subfusil_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.036,
+        "instance": "Arsenal_NineA91_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71932648564258,
+        "length": 1.062517006802721,
+        "name": "Subfusil_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.036,
+        "instance": "Arsenal_NineA91_CargadorDentro"
+      },
+      "Slide": {
+        "id": 77679060669271,
+        "length": 1.0624943310657597,
+        "name": "Subfusil_Corredera",
+        "source": "Proyecto",
+        "speed": 1.036,
+        "instance": "Arsenal_NineA91_Accion"
+      }
+    },
+    "model": "NineA91_LowPoly",
+    "assetPackage": "Armas_Subfusiles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "SA80Compacta",
+    "label": "SA80 compacta",
+    "family": "Subfusil",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 94,
+    "scale": 0.31,
+    "reload": 1.66,
+    "aim": 0.973,
+    "muzzle": 1.4,
+    "clips": {
+      "Idle": {
+        "length": 1.672,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.66,
+        "markers": {
+          "0.4648": "MagazineOut",
+          "1.1952": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.5268,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 91295750919859,
+        "length": 0.9687528344671201,
+        "name": "Subfusil_Disparo",
+        "source": "Proyecto",
+        "speed": 1.096,
+        "instance": "Arsenal_SA80Compacta_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_SA80Compacta_Vacia"
+      },
+      "MagOut": {
+        "id": 138445957991832,
+        "length": 0.5624943310657596,
+        "name": "Subfusil_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.036,
+        "instance": "Arsenal_SA80Compacta_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71932648564258,
+        "length": 1.062517006802721,
+        "name": "Subfusil_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.036,
+        "instance": "Arsenal_SA80Compacta_CargadorDentro"
+      },
+      "Slide": {
+        "id": 77679060669271,
+        "length": 1.0624943310657597,
+        "name": "Subfusil_Corredera",
+        "source": "Proyecto",
+        "speed": 1.036,
+        "instance": "Arsenal_SA80Compacta_Accion"
+      }
+    },
+    "model": "SA80Compacta_LowPoly",
+    "assetPackage": "Armas_Subfusiles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "M1911",
+    "label": "1911",
+    "family": "Pistola",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 84,
+    "scale": 0.4,
+    "reload": 1.52,
+    "aim": 0.855,
+    "muzzle": 1.25,
+    "clips": {
+      "Idle": {
+        "length": 1.724,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.15,
+        "markers": {
+          "0.021": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.52,
+        "markers": {
+          "0.4256": "MagazineOut",
+          "1.0944": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.5736,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 121294663789364,
+        "length": 1.3437414965986394,
+        "name": "Pistola_Disparo",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_M1911_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_M1911_Vacia"
+      },
+      "MagOut": {
+        "id": 123659428054178,
+        "length": 0.75,
+        "name": "Pistola_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_M1911_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71791604912844,
+        "length": 1.1249886621315193,
+        "name": "Pistola_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_M1911_CargadorDentro"
+      },
+      "Slide": {
+        "id": 100786591801362,
+        "length": 0.75,
+        "name": "Pistola_Corredera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_M1911_Accion"
+      }
+    },
+    "model": "M1911_LowPoly",
+    "assetPackage": "Armas_Pistolas.rbxmx",
+    "inventoryCategory": "Secondary"
+  },
+  {
+    "key": "P90",
+    "label": "FN P90",
+    "family": "Subfusil",
+    "kind": "top",
+    "sight": "reflect",
+    "parts": 119,
+    "scale": 0.31,
+    "reload": 2.18,
+    "aim": 1.109,
+    "muzzle": 1.14,
+    "clips": {
+      "Idle": {
+        "length": 1.776,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 2.18,
+        "markers": {
+          "0.6104": "MagazineOut",
+          "1.5696": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6204,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 91295750919859,
+        "length": 0.9687528344671201,
+        "name": "Subfusil_Disparo",
+        "source": "Proyecto",
+        "speed": 1.072,
+        "instance": "Arsenal_P90_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_P90_Vacia"
+      },
+      "MagOut": {
+        "id": 138445957991832,
+        "length": 0.5624943310657596,
+        "name": "Subfusil_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_P90_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71932648564258,
+        "length": 1.062517006802721,
+        "name": "Subfusil_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_P90_CargadorDentro"
+      },
+      "Slide": {
+        "id": 77679060669271,
+        "length": 1.0624943310657597,
+        "name": "Subfusil_Corredera",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_P90_Accion"
+      }
+    },
+    "model": "P90_LowPoly",
+    "assetPackage": "Armas_Subfusiles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "Gyrojet",
+    "label": "Gyrojet",
+    "family": "Pistola",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 81,
+    "scale": 0.4,
+    "reload": 1.52,
+    "aim": 0.829,
+    "muzzle": 1.43,
+    "clips": {
+      "Idle": {
+        "length": 1.932,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.15,
+        "markers": {
+          "0.021": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.52,
+        "markers": {
+          "0.4256": "MagazineOut",
+          "1.0944": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.7608,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 121294663789364,
+        "length": 1.3437414965986394,
+        "name": "Pistola_Disparo",
+        "source": "Proyecto",
+        "speed": 0.796,
+        "instance": "Arsenal_Gyrojet_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_Gyrojet_Vacia"
+      },
+      "MagOut": {
+        "id": 123659428054178,
+        "length": 0.75,
+        "name": "Pistola_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Gyrojet_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71791604912844,
+        "length": 1.1249886621315193,
+        "name": "Pistola_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Gyrojet_CargadorDentro"
+      },
+      "Slide": {
+        "id": 100786591801362,
+        "length": 0.75,
+        "name": "Pistola_Corredera",
+        "source": "Proyecto",
+        "speed": 0.976,
+        "instance": "Arsenal_Gyrojet_Accion"
+      }
+    },
+    "model": "Gyrojet_LowPoly",
+    "assetPackage": "Armas_Pistolas.rbxmx",
+    "inventoryCategory": "Secondary"
+  },
+  {
+    "key": "AR9",
+    "label": "AR9",
+    "family": "Subfusil",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 116,
+    "scale": 0.31,
+    "reload": 1.66,
+    "aim": 0.963,
+    "muzzle": 2.11,
+    "clips": {
+      "Idle": {
+        "length": 1.776,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.66,
+        "markers": {
+          "0.4648": "MagazineOut",
+          "1.1952": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6204,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 91295750919859,
+        "length": 0.9687528344671201,
+        "name": "Subfusil_Disparo",
+        "source": "Proyecto",
+        "speed": 1.084,
+        "instance": "Arsenal_AR9_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_AR9_Vacia"
+      },
+      "MagOut": {
+        "id": 138445957991832,
+        "length": 0.5624943310657596,
+        "name": "Subfusil_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.024,
+        "instance": "Arsenal_AR9_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71932648564258,
+        "length": 1.062517006802721,
+        "name": "Subfusil_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.024,
+        "instance": "Arsenal_AR9_CargadorDentro"
+      },
+      "Slide": {
+        "id": 77679060669271,
+        "length": 1.0624943310657597,
+        "name": "Subfusil_Corredera",
+        "source": "Proyecto",
+        "speed": 1.024,
+        "instance": "Arsenal_AR9_Accion"
+      }
+    },
+    "model": "AR9_LowPoly",
+    "assetPackage": "Armas_Subfusiles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "NTW20",
+    "label": "NTW-20",
+    "family": "Precisión",
+    "kind": "side",
+    "sight": "longscope",
+    "parts": 159,
+    "scale": 0.21,
+    "reload": 2.55,
+    "aim": 1.214,
+    "muzzle": 3.77,
+    "clips": {
+      "Idle": {
+        "length": 1.776,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.21,
+        "markers": {
+          "0.0294": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 2.55,
+        "markers": {
+          "0.714": "MagazineOut",
+          "1.836": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6204,
+        "markers": {}
+      },
+      "Cycle": {
+        "length": 0.64,
+        "markers": {
+          "0.28": "CycleBeat"
+        }
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 0.782,
+        "instance": "Arsenal_NTW20_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_NTW20_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_NTW20_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_NTW20_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 1.012,
+        "instance": "Arsenal_NTW20_Accion"
+      },
+      "Cycle": {
+        "id": 111739166387436,
+        "length": 0.504,
+        "name": "Mosin Bolt 1",
+        "source": "Toolbox",
+        "creator": "Time_4trouble",
+        "speed": 0.86,
+        "instance": "Arsenal_NTW20_Ciclo"
+      }
+    },
+    "model": "NTW20_LowPoly",
+    "assetPackage": "Armas_Precision.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "M4A1",
+    "label": "M4A1",
+    "family": "Rifle",
+    "kind": "mag",
+    "sight": "carry",
+    "parts": 119,
+    "scale": 0.28,
+    "reload": 1.93,
+    "aim": 1.149,
+    "muzzle": 2.36,
+    "clips": {
+      "Idle": {
+        "length": 1.776,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6204,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 0.982,
+        "instance": "Arsenal_M4A1_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_M4A1_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_M4A1_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_M4A1_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_M4A1_Accion"
+      }
+    },
+    "model": "M4A1_LowPoly",
+    "assetPackage": "Armas_Rifles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "AK47",
+    "label": "AK-47",
+    "family": "Rifle",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 104,
+    "scale": 0.28,
+    "reload": 1.93,
+    "aim": 0.973,
+    "muzzle": 2.37,
+    "clips": {
+      "Idle": {
+        "length": 1.932,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.7608,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 133565629010948,
+        "length": 0.7487981859410431,
+        "name": "Kalash Shot 2",
+        "source": "Toolbox",
+        "creator": "ChipTheTrainer2",
+        "speed": 0.91,
+        "instance": "Arsenal_AK47_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_AK47_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.0,
+        "instance": "Arsenal_AK47_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.0,
+        "instance": "Arsenal_AK47_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 1.0,
+        "instance": "Arsenal_AK47_Accion"
+      }
+    },
+    "model": "AK47_LowPoly",
+    "assetPackage": "Armas_Rifles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "G36C",
+    "label": "G36C",
+    "family": "Rifle",
+    "kind": "mag",
+    "sight": "aperture",
+    "parts": 104,
+    "scale": 0.28,
+    "reload": 1.93,
+    "aim": 1.043,
+    "muzzle": 1.75,
+    "clips": {
+      "Idle": {
+        "length": 1.776,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6204,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 0.982,
+        "instance": "Arsenal_G36C_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_G36C_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_G36C_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_G36C_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_G36C_Accion"
+      }
+    },
+    "model": "G36C_LowPoly",
+    "assetPackage": "Armas_Rifles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "SCARL",
+    "label": "SCAR-L",
+    "family": "Rifle",
+    "kind": "mag",
+    "sight": "aperture",
+    "parts": 114,
+    "scale": 0.28,
+    "reload": 1.93,
+    "aim": 1.043,
+    "muzzle": 2.29,
+    "clips": {
+      "Idle": {
+        "length": 1.776,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.6204,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 1.03,
+        "instance": "Arsenal_SCARL_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_SCARL_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 1.0,
+        "instance": "Arsenal_SCARL_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 1.0,
+        "instance": "Arsenal_SCARL_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 1.0,
+        "instance": "Arsenal_SCARL_Accion"
+      }
+    },
+    "model": "SCARL_LowPoly",
+    "assetPackage": "Armas_Rifles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "MP5SD5",
+    "label": "MP5 SD5",
+    "family": "Subfusil",
+    "kind": "mag",
+    "sight": "post",
+    "parts": 109,
+    "scale": 0.31,
+    "reload": 1.66,
+    "aim": 0.973,
+    "muzzle": 1.94,
+    "clips": {
+      "Idle": {
+        "length": 1.88,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.66,
+        "markers": {
+          "0.4648": "MagazineOut",
+          "1.1952": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.714,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 6978704232,
+        "length": 0.7716780045351473,
+        "name": "Silenced Gun Shot",
+        "source": "Toolbox",
+        "creator": "Linxcypt",
+        "speed": 0.922,
+        "instance": "Arsenal_MP5SD5_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_MP5SD5_Vacia"
+      },
+      "MagOut": {
+        "id": 138445957991832,
+        "length": 0.5624943310657596,
+        "name": "Subfusil_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_MP5SD5_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 71932648564258,
+        "length": 1.062517006802721,
+        "name": "Subfusil_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_MP5SD5_CargadorDentro"
+      },
+      "Slide": {
+        "id": 77679060669271,
+        "length": 1.0624943310657597,
+        "name": "Subfusil_Corredera",
+        "source": "Proyecto",
+        "speed": 0.952,
+        "instance": "Arsenal_MP5SD5_Accion"
+      }
+    },
+    "model": "MP5SD5_LowPoly",
+    "assetPackage": "Armas_Subfusiles.rbxmx",
+    "inventoryCategory": "Primary"
+  },
+  {
+    "key": "L85A2",
+    "label": "L85A2",
+    "family": "Bullpup",
+    "kind": "mag",
+    "sight": "carry",
+    "parts": 111,
+    "scale": 0.29,
+    "reload": 1.93,
+    "aim": 1.159,
+    "muzzle": 2.22,
+    "clips": {
+      "Idle": {
+        "length": 1.88,
+        "markers": {}
+      },
+      "Fire": {
+        "length": 0.126,
+        "markers": {
+          "0.01764": "MuzzleFX"
+        }
+      },
+      "Reload": {
+        "length": 1.93,
+        "markers": {
+          "0.5404": "MagazineOut",
+          "1.3896": "MagazineIn"
+        }
+      },
+      "Inspect": {
+        "length": 1.714,
+        "markers": {}
+      }
+    },
+    "sounds": {
+      "Fire": {
+        "id": 109263102634810,
+        "length": 1.9109297052154195,
+        "name": "Rifle_Disparo",
+        "source": "Proyecto",
+        "speed": 1.018,
+        "instance": "Arsenal_L85A2_Disparo"
+      },
+      "Empty": {
+        "id": 93457860586891,
+        "length": 0.5375625,
+        "name": "Arma_Vacia",
+        "source": "Proyecto",
+        "speed": 1,
+        "instance": "Arsenal_L85A2_Vacia"
+      },
+      "MagOut": {
+        "id": 97636980695613,
+        "length": 0.6875056689342404,
+        "name": "Rifle_CargadorFuera",
+        "source": "Proyecto",
+        "speed": 0.988,
+        "instance": "Arsenal_L85A2_CargadorFuera"
+      },
+      "MagIn": {
+        "id": 72314205764863,
+        "length": 0.828140589569161,
+        "name": "Rifle_CargadorDentro",
+        "source": "Proyecto",
+        "speed": 0.988,
+        "instance": "Arsenal_L85A2_CargadorDentro"
+      },
+      "Slide": {
+        "id": 130313217756085,
+        "length": 1.062517006802721,
+        "name": "Rifle_Corredera",
+        "source": "Proyecto",
+        "speed": 0.988,
+        "instance": "Arsenal_L85A2_Accion"
+      }
+    },
+    "model": "L85A2_LowPoly",
+    "assetPackage": "Armas_Bullpups.rbxmx",
+    "inventoryCategory": "Primary"
+  }
+]
