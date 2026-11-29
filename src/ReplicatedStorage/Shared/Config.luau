@@ -399,9 +399,9 @@ local Weapons = table.freeze({
 		Range = 300,
 		NoiseRadius = 80,
 		-- Vista en primera persona (offset desde la cámara, studs) y retroceso.
-		HipOffset = Vector3.new(0.58, -0.6, -1.45),
+		HipOffset = Vector3.new(0.64, -0.63, -1.45), -- ajuste del usuario (28/11): +10 % a la derecha, +5 % abajo
 		AimOffset = Vector3.new(0, 0, -1.2), -- con el botón derecho: centrada (la altura sale del marcador Aim)
-		Scale = 0.55, -- la plantilla mide 2,2 studs; en la vista se reduce
+		Scale = 0.44, -- la plantilla mide 2,2 studs; en la vista se reduce (ajuste del usuario: -20 %)
 		RecoilKick = 0.09, -- studs hacia atrás por disparo
 		RecoilPitch = 4, -- grados hacia arriba por disparo
 		Sounds = table.freeze({
