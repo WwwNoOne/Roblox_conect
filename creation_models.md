@@ -136,6 +136,18 @@ Todos llevan `RightGripAttachment`. Los dos modelos largos y el botiquín llevan
 
 Los marcadores de animación son referencias para la presentación. MP5 usa `MuzzleFX`, `MagazineOut` y `MagazineIn`. La escopeta usa `MuzzleFX`, `CycleBeat` y `ReloadBeat`. El cuchillo usa `Contact`, el botiquín `LidOpen` y `UseFX`, y la granada `Release`. Quedan por integrar la cámara, las manos y la activación de los clips desde el juego.
 
+### Rifle, bate y machete del primer prototipo
+
+Las tres plantillas están en `ServerStorage.GameAssets.Weapons`. Usan `ViewmodelRoot` en la empuñadura, frente hacia −Z, `Motor6D`, `RightGripAttachment` y clips `KeyframeSequence` en `ClipsEditables`. [Geometría en GLB](assets_build/exports/prototype-weapons/Armas_Prototipo_LowPoly.glb) · [Vistas y poses de Studio](assets_build/exports/prototype-weapons/Vista_Armas_Prototipo.jpg).
+
+| Plantilla | Triángulos | Piezas y clips |
+| :-- | --: | :-- |
+| [`Rifle_LowPoly`](assets_build/exports/prototype-weapons/Rifle_LowPoly.rbxmx) | 1.684 | Cuerpo, cargador y palanca lateral. `Idle`, `Fire`, `Reload`. |
+| [`Bate_LowPoly`](assets_build/exports/prototype-weapons/Bate_LowPoly.rbxmx) | 586 | Mango y cuerpo de madera. `Idle`, `Swing`, `Inspect`. |
+| [`Machete_LowPoly`](assets_build/exports/prototype-weapons/Machete_LowPoly.rbxmx) | 1.008 | Mango y hoja. `Idle`, `Slash`, `Inspect`. |
+
+El rifle tiene `SupportGripAttachment`, `Aim` y `Muzzle`, y sus clips incluyen `MuzzleFX`, `MagazineOut` y `MagazineIn`. Las armas cuerpo a cuerpo incluyen `Tip` y un marcador `Contact` en cada clip de ataque. El bate añade un marcador de apoyo para la mano. Queda pendiente conectar las tres plantillas al inventario, la tienda y el combate.
+
 ### Máquinas y puzzles
 `machine_comm`: `Body`, `PromptAttachment`, `Screen`, `StatusLight`. `puzzle_door`: `Door`, `Frame`, `PromptAttachment`, `StatusLight`. `puzzle_chest`: `Handle`/`Lid`, `PromptAttachment`.
 

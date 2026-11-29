@@ -22,7 +22,7 @@ Valores en `Config.Weapons` y `Config.Inventory.Items`. Código: `WeaponService`
 * **Respuesta al acertar:** el servidor confirma cada impacto. La marca es blanca en un acierto normal, ámbar en la cabeza o un punto débil y roja en una baja.
 
 Pendiente en el prototipo:
-* Sin modelo todavía: rifle de asalto equilibrado, bate y machete (pedir a Codex).
+* Integrar el rifle de asalto equilibrado, el bate y el machete al inventario, la tienda y el combate. Los modelos y sus clips ya están en [Modelos requeridos](../creation_models.md#rifle-bate-y-machete-del-primer-prototipo).
 * Puños como último recurso, granada y botiquín en la mano.
 
 ## 1. Objetivo del sistema
