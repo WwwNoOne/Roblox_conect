@@ -120,6 +120,22 @@ Cada boceto R15 tiene 15 mallas rígidas, 15 uniones `Motor6D`, `HumanoidRootPar
 
 Las piezas tienen colisión, consultas y toque desactivados. La integración en juego deberá montar el modelo en la cámara, alinear las manos con los marcadores y disparar los clips según el estado del arma.
 
+### Kit low poly para primera persona
+
+Las cinco plantillas usan `ViewmodelRoot` como pivote y miran hacia −Z. Cada pieza móvil está en una malla separada con su `Motor6D`, y los clips se guardan como `KeyframeSequence` en `ClipsEditables`. Las mallas tienen desactivadas las colisiones, las consultas y los eventos de toque. [Geometría del kit en GLB](assets_build/exports/combat-kit/Kit_Combate_LowPoly.glb) · [Modelos y poses](assets_build/exports/combat-kit/Vista_Kit_Combate.jpg).
+
+| Plantilla | Carpeta de `ServerStorage.GameAssets` | Triángulos | Piezas animables y clips |
+| :-- | :-- | --: | :-- |
+| [`MP5_LowPoly`](assets_build/exports/combat-kit/MP5_LowPoly.rbxmx) | `Weapons` | 1.056 | Cuerpo, cargador y palanca lateral. `Idle`, `Fire`, `Reload`. |
+| [`Escopeta_LowPoly`](assets_build/exports/combat-kit/Escopeta_LowPoly.rbxmx) | `Weapons` | 672 | Cuerpo, palanca y martillo. `Idle`, `Fire`, `Cycle`, `Reload`. |
+| [`Cuchillo_LowPoly`](assets_build/exports/combat-kit/Cuchillo_LowPoly.rbxmx) | `Weapons` | 400 | Mango, guarda y hoja. `Idle`, `Slash`, `Inspect`. |
+| [`Botiquin_LowPoly`](assets_build/exports/combat-kit/Botiquin_LowPoly.rbxmx) | `Utilities` | 600 | Estuche con suministros visibles, tapa y cierres. `Idle`, `Use`. |
+| [`Granada_LowPoly`](assets_build/exports/combat-kit/Granada_LowPoly.rbxmx) | `Utilities` | 604 | Cuerpo y conjunto superior. `Idle`, `Equip`, `Throw`. |
+
+Todos llevan `RightGripAttachment`. Los dos modelos largos y el botiquín llevan también `SupportGripAttachment`. El MP5 y la escopeta incluyen `Muzzle` y `Aim`; los demás incluyen `Tip`, `UseFX` o `ThrowOrigin` según corresponda.
+
+Los marcadores de animación son referencias para la presentación. MP5 usa `MuzzleFX`, `MagazineOut` y `MagazineIn`. La escopeta usa `MuzzleFX`, `CycleBeat` y `ReloadBeat`. El cuchillo usa `Contact`, el botiquín `LidOpen` y `UseFX`, y la granada `Release`. Quedan por integrar la cámara, las manos y la activación de los clips desde el juego.
+
 ### Máquinas y puzzles
 `machine_comm`: `Body`, `PromptAttachment`, `Screen`, `StatusLight`. `puzzle_door`: `Door`, `Frame`, `PromptAttachment`, `StatusLight`. `puzzle_chest`: `Handle`/`Lid`, `PromptAttachment`.
 

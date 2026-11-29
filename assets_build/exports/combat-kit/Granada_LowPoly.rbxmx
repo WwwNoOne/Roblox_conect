@@ -1,0 +1,1091 @@
+<roblox version="4">
+  <Item class="Model" referent="0">
+    <Properties>
+      <string name="Name">Granada_LowPoly</string>
+      <BinaryString name="AttributesSerialize">AgAAAAkAAABUcmlhbmdsZXMFAAAXRAkAAABWaWV3bW9kZWwDAQ==</BinaryString>
+      <Ref name="PrimaryPart">1</Ref>
+    </Properties>
+    <Item class="Part" referent="1">
+      <Properties>
+        <string name="Name">ViewmodelRoot</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0.22999573</X>
+          <Y>-0.19000244</Y>
+          <Z>0.08999634</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <int name="RootPriority">127</int>
+        <Vector3 name="size">
+          <X>0.13999939</X>
+          <Y>0.13999939</Y>
+          <Z>0.13999939</Z>
+        </Vector3>
+        <float name="Transparency">1</float>
+      </Properties>
+      <Item class="Motor6D" referent="2">
+        <Properties>
+          <string name="Name">Item</string>
+          <CoordinateFrame name="C0">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>-0.22999573</X>
+            <Y>-0.19250488</Y>
+            <Z>-0.08999634</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <Ref name="Part0">1</Ref>
+          <Ref name="Part1">3</Ref>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="4">
+      <Properties>
+        <string name="Name">Cap</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>-0.101257324</X>
+          <Y>0.64775085</Y>
+          <Z>0.013000488</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.7154999</X>
+          <Y>0.51049805</Y>
+          <Z>0.42900085</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://135634933540846</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.7154999</X>
+          <Y>0.51049805</Y>
+          <Z>0.42900085</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://112407875881516</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MeshPart" referent="3">
+      <Properties>
+        <string name="Name">Body</string>
+        <bool name="Anchored">false</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0.0025024414</Y>
+          <Z>0</Z>
+          <R00>-1</R00>
+          <R01>0</R01>
+          <R02>-0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>-1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Vector3 name="InitialSize">
+          <X>0.9690094</X>
+          <Y>1.324997</Y>
+          <Z>0.91085815</Z>
+        </Vector3>
+        <bool name="Massless">true</bool>
+        <token name="Material">272</token>
+        <Content name="MeshContent">
+          <uri>rbxassetid://140497907662545</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.9690094</X>
+          <Y>1.324997</Y>
+          <Z>0.91085815</Z>
+        </Vector3>
+        <Content name="TextureContent">
+          <uri>rbxassetid://112407875881516</uri>
+        </Content>
+      </Properties>
+      <Item class="Motor6D" referent="5">
+        <Properties>
+          <string name="Name">Cap</string>
+          <CoordinateFrame name="C0">
+            <X>0</X>
+            <Y>0.6174927</Y>
+            <Z>0</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>-0.101257324</X>
+            <Y>-0.027755737</Y>
+            <Z>0.013000488</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+          <Ref name="Part0">3</Ref>
+          <Ref name="Part1">4</Ref>
+        </Properties>
+      </Item>
+      <Item class="Attachment" referent="6">
+        <Properties>
+          <string name="Name">RightGripAttachment</string>
+          <CoordinateFrame name="CFrame">
+            <X>-0.22999573</X>
+            <Y>-0.19250488</Y>
+            <Z>-0.08999634</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+        </Properties>
+      </Item>
+      <Item class="Attachment" referent="7">
+        <Properties>
+          <string name="Name">ThrowOrigin</string>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0.0874939</Y>
+            <Z>0.05999756</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>-1</R22>
+          </CoordinateFrame>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="AnimationController" referent="8">
+      <Properties>
+        <string name="Name">AnimationController</string>
+      </Properties>
+      <Item class="Animator" referent="9">
+        <Properties>
+          <string name="Name">Animator</string>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="10">
+      <Properties>
+        <string name="Name">ClipsEditables</string>
+      </Properties>
+      <Item class="KeyframeSequence" referent="11">
+        <Properties>
+          <string name="Name">Idle</string>
+          <bool name="Loop">true</bool>
+          <token name="Priority">0</token>
+        </Properties>
+        <Item class="Keyframe" referent="12">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0</float>
+          </Properties>
+          <Item class="Pose" referent="13">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="14">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="15">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="16">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.64</float>
+          </Properties>
+          <Item class="Pose" referent="17">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="18">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>-0.011993408</X>
+                  <Y>0.01600647</Y>
+                  <Z>0.007003784</Z>
+                  <R00>0.99980164</R00>
+                  <R01>-0.017456055</R01>
+                  <R02>0.009597778</R02>
+                  <R10>0.017288208</R10>
+                  <R11>0.9996948</R11>
+                  <R12>0.017456055</R12>
+                  <R20>-0.009902954</R20>
+                  <R21>-0.017288208</R21>
+                  <R22>0.99980164</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="19">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="20">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">1.28</float>
+          </Properties>
+          <Item class="Pose" referent="21">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="22">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0.0079956055</X>
+                  <Y>-0.005004883</Y>
+                  <Z>0</Z>
+                  <R00>0.99993896</R00>
+                  <R01>0.009597778</R01>
+                  <R02>-0.0052337646</R02>
+                  <R10>-0.009628296</R10>
+                  <R11>0.9999237</R11>
+                  <R12>-0.0069885254</R12>
+                  <R20>0.0051727295</R20>
+                  <R21>0.0070343018</R21>
+                  <R22>0.9999695</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="23">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="24">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">1.92</float>
+          </Properties>
+          <Item class="Pose" referent="25">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="26">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="27">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="KeyframeSequence" referent="28">
+        <Properties>
+          <string name="Name">Equip</string>
+          <bool name="Loop">false</bool>
+          <token name="Priority">2</token>
+        </Properties>
+        <Item class="Keyframe" referent="29">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0</float>
+          </Properties>
+          <Item class="Pose" referent="30">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="31">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0.25</X>
+                  <Y>-0.47999573</Y>
+                  <Z>0.11000061</Z>
+                  <R00>0.9317932</R00>
+                  <R01>0.2848816</R01>
+                  <R02>-0.22494507</R02>
+                  <R10>-0.35708618</R10>
+                  <R11>0.8306885</R11>
+                  <R12>-0.42713928</R12>
+                  <R20>0.06518555</R20>
+                  <R21>0.47833252</R21>
+                  <R22>0.87576294</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="32">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="33">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.25</float>
+          </Properties>
+          <Item class="Pose" referent="34">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="35">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0.05999756</Y>
+                  <Z>-0.01499939</Z>
+                  <R00>0.99620056</R00>
+                  <R01>-0.052215576</R01>
+                  <R02>0.06976318</R02>
+                  <R10>0.042129517</R10>
+                  <R11>0.98942566</R11>
+                  <R12>0.13883972</R12>
+                  <R20>-0.07626343</R20>
+                  <R21>-0.13536072</R21>
+                  <R22>0.987854</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="36">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="37">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.39</float>
+          </Properties>
+          <Item class="Pose" referent="38">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="39">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="40">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="KeyframeSequence" referent="41">
+        <Properties>
+          <string name="Name">Throw</string>
+          <bool name="Loop">false</bool>
+          <token name="Priority">2</token>
+        </Properties>
+        <Item class="Keyframe" referent="42">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0</float>
+          </Properties>
+          <Item class="Pose" referent="43">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="44">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="45">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="46">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.18</float>
+          </Properties>
+          <Item class="Pose" referent="47">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="48">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0.2599945</X>
+                  <Y>0.020004272</Y>
+                  <Z>0.27999878</Z>
+                  <R00>0.8273468</R00>
+                  <R01>0.40351868</R01>
+                  <R02>-0.3907318</R02>
+                  <R10>-0.19488525</R10>
+                  <R11>0.8586426</R11>
+                  <R12>0.47409058</R12>
+                  <R20>0.5268097</R20>
+                  <R21>-0.31608582</R21>
+                  <R22>0.789032</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="49">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="50">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.34</float>
+          </Properties>
+          <Item class="Pose" referent="51">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="52">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>-0.05000305</X>
+                  <Y>0.30000305</Y>
+                  <Z>-0.55999756</Z>
+                  <R00>0.9519043</R00>
+                  <R01>-0.27294922</R01>
+                  <R02>0.13917542</R02>
+                  <R10>0.30064392</R10>
+                  <R11>0.74461365</R11>
+                  <R12>-0.5959625</R12>
+                  <R20>0.059036255</R20>
+                  <R21>0.60913086</R21>
+                  <R22>0.79086304</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="53">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+          <Item class="KeyframeMarker" referent="54">
+            <Properties>
+              <string name="Name">Release</string>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="55">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.49</float>
+          </Properties>
+          <Item class="Pose" referent="56">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="57">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>-0.11999512</X>
+                  <Y>0.16999817</Y>
+                  <Z>-0.7200012</Z>
+                  <R00>0.9096527</R00>
+                  <R01>-0.34918213</R01>
+                  <R02>0.22494507</R02>
+                  <R10>0.3887329</R10>
+                  <R11>0.5248718</R11>
+                  <R12>-0.75723267</R12>
+                  <R20>0.14634705</R20>
+                  <R21>0.7762604</R21>
+                  <R22>0.6131897</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="58">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="59">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.63</float>
+          </Properties>
+          <Item class="Pose" referent="60">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="61">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>-0.1000061</X>
+                  <Y>-0.38000488</Y>
+                  <Z>-0.42999268</Z>
+                  <R00>0.9937744</R00>
+                  <R01>-0.08694458</R01>
+                  <R02>0.06976318</R02>
+                  <R10>0.1073761</R10>
+                  <R11>0.9146271</R11>
+                  <R12>-0.38978577</R12>
+                  <R20>-0.029907227</R20>
+                  <R21>0.39483643</R21>
+                  <R22>0.91825867</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="62">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Keyframe" referent="63">
+          <Properties>
+            <string name="Name">Keyframe</string>
+            <float name="Time">0.76</float>
+          </Properties>
+          <Item class="Pose" referent="64">
+            <Properties>
+              <string name="Name">ViewmodelRoot</string>
+              <CoordinateFrame name="CFrame">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+            </Properties>
+            <Item class="Pose" referent="65">
+              <Properties>
+                <string name="Name">Body</string>
+                <CoordinateFrame name="CFrame">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                  <R00>1</R00>
+                  <R01>0</R01>
+                  <R02>0</R02>
+                  <R10>0</R10>
+                  <R11>1</R11>
+                  <R12>0</R12>
+                  <R20>0</R20>
+                  <R21>0</R21>
+                  <R22>1</R22>
+                </CoordinateFrame>
+              </Properties>
+              <Item class="Pose" referent="66">
+                <Properties>
+                  <string name="Name">Cap</string>
+                  <CoordinateFrame name="CFrame">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Z>0</Z>
+                    <R00>1</R00>
+                    <R01>0</R01>
+                    <R02>0</R02>
+                    <R10>0</R10>
+                    <R11>1</R11>
+                    <R12>0</R12>
+                    <R20>0</R20>
+                    <R21>0</R21>
+                    <R22>1</R22>
+                  </CoordinateFrame>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>
