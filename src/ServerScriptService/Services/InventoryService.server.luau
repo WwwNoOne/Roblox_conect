@@ -11,6 +11,7 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 local Inventory = require(script.Parent:WaitForChild("Inventory"))
 local Lamp = require(script.Parent:WaitForChild("Lamp"))
 local Pickups = require(script.Parent:WaitForChild("Pickups"))
+local Weapons = require(script.Parent:WaitForChild("Weapons"))
 local Noise = require(script.Parent:WaitForChild("Noise"))
 local Rooms = require(script.Parent:WaitForChild("Rooms"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
@@ -242,6 +243,7 @@ end
 -- ===== Inicio =====
 local function reset(player: Player)
 	Inventory.Reset(player)
+	Weapons.Reset(player)
 	Lamp.SetBattery(player, 1)
 end
 

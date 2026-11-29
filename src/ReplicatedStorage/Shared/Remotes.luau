@@ -34,6 +34,10 @@ Remotes.List = table.freeze({
 	-- Rescate (RescueService / RescueClient)
 	RescueAction = "Function", -- (action: "Open" | "Press" | "Signal", arg: any) -> resultado
 	AimLamp = "Event",
+	-- Armas (WeaponService / WeaponClient)
+	WeaponFire = "Event", -- cliente -> servidor: (origin: Vector3, dir: Vector3) disparo del arma en la mano
+	WeaponReload = "Event", -- cliente -> servidor: () recargar
+	WeaponShot = "Event", -- servidor -> clientes: (shooter: Player, from: Vector3, hit: Vector3?) sonido y fogonazo para los demás
 } :: { [string]: Kind })
 
 return table.freeze(Remotes)

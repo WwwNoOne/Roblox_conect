@@ -153,7 +153,7 @@ Para el primer prototipo se puede reutilizar un enemigo básico y unas pocas var
 
 ### Combate armado y cooperación
 
-El prototipo usará modelos propios para las armas. La primera es `Pistola_LowPoly` (`assets_build/exports/weapons/`), animable en primera persona: sacar, disparar con retroceso, recargar e inactividad. La vista en primera persona se mejora a la vez para que brazos y arma se vean bien al apuntar y moverse.
+El prototipo usará modelos propios para las armas. La primera es `Pistola_LowPoly` (`assets_build/exports/weapons/`), animable en primera persona: sacar, disparar con retroceso, recargar e inactividad. La vista en primera persona se mejora a la vez para que brazos y arma se vean bien al apuntar y moverse. Implementado de forma provisional (2026-11-28, [armas.md](../docs/armas.md)): pistola inicial en la ranura 2, 12 balas por cargador, recarga con R, apuntar con clic derecho y munición como suministro.
 
 * El combate ocurre mientras se cumplen los objetivos del piso. En cooperativo, un jugador puede reparar mientras otros contienen la horda. Puede interrumpir la reparación para defenderse y retomarla con el progreso conservado según las reglas actuales.
 * La munición, la recarga y las herramientas de apoyo pueden abrir ventanas para cubrirse y coordinarse. La Estación de Control conserva inicialmente sus funciones de cámaras, radar y apoyo remoto. Se probará su utilidad con el nuevo ritmo.

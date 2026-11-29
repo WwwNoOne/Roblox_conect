@@ -1,0 +1,556 @@
+--!strict
+-- Armas en primera persona (GDD §3 «Combate armado», Config.Weapons, T14). Servidor: WeaponService.
+--   * Vista: con un arma en la mano (atributo HeldSlot + Config.Inventory.Items[id].Weapon) se dibuja una copia local del modelo
+--     (ReplicatedStorage.WeaponModels) delante de la cámara, con brazos de bloques (manga oscura y guante, Config.Weapons.Arms)
+--     en sus marcadores de mano.
+--     Los brazos reales y el arma soldada a la mano (la ven los demás) se ocultan solo para el jugador local.
+--   * Clips de Codex (Idle, Fire, Reload) con KeyframeClips; marcadores MuzzleFX y MagazineIn para el fogonazo y el sonido.
+--   * Clic izquierdo dispara (semiautomática), botón derecho apunta (vista centrada), R recarga; sin balas recarga sola.
+--     En móvil, botones «Disparar» y «Recargar». Solo con el ratón bloqueado (fuera de menús).
+--   * Efectos locales inmediatos (sonido, fogonazo, retroceso, chispa, marcador de impacto). El daño lo decide el servidor.
+--   * HUD: munición abajo a la derecha (icono de bala, cargador / reserva, RECARGANDO).
+local ContextActionService = game:GetService("ContextActionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local KeyframeClips = require(Shared:WaitForChild("KeyframeClips"))
+local S = require(script.Parent:WaitForChild("HudStyle"))
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local weaponFire = remotes:WaitForChild("WeaponFire") :: RemoteEvent
+local weaponReload = remotes:WaitForChild("WeaponReload") :: RemoteEvent
+local weaponShot = remotes:WaitForChild("WeaponShot") :: RemoteEvent
+local modelsFolder = ReplicatedStorage:WaitForChild("WeaponModels")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local Items = Config.Inventory.Items :: any
+local WCFG = Config.Weapons :: any
+
+local ARM_PARTS = { "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperArm", "LeftLowerArm", "LeftHand", "Right Arm", "Left Arm" }
+
+-- ===== Sonidos =====
+local function playSound(id: string, volume: number, parent: Instance?)
+	local s = Instance.new("Sound")
+	s.SoundId = id
+	s.Volume = volume
+	s.Parent = parent or SoundService
+	if s.Parent:IsA("BasePart") or s.Parent:IsA("Attachment") then
+		s.RollOffMaxDistance = 250
+		s.RollOffMinDistance = 12
+	end
+	s:Play()
+	s.Ended:Connect(function()
+		s:Destroy()
+	end)
+end
+
+-- ===== HUD de munición y marcador de impacto =====
+local gui = S.new("ScreenGui", { Name = "WeaponHud", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 6, Enabled = false }, playerGui)
+local ammoPanel = S.panel({ AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -28, 1, -28), Size = UDim2.fromOffset(210, 58) }, gui)
+S.fit(ammoPanel, 600)
+S.new("ImageLabel", { Image = WCFG.AmmoIcon, BackgroundTransparency = 1, ImageColor3 = S.AMBER, Position = UDim2.fromOffset(10, 11), Size = UDim2.fromOffset(36, 36), ScaleType = Enum.ScaleType.Fit }, ammoPanel)
+local magLabel = S.text({ Text = "12", FontFace = S.MONO_BOLD, TextSize = 30, TextXAlignment = Enum.TextXAlignment.Right, Position = UDim2.fromOffset(50, 6), Size = UDim2.fromOffset(56, 34) }, ammoPanel)
+local reserveLabel = S.text({ Text = "/ 48", TextSize = 16, TextColor3 = S.DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(112, 14), Size = UDim2.fromOffset(90, 22) }, ammoPanel)
+local weaponLabel = S.text({ Text = "PISTOLA · [R] RECARGAR", TextSize = 10, TextColor3 = S.DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(52, 40), Size = UDim2.fromOffset(150, 12) }, ammoPanel)
+
+local hitGui = S.new("ScreenGui", { Name = "HitMarker", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 7 }, playerGui)
+local hitMarker = S.new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(22, 22), BackgroundTransparency = 1, Visible = false }, hitGui)
+for i = 0, 3 do
+	local arm = S.new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(2, 7), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Rotation = 45 + i * 90 }, hitMarker)
+	local a = math.rad(45 + i * 90)
+	arm.Position = UDim2.new(0.5, math.sin(a) * 8, 0.5, -math.cos(a) * 8)
+end
+local hitUntil = 0
+
+-- ===== Vista en primera persona =====
+type View = {
+	weapon: string,
+	def: any,
+	model: Model,
+	root: BasePart,
+	frame: BasePart,
+	motors: { [string]: Motor6D },
+	clips: KeyframeClips.Clips,
+	arms: { [string]: BasePart },
+	flash: PointLight,
+	flashPart: BasePart,
+	aimHeight: number, -- altura de la mira sobre la empuñadura (escalada)
+}
+local view: View? = nil
+local clip = "Idle"
+local clipStart = 0
+local clipSpeed = 1
+local firedMarkers: { [string]: boolean } = {}
+local aiming = 0 -- 0..1
+local drawT = 0 -- 0..1 al sacar el arma
+local recoilBack, recoilPitch = 0, 0
+local swayX, swayY = 0, 0
+local lastCamLook: Vector3? = nil
+local lastShotAt = 0
+local reloadRequested = 0
+
+local function makeArmPart(name: string, size: Vector3, color: Color3, parent: Instance): BasePart
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.Color = color
+	p.Material = Enum.Material.Fabric
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = false
+	p.Parent = parent
+	return p
+end
+
+local function destroyView()
+	if view then
+		view.model:Destroy()
+		view = nil
+	end
+	gui.Enabled = false
+end
+
+local function buildView(weapon: string, def: any): View?
+	local src = modelsFolder:FindFirstChild(weapon)
+	if not src or not src:IsA("Model") then
+		return nil
+	end
+	local m = src:Clone()
+	m.Name = "WeaponView"
+	local clipsFolder = m:FindFirstChild("ClipsEditables")
+	local clips = if clipsFolder then KeyframeClips.Load(clipsFolder) else {}
+	if clipsFolder then
+		clipsFolder:Destroy()
+	end
+	m:ScaleTo(def.Scale)
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.CanCollide = false
+			d.CanQuery = false
+			d.CanTouch = false
+			d.CastShadow = false
+			d.Massless = true
+		end
+	end
+	local root = m.PrimaryPart :: BasePart
+	root.Anchored = true
+	local frame = m:FindFirstChild("Frame", true) :: BasePart
+	-- Brazos de bloques en los marcadores de mano.
+	local arms: { [string]: BasePart } = {}
+	local A = WCFG.Arms
+	local k = def.Scale / 0.55 -- los brazos se pensaron para esta escala
+	arms.RightHand = makeArmPart("RightHand", A.HandSize * k, A.Glove, m)
+	arms.RightFore = makeArmPart("RightFore", A.ForeSize * k, A.Sleeve, m)
+	arms.LeftHand = makeArmPart("LeftHand", A.HandSize * k, A.Glove, m)
+	arms.LeftFore = makeArmPart("LeftFore", A.ForeSize * k, A.Sleeve, m)
+	-- Fogonazo.
+	local muzzle = frame:FindFirstChild("Muzzle") :: Attachment?
+	local flashPart = makeArmPart("Flash", Vector3.new(0.18, 0.18, 0.18), Color3.fromRGB(255, 210, 120), m)
+	flashPart.Shape = Enum.PartType.Ball
+	flashPart.Material = Enum.Material.Neon
+	flashPart.Transparency = 1
+	local flash = Instance.new("PointLight")
+	flash.Color = Color3.fromRGB(255, 200, 120)
+	flash.Range = 14
+	flash.Brightness = 3
+	flash.Enabled = false
+	flash.Parent = if muzzle then muzzle else frame
+	local aim = m:FindFirstChild("Aim", true) :: Attachment?
+	local aimHeight = if aim then root.CFrame:PointToObjectSpace(aim.WorldPosition).Y else 0.6
+	m.Parent = workspace.CurrentCamera
+	return {
+		weapon = weapon,
+		def = def,
+		model = m,
+		root = root,
+		frame = frame,
+		motors = KeyframeClips.Motors(m),
+		clips = clips,
+		arms = arms,
+		flash = flash,
+		flashPart = flashPart,
+		aimHeight = aimHeight,
+	}
+end
+
+local function playClip(name: string, speed: number?)
+	clip = name
+	clipStart = os.clock()
+	clipSpeed = speed or 1
+	table.clear(firedMarkers)
+end
+
+-- Arma en la mano según los atributos que publica el servidor.
+local function heldWeapon(): (string?, any)
+	local slot = player:GetAttribute("HeldSlot")
+	local raw = player:GetAttribute("Inventory")
+	if type(slot) ~= "number" or slot <= 0 or type(raw) ~= "string" then
+		return nil, nil
+	end
+	local id = string.split(raw, ",")[slot]
+	local item = id and Items[id]
+	local weapon = item and item.Weapon
+	if item and item.Category ~= "Ammo" and type(weapon) == "string" and WCFG[weapon] then
+		return weapon, WCFG[weapon]
+	end
+	return nil, nil
+end
+
+local function ammo(weapon: string): (number, number)
+	local m, r = player:GetAttribute("Mag_" .. weapon), player:GetAttribute("Res_" .. weapon)
+	return if type(m) == "number" then m else 0, if type(r) == "number" then r else 0
+end
+
+local function reloading(): boolean
+	local u = player:GetAttribute("ReloadUntil")
+	return type(u) == "number" and workspace:GetServerTimeNow() < u
+end
+
+local function canAct(): boolean
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	return view ~= nil
+		and humanoid ~= nil
+		and humanoid.Health > 0
+		and player:GetAttribute("InRun") == true
+		and player:GetAttribute("Hidden") ~= true
+		and (UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter or UserInputService.TouchEnabled)
+end
+
+local function requestReload()
+	local v = view
+	if not v or reloading() or os.clock() - reloadRequested < 0.5 then
+		return
+	end
+	local mag, reserve = ammo(v.weapon)
+	if mag >= v.def.MagSize or reserve <= 0 then
+		return
+	end
+	reloadRequested = os.clock()
+	weaponReload:FireServer()
+end
+
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Exclude
+
+local function impactSpark(at: Vector3, normal: Vector3, enemy: boolean)
+	local p = Instance.new("Part")
+	p.Size = Vector3.new(0.25, 0.25, 0.25)
+	p.Shape = Enum.PartType.Ball
+	p.Material = Enum.Material.Neon
+	p.Color = if enemy then Color3.fromRGB(150, 30, 25) else Color3.fromRGB(255, 220, 150)
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = false
+	p.CFrame = CFrame.new(at + normal * 0.05)
+	p.Parent = workspace.CurrentCamera
+	task.delay(0.08, function()
+		p:Destroy()
+	end)
+end
+
+local function fire()
+	local v = view
+	if not v or not canAct() or reloading() then
+		return
+	end
+	local now = os.clock()
+	if now - lastShotAt < v.def.FireInterval then
+		return
+	end
+	local mag = ammo(v.weapon)
+	if mag <= 0 then
+		lastShotAt = now
+		playSound(v.def.Sounds.Empty, 0.6)
+		requestReload()
+		return
+	end
+	lastShotAt = now
+	local camera = workspace.CurrentCamera
+	local origin = camera.CFrame.Position
+	local dir = camera.CFrame.LookVector
+	weaponFire:FireServer(origin, dir)
+	playSound(v.def.Sounds.Fire, 0.9)
+	playClip("Fire")
+	recoilBack += v.def.RecoilKick
+	recoilPitch += v.def.RecoilPitch
+	-- Impacto local inmediato (el daño lo decide el servidor).
+	local exclude: { Instance } = { camera }
+	for _, p in Players:GetPlayers() do
+		if p.Character then
+			table.insert(exclude, p.Character)
+		end
+	end
+	for _, name in { "RunLoot", "RunThrown" } do
+		local f = workspace:FindFirstChild(name)
+		if f then
+			table.insert(exclude, f)
+		end
+	end
+	rayParams.FilterDescendantsInstances = exclude
+	local result = workspace:Raycast(origin, dir * v.def.Range, rayParams)
+	if result then
+		local enemies = workspace:FindFirstChild("Enemies")
+		local enemy = enemies ~= nil and result.Instance:IsDescendantOf(enemies)
+		impactSpark(result.Position, result.Normal, enemy)
+		if enemy then
+			hitUntil = os.clock() + 0.12
+			playSound(v.def.Sounds.HitMarker, 0.7)
+		end
+	end
+end
+
+-- ===== Entrada =====
+local function onFireAction(_name: string, state: Enum.UserInputState)
+	if state == Enum.UserInputState.Begin then
+		fire()
+	end
+	return Enum.ContextActionResult.Pass
+end
+local function onReloadAction(_name: string, state: Enum.UserInputState)
+	if state == Enum.UserInputState.Begin and canAct() then
+		requestReload()
+	end
+	return Enum.ContextActionResult.Pass
+end
+
+local aimHeld = false
+UserInputService.InputBegan:Connect(function(input, processed)
+	if processed or not view then
+		return
+	end
+	if input.UserInputType == Enum.UserInputType.MouseButton1 and UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter then
+		fire()
+	elseif input.UserInputType == Enum.UserInputType.MouseButton2 then
+		aimHeld = true
+	elseif input.KeyCode == Enum.KeyCode.R and canAct() then
+		requestReload()
+	end
+end)
+UserInputService.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton2 then
+		aimHeld = false
+	end
+end)
+
+local touchBound = false
+local function setTouchButtons(on: boolean)
+	if on == touchBound or not UserInputService.TouchEnabled then
+		return
+	end
+	touchBound = on
+	if on then
+		ContextActionService:BindAction("WeaponFire", onFireAction, true)
+		ContextActionService:SetTitle("WeaponFire", "Disparar")
+		ContextActionService:SetPosition("WeaponFire", UDim2.new(1, -170, 1, -170))
+		ContextActionService:BindAction("WeaponReload", onReloadAction, true)
+		ContextActionService:SetTitle("WeaponReload", "Recargar")
+		ContextActionService:SetPosition("WeaponReload", UDim2.new(1, -240, 1, -110))
+	else
+		ContextActionService:UnbindAction("WeaponFire")
+		ContextActionService:UnbindAction("WeaponReload")
+	end
+end
+
+-- ===== Disparos de los demás =====
+weaponShot.OnClientEvent:Connect(function(shooter: Player, from: Vector3, hit: Vector3?)
+	if shooter == player then
+		return
+	end
+	local character = shooter.Character
+	local held = character and character:FindFirstChild("HeldItem")
+	local at = if held and held:IsA("Model") and held.PrimaryPart then held.PrimaryPart else (character and character:FindFirstChild("Head"))
+	local weapon = "Pistola"
+	local def = WCFG[weapon]
+	if at and at:IsA("BasePart") then
+		playSound(def.Sounds.Fire, 0.9, at)
+		local light = Instance.new("PointLight")
+		light.Color = Color3.fromRGB(255, 200, 120)
+		light.Range = 14
+		light.Brightness = 3
+		light.Parent = at
+		task.delay(0.05, function()
+			light:Destroy()
+		end)
+	end
+	if hit then
+		impactSpark(hit, (from - hit).Unit, false)
+	end
+end)
+
+-- ===== Dibujo =====
+local function hideOwnArms(hide: boolean)
+	local character = player.Character
+	if not character then
+		return
+	end
+	for _, name in ARM_PARTS do
+		local p = character:FindFirstChild(name)
+		if p and p:IsA("BasePart") then
+			p.LocalTransparencyModifier = if hide then 1 else p.LocalTransparencyModifier
+		end
+	end
+	-- Ropa en capas (WrapLayer) y accesorios de los brazos: taparían la vista del arma. FirstPersonBody los repone al guardarla.
+	for _, acc in character:GetChildren() do
+		if acc:IsA("Accessory") then
+			local handle = acc:FindFirstChild("Handle")
+			if handle and handle:IsA("BasePart") then
+				local att = handle:FindFirstChildWhichIsA("Attachment")
+				local onArm = att ~= nil and (att.Name:find("Shoulder") or att.Name:find("Elbow") or att.Name:find("Wrist") or att.Name:find("Hand")) ~= nil
+				if hide and (onArm or handle:FindFirstChildOfClass("WrapLayer")) then
+					handle.LocalTransparencyModifier = 1
+				end
+			end
+		end
+	end
+	local held = character:FindFirstChild("HeldItem")
+	if held then
+		for _, d in held:GetDescendants() do
+			if d:IsA("BasePart") then
+				d.LocalTransparencyModifier = if hide then 1 else 0
+			end
+		end
+	end
+end
+
+-- Coloca un antebrazo: de la mano hacia el codo (dirección en espacio de cámara).
+local function placeArm(hand: BasePart, fore: BasePart, handCF: CFrame, camCF: CFrame, elbowDir: Vector3)
+	hand.CFrame = handCF
+	local dir = camCF:VectorToWorldSpace(elbowDir.Unit)
+	local half = fore.Size.Z / 2
+	local center = handCF.Position + dir * (half + hand.Size.Z * 0.3)
+	fore.CFrame = CFrame.lookAt(center, center + dir, camCF.UpVector)
+end
+
+local wasHolding = false
+RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, function(dt)
+	local weapon, def = heldWeapon()
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local alive = humanoid ~= nil and humanoid.Health > 0
+	local show = weapon ~= nil and alive and player:GetAttribute("InRun") == true
+	if show and (not view or view.weapon ~= weapon) then
+		destroyView()
+		view = buildView(weapon :: string, def)
+		drawT = 0
+		playClip("Idle")
+		if view then
+			playSound(def.Sounds.Slide, 0.6)
+		end
+	elseif not show and view then
+		destroyView()
+	end
+	if wasHolding ~= (view ~= nil) then
+		wasHolding = view ~= nil
+		setTouchButtons(wasHolding)
+		if not wasHolding then
+			hideOwnArms(false)
+		end
+	end
+	hitMarker.Visible = os.clock() < hitUntil
+	local v = view
+	if not v then
+		return
+	end
+	hideOwnArms(true)
+	gui.Enabled = true
+
+	-- Munición y recarga.
+	local mag, reserve = ammo(v.weapon)
+	magLabel.Text = tostring(mag)
+	magLabel.TextColor3 = if mag == 0 then S.RED elseif mag <= v.def.MagSize * 0.25 then S.AMBER else S.PAPER
+	reserveLabel.Text = "/ " .. reserve
+	local isReloading = reloading()
+	weaponLabel.Text = if isReloading then "RECARGANDO…" elseif mag == 0 and reserve == 0 then "SIN MUNICIÓN" else "PISTOLA · [R] RECARGAR"
+	weaponLabel.TextColor3 = if isReloading then S.AMBER elseif mag == 0 and reserve == 0 then S.RED else S.DIM
+	if isReloading and clip ~= "Reload" then
+		local rc = v.clips.Reload
+		playClip("Reload", if rc and rc.length > 0 then rc.length / v.def.ReloadSeconds else 1)
+	elseif not isReloading and clip == "Reload" then
+		playClip("Idle")
+	end
+
+	-- Animación del arma.
+	local current = v.clips[clip]
+	local t = (os.clock() - clipStart) * clipSpeed
+	if current and not current.loop and t >= current.length then
+		playClip("Idle")
+		current = v.clips.Idle
+		t = 0
+	end
+	if current then
+		for name, motor in v.motors do
+			motor.Transform = KeyframeClips.Sample(current, t, name)
+		end
+		for marker, at in current.markers do
+			if not firedMarkers[marker] and t >= at then
+				firedMarkers[marker] = true
+				if marker == "MuzzleFX" then
+					v.flash.Enabled = true
+					v.flashPart.Transparency = 0.1
+					task.delay(0.05, function()
+						v.flash.Enabled = false
+						v.flashPart.Transparency = 1
+					end)
+				elseif marker == "MagazineIn" then
+					playSound(v.def.Sounds.MagIn, 0.7)
+				end
+			end
+		end
+		if clip == "Reload" and not firedMarkers.SlideBack and t >= current.length * 0.9 then
+			firedMarkers.SlideBack = true
+			playSound(v.def.Sounds.Slide, 0.6)
+		end
+	end
+
+	-- Posición: cadera o apuntando, sacar, balanceo por giro de cámara y retroceso.
+	local camera = workspace.CurrentCamera
+	local camCF = camera.CFrame
+	aiming += ((if aimHeld and canAct() and not isReloading then 1 else 0) - aiming) * (1 - math.exp(-14 * dt))
+	drawT = math.min(drawT + dt / 0.3, 1)
+	local look = camCF.LookVector
+	if lastCamLook then
+		local d = camCF:VectorToObjectSpace(lastCamLook)
+		swayX = math.clamp(swayX + d.X * 2.2, -0.12, 0.12)
+		swayY = math.clamp(swayY + d.Y * 2.2, -0.12, 0.12)
+	end
+	lastCamLook = look
+	local decay = 1 - math.exp(-10 * dt)
+	swayX -= swayX * decay
+	swayY -= swayY * decay
+	recoilBack -= recoilBack * (1 - math.exp(-16 * dt))
+	recoilPitch -= recoilPitch * (1 - math.exp(-12 * dt))
+	local aimOffset = Vector3.new(0, -v.aimHeight, v.def.AimOffset.Z)
+	local offset = v.def.HipOffset:Lerp(aimOffset, aiming)
+	local sway = (1 - aiming * 0.7)
+	local drawDrop = (1 - drawT) ^ 2 * 0.8
+	local cf = camCF
+		* CFrame.new(offset + Vector3.new(swayX * sway, swayY * sway - drawDrop, recoilBack))
+		* CFrame.Angles(math.rad(recoilPitch) + swayY * 0.6 * sway, swayX * 0.6 * sway, 0)
+	v.root.CFrame = cf
+
+	-- Brazos: mano derecha en la empuñadura, izquierda en el apoyo.
+	local rg = v.frame:FindFirstChild("RightGripAttachment") :: Attachment?
+	local sg = v.frame:FindFirstChild("SupportGripAttachment") :: Attachment?
+	if rg then
+		placeArm(v.arms.RightHand, v.arms.RightFore, rg.WorldCFrame, camCF, Vector3.new(0.35, -0.75, 1))
+	end
+	if sg then
+		placeArm(v.arms.LeftHand, v.arms.LeftFore, sg.WorldCFrame, camCF, Vector3.new(-0.55, -0.8, 0.9))
+	end
+	local mz = v.frame:FindFirstChild("Muzzle")
+	v.flashPart.CFrame = if mz and mz:IsA("Attachment") then mz.WorldCFrame else v.frame.CFrame
+end)
+
+player.CharacterAdded:Connect(function()
+	destroyView()
+end)

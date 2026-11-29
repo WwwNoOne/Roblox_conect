@@ -10,9 +10,8 @@ local FADE = 0.15
 local MAX_DISTANCE = 220 -- más lejos no se anima
 local HIT_FLASH = 0.12
 
-type Key = { t: number, poses: { [string]: CFrame } }
-type Clip = { length: number, loop: boolean, keys: { Key } }
-type Clips = { [string]: Clip }
+local KeyframeClips = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("KeyframeClips"))
+type Clips = KeyframeClips.Clips
 
 local clipsRoot = ReplicatedStorage:WaitForChild("EnemyClips")
 local clipCache: { [string]: Clips } = {}
@@ -26,52 +25,11 @@ local function loadClips(enemy: string): Clips?
 	if not folder then
 		return nil
 	end
-	local out: Clips = {}
-	for _, ks in folder:GetChildren() do
-		if ks:IsA("KeyframeSequence") then
-			local keys: { Key } = {}
-			for _, kf in ks:GetKeyframes() do
-				local poses: { [string]: CFrame } = {}
-				for _, pose in kf:GetDescendants() do
-					if pose:IsA("Pose") then
-						poses[pose.Name] = pose.CFrame
-					end
-				end
-				table.insert(keys, { t = (kf :: Keyframe).Time, poses = poses })
-			end
-			table.sort(keys, function(a, b)
-				return a.t < b.t
-			end)
-			out[ks.Name] = { length = if #keys > 0 then keys[#keys].t else 0, loop = ks.Loop, keys = keys }
-		end
-	end
+	local out = KeyframeClips.Load(folder)
 	clipCache[enemy] = out
 	return out
 end
-
--- Pose de un clip en el instante t (interpolación lineal, como los clips de Codex).
-local function sample(clip: Clip, t: number, part: string): CFrame
-	local keys = clip.keys
-	if #keys == 0 then
-		return CFrame.identity
-	end
-	if clip.loop and clip.length > 0 then
-		t %= clip.length
-	else
-		t = math.clamp(t, 0, clip.length)
-	end
-	for i = 2, #keys do
-		local b = keys[i]
-		if t <= b.t then
-			local a = keys[i - 1]
-			local ca = a.poses[part] or CFrame.identity
-			local cb = b.poses[part] or CFrame.identity
-			local span = b.t - a.t
-			return if span > 0 then ca:Lerp(cb, (t - a.t) / span) else cb
-		end
-	end
-	return keys[#keys].poses[part] or CFrame.identity
-end
+local sample = KeyframeClips.Sample
 
 type State = {
 	model: Model,
@@ -95,12 +53,7 @@ local function track(model: Model)
 	if not clips then
 		return
 	end
-	local motors: { [string]: Motor6D } = {}
-	for _, d in model:GetDescendants() do
-		if d:IsA("Motor6D") and d.Part1 then
-			motors[d.Part1.Name] = d
-		end
-	end
+	local motors = KeyframeClips.Motors(model)
 	states[model] = {
 		model = model,
 		clips = clips,

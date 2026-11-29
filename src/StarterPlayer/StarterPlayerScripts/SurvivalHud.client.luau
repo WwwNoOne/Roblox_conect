@@ -279,7 +279,8 @@ local function refreshSlots()
 		s.category.TextTransparency = if occupied then 0.5 else 0
 	end
 	carryLabel.Text = if heldName ~= "" then string.format("EN LA MANO · %s", string.upper(heldName)) else string.format("INVENTARIO %d/%d", used, cap)
-	weightLabel.Text = if held > 0 and list[held] ~= "" and list[held] ~= nil then "[CLIC] USAR  [G] SOLTAR" else ""
+	local heldDef = if held > 0 and list[held] and list[held] ~= "" then (Config.Inventory.Items :: any)[list[held]] else nil
+	weightLabel.Text = if heldDef and heldDef.Weapon then "[CLIC] DISPARAR  [CLIC DER.] APUNTAR" elseif heldDef then "[CLIC] USAR  [G] SOLTAR" else ""
 end
 refreshSlots()
 for _, attr in { "Inventory", "CarryCapacity", "HeldSlot", "UsingItem" } do
@@ -300,7 +301,9 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	if slot then
 		InventoryUse.Select(slot)
 	elseif input.UserInputType == Enum.UserInputType.MouseButton1 then
-		if InventoryUse.Held() > 0 then
+		local heldId = InventoryUse.Items()[InventoryUse.Held()]
+		local heldDef = heldId and (Config.Inventory.Items :: any)[heldId]
+		if InventoryUse.Held() > 0 and not (heldDef and heldDef.Weapon) then -- las armas las dispara WeaponClient
 			InventoryUse.Use()
 		end
 	elseif input.KeyCode == Enum.KeyCode.G then

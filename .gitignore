@@ -1,3 +1,6 @@
 # Packs de movimiento importados y scripts retirados: se guardan en local, fuera del repo.
 assets_build/*Movement System.rbxm
 legacy/
+
+# Assets de terceros (licencia: no redistribuir). Se suben a Roblox; aquí solo en local.
+assets_build/_privado/

@@ -10,6 +10,7 @@ local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
 local Inventory = require(script.Parent:WaitForChild("Inventory"))
+local Weapons = require(script.Parent:WaitForChild("Weapons"))
 
 export type Result = { ok: boolean, err: string?, state: Types.ShopState? }
 
@@ -77,7 +78,11 @@ function Economy.Buy(player: Player, itemId: unknown): Result
 		if run.money < consumable.Price then
 			return { ok = false, err = "NOT_ENOUGH_MONEY" }
 		end
-		if not Inventory.Add(player, itemId) then
+		if consumable.Category == "Ammo" then
+			if Weapons.AddReserve(player, consumable.Weapon, consumable.Amount) <= 0 then
+				return { ok = false, err = "AMMO_FULL" }
+			end
+		elseif not Inventory.Add(player, itemId) then
 			return { ok = false, err = "INVENTORY_FULL" }
 		end
 		run.money -= consumable.Price

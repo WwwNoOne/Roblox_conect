@@ -139,11 +139,19 @@ function Inventory.RemoveAt(player: Player, slot: number): string?
 	return id
 end
 
--- Inventario inicial: todo vacío y manos vacías. (El arma inicial llegará con T14.)
+-- Inventario inicial: Config.Inventory.StartItems (la pistola) y el resto vacío; empieza con la primera en la mano.
 function Inventory.Reset(player: Player)
 	player:SetAttribute("CarryCapacity", SLOTS)
 	write(player, table.create(SLOTS, ""))
 	Inventory.Select(player, 0)
+	local first: number? = nil
+	for _, id in I.StartItems do
+		local slot = Inventory.Add(player, id)
+		first = first or slot
+	end
+	if first then
+		Inventory.Select(player, first)
+	end
 end
 
 return Inventory

@@ -21,6 +21,7 @@ local Enemies = require(script.Parent:WaitForChild("Enemies"))
 local SafeZone = require(script.Parent:WaitForChild("SafeZone"))
 local Hiding = require(script.Parent:WaitForChild("Hiding"))
 
+local playerHit = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("PlayerHit") :: RemoteEvent
 local W = Config.Waves
 local Z = W.Zombie
 local rng = Random.new()
@@ -209,6 +210,7 @@ local function attack(b: Brain, t: Target, mySession: number)
 		if t.humanoid.Health > 0 and (t.root.Position - b.root.Position).Magnitude <= Z.HitRange and huntable(t) then
 			t.player:SetAttribute("DeathCause", "Zombie")
 			t.humanoid:TakeDamage(Z.Damage)
+			playerHit:FireClient(t.player, Z.Damage)
 		end
 		task.wait(0.45)
 		b.attacking = false
@@ -249,8 +251,15 @@ local function think(b: Brain, run: Runs.Run, ts: { Target }, mySession: number)
 		if now >= b.nextRepath or b.pathIndex > #b.path then
 			b.nextRepath = now + Z.RepathEvery
 			b.computing = true
-			b.path = computePath(pos, goal) or {}
+			-- A los pies del jugador (la raíz va ~3 studs por encima del suelo; en el aire no hay ruta).
+			local found = computePath(pos, goal - Vector3.new(0, 3, 0))
 			b.computing = false
+			b.path = found or {}
+			b.pathIndex = 1
+			if not found then
+				b.humanoid:MoveTo(goal) -- sin ruta: directo
+				return
+			end
 			b.pathIndex = 1
 		end
 	else

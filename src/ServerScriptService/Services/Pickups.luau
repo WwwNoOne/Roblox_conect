@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Assets = require(script.Parent:WaitForChild("Assets"))
 local Inventory = require(script.Parent:WaitForChild("Inventory"))
+local Weapons = require(script.Parent:WaitForChild("Weapons"))
 
 local I = Config.Inventory
 
@@ -40,6 +41,11 @@ function Pickups.MakeModel(id: string): Model
 		model:SetAttribute("Grip", CFrame.new(0, 0, 0))
 	end
 	model.Name = id
+	for _, d in model:GetDescendants() do
+		if d:IsA("AnimationController") or (d:IsA("Folder") and d.Name == "ClipsEditables") then
+			d:Destroy() -- clips de Codex: no hacen falta en el objeto suelto ni en la mano
+		end
+	end
 	for _, p in model:GetDescendants() do
 		if p:IsA("BasePart") then
 			p.Anchored = false
@@ -112,6 +118,17 @@ function Pickups.SpawnItem(id: string, position: Vector3): Model?
 		end
 		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 		if not humanoid or humanoid.Health <= 0 or player:GetAttribute("InRun") ~= true then
+			return
+		end
+		-- Munición: no ocupa ranura, va a la reserva del arma.
+		if d.Category == "Ammo" then
+			local added = Weapons.AddReserve(player, d.Weapon, d.Amount)
+			if added > 0 then
+				model:Destroy()
+				notice(player, string.format("+%d balas", added))
+			else
+				notice(player, "Munición al máximo")
+			end
 			return
 		end
 		-- Con su categoría llena, se cambia por el que se lleva (que cae donde estaba este).

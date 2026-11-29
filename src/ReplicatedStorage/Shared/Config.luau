@@ -303,7 +303,17 @@ local Inventory = table.freeze({
 	UseCooldown = 0.4,
 	DropDistance = 3, -- studs delante del jugador
 	PickupDistance = 8, -- ProximityPrompt de los objetos en el suelo
+	StartItems = { "Pistola" }, -- se reparten al empezar la partida (cada uno en su ranura)
 	Items = table.freeze({
+		Pistola = table.freeze({
+			Name = "Pistola", Code = "PIS", Category = "Secondary", Model = "Pistola_LowPoly", Weapon = "Pistola", Droppable = false,
+			Color = Color3.fromRGB(60, 60, 64),
+		}),
+		-- Munición: no ocupa ranura; al recogerla o comprarla va a la reserva del arma (WeaponService).
+		Municion = table.freeze({
+			Name = "Munición de pistola", Code = "MUN", Category = "Ammo", Weapon = "Pistola", Amount = 24, Price = 30,
+			Color = Color3.fromRGB(200, 170, 90),
+		}),
 		Botiquin = table.freeze({
 			Name = "Botiquín", Code = "MED", Category = "Health", Price = 80, Color = Color3.fromRGB(220, 60, 50),
 			HealFraction = 0.6, UseSeconds = 3, NoiseRadius = 25, -- 3 s de aplicación con ruido leve
@@ -338,8 +348,8 @@ local LampBattery = table.freeze({
 local Loot = table.freeze({
 	CoinsPerKill = 12, -- monedas que suelta un zombi básico (GDD §3, valor inicial)
 	CoinRadius = 4.5, -- distancia de recogida automática
-	SupplyCount = 4,
-	SupplyPool = { "Bateria", "Bateria", "Vendaje", "Botiquin" },
+	SupplyCount = 5,
+	SupplyPool = { "Bateria", "Municion", "Municion", "Vendaje", "Botiquin" },
 	SafeSupplyPool = { "Vendaje", "Botiquin", "Senuelo" }, -- una caja fuerte da monedas y uno de estos
 })
 
@@ -371,6 +381,44 @@ local Waves = table.freeze({
 		ContactTime = 0.28, -- s desde el inicio del clip Attack hasta el impacto (marcador Contact)
 		RepathEvery = 0.8,
 		CorpseSeconds = 4, -- el cuerpo se deshace y desaparece
+	}),
+})
+
+-- Armas (WeaponService + WeaponClient; GDD §3 «Combate armado», T14). El cliente apunta con la cámara y dispara; el servidor
+-- valida cadencia, munición y distancia y hace su propio rayo desde la cabeza para el daño (Enemies.Damage). Valores de prueba.
+local Weapons = table.freeze({
+	Pistola = table.freeze({
+		Model = "Pistola_LowPoly", -- ServerStorage.GameAssets.Weapons (con ClipsEditables: Idle, Fire, Reload)
+		Damage = 20, -- el zombi básico tiene 60: 3 al cuerpo
+		HeadMultiplier = 2, -- 2 a la cabeza
+		FireInterval = 0.2, -- s entre disparos (semiautomática: un clic, un disparo)
+		MagSize = 12,
+		ReserveStart = 48,
+		ReserveMax = 120,
+		ReloadSeconds = 1.5, -- dura lo que el clip Reload
+		Range = 300,
+		NoiseRadius = 80,
+		-- Vista en primera persona (offset desde la cámara, studs) y retroceso.
+		HipOffset = Vector3.new(0.58, -0.6, -1.45),
+		AimOffset = Vector3.new(0, 0, -1.2), -- con el botón derecho: centrada (la altura sale del marcador Aim)
+		Scale = 0.55, -- la plantilla mide 2,2 studs; en la vista se reduce
+		RecoilKick = 0.09, -- studs hacia atrás por disparo
+		RecoilPitch = 4, -- grados hacia arriba por disparo
+		Sounds = table.freeze({
+			Fire = "rbxassetid://118929150684929", -- Shapeforms «Pistol Fire Longer Tail»
+			Empty = "rbxassetid://93457860586891", -- «Empty Clip Burst»
+			MagIn = "rbxassetid://71274913532421", -- «Insert Clip»
+			Slide = "rbxassetid://136377311832323", -- «Mechanical»
+			HitMarker = "rbxassetid://118149081773716", -- «Hit Marker»
+		}),
+	}),
+	AmmoIcon = "rbxassetid://95794518362848", -- bala blanca (bullet.png, generada con IA por el usuario)
+	-- Brazos de la vista en primera persona (bloques): manga oscura de operario y guante.
+	Arms = table.freeze({
+		Sleeve = Color3.fromRGB(52, 56, 62),
+		Glove = Color3.fromRGB(32, 30, 28),
+		HandSize = Vector3.new(0.22, 0.26, 0.3),
+		ForeSize = Vector3.new(0.26, 0.26, 1.6),
 	}),
 })
 
@@ -651,6 +699,7 @@ return table.freeze({
 	CameraFx = CameraFx,
 	SafeZone = SafeZone,
 	Waves = Waves,
+	Weapons = Weapons,
 	FirstPerson = FirstPerson,
 	Avatar = Avatar,
 	Movement = Movement,
