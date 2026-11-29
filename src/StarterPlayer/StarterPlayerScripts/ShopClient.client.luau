@@ -162,9 +162,16 @@ local selected: string? = nil
 local busy = false
 local status = { text = "", bad = false }
 
+-- Ficha visual: TiendaParada.Catalog (Configuration por id) y, si no la hay, los campos del objeto (Description, IconKey de la
+-- armería) en Config.Inventory.Items.
 local function metaAttr(id: string, key: string): any
 	local m = catalogMeta:FindFirstChild(id)
-	return m and m:GetAttribute(key)
+	local v = m and m:GetAttribute(key)
+	if v == nil then
+		local def = Items[id]
+		v = def and def[key]
+	end
+	return v
 end
 
 local function tabOf(item: Types.ShopItem): string

@@ -981,6 +981,23 @@ local Audio = table.freeze({
 	ElevatorRollOff = 160, -- studs: los efectos del ascensor se oyen dentro y cerca, no en todo el mapa
 })
 
+-- Armería de la Parada (Codex, Shared.Arsenal): 30 armas de fuego más en Config.Weapons y en el inventario (se compran en la tienda).
+do
+	local Arsenal = require(script.Parent:WaitForChild("Arsenal")) :: any
+	local w = table.clone(Weapons) :: any
+	for id, def in Arsenal.Weapons do
+		w[id] = def
+	end
+	Weapons = table.freeze(w)
+	local inv = table.clone(Inventory) :: any
+	local items = table.clone(inv.Items)
+	for id, def in Arsenal.Items do
+		items[id] = def
+	end
+	inv.Items = table.freeze(items)
+	Inventory = table.freeze(inv)
+end
+
 return table.freeze({
 	Sprint = Sprint,
 	ElevatorMarker = ElevatorMarker,

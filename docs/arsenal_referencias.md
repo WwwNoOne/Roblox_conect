@@ -46,3 +46,25 @@ El banco contiene 150 plantillas de `Sound` con 22 recursos de audio. Reutiliza 
 ## Verificación
 
 En Studio se abrieron los siete .rbxmx y se muestrearon los 121 clips con `KeyframeClips`. Se comprobaron el pivote y escalado de cada modelo, las uniones, la dirección de la mira, el orden de los marcadores y la carga de audio de los 22 IDs. La instalación de modelos en el lugar, su alta en inventario y las compras quedan pendientes de la integración Luau.
+
+## Integración en el juego (29/11, Claude)
+
+- **Modelos:** los siete paquetes están en `ServerStorage.GameAssets.Weapons.Armas_<Familia>` y el banco de sonidos en `Workspace.sonidos.Armas.Arsenal_Referencias`. Son cambios del lugar: hay que guardarlo.
+  - Rojo pierde el `PrimaryPart`; se repuso a mano con `ViewmodelRoot`.
+  - Los paquetes se importaron de uno en uno, porque al importarlos juntos Rojo rompía las referencias de las uniones.
+- **Datos:** el módulo `Shared/Arsenal.luau` guarda la base de cada familia y lo que cambia cada arma: daño, cadencia, cargador, reserva, dispersión, ruido, precio, código del HUD y descripción.
+  - `Config` suma las 30 armas a `Config.Weapons` y a `Config.Inventory.Items`.
+  - La vista (`Scale`, `HipOffset`, `AimOffset`) y `ReloadSeconds` salen de los atributos de la plantilla.
+- **Mecánicas especiales:**
+  - Benelli M4: recarga cartucho a cartucho.
+  - NTW-20: usa el clip `Cycle`.
+  - AA-12: escopeta automática.
+  - MP5 SD5: ruido 35, silenciado.
+- **Tienda:** las 30 armas aparecen en la pestaña Armas con su precio. Como no tienen ficha en `TiendaParada.Catalog`, la tienda toma la descripción y el icono de la familia de `Config.Inventory.Items`.
+- **Comprobado en Play con 1 jugador:**
+  - Vista en primera persona del AK-47 y del NTW-20.
+  - Daño por disparo: AK-47 38, 1911 42, Benelli 8 × 20, Gyrojet 48 y NTW-20 260.
+  - Recarga por cartucho de la Benelli, cargadores y HUD.
+- **Pendiente:**
+  - Revisar el encuadre de cada arma una por una; se usan los valores base de cada familia.
+  - Ajustar el balance jugando.
