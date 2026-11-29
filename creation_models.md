@@ -86,13 +86,19 @@ Los scripts buscan por **nombre exacto** (sensible a mayúsculas) con `FindFirst
 Opcional: `Bounds`. El ascensor debe quedar oculto en un nicho/cuarto de acople; `Gate.ExitPoint` da al área explorable.
 
 ### Enemigos del próximo prototipo
-La [guía de estilo de enemigos](docs/enemy_style_guide.md) fija las proporciones, el rig, los biseles y el presupuesto de cada arquetipo. Las funciones de combate, la aparición en oleadas y el contrato de integración quedan **[POR DEFINIR]**.
+La [guía de estilo de enemigos](docs/enemy_style_guide.md) fija las proporciones, el rig, los biseles y el presupuesto de cada arquetipo. El prototipo de oleadas usa el zombi clásico.
 
 | Modelo | Arquetipo y nivel | Triángulos | Archivos |
 | :-- | :-- | --: | :-- |
 | `Zombie_Clasico` | Horda básica, nivel 1. Piel verde, ropa café y brazos al frente en reposo | 1.012 | [Rig en Roblox](assets_build/exports/zombies/Zombie_Clasico.rbxmx) · [GLB](assets_build/exports/zombies/Zombie_Clasico.glb) · [Vista en Studio](assets_build/exports/zombies/Vista_Zombie_Clasico.jpg) |
 
 El modelo tiene seis mallas corporales y seis `Motor6D` con los pivotes del Dummy R6. La cara y la costura de la cintura son cinco detalles soldados, con colisión, consultas y toque desactivados. `HumanoidRootPart` es la `PrimaryPart`, con pivote en el suelo y frente hacia −Z. La carpeta `ClipsEditables` contiene `Idle`, `Walk`, `Run` y `Attack`, con el marcador `Contact` a 0,28 s. La plantilla de arte está en `ServerStorage.GameAssets.Creatures.Zombie_Clasico`. La integración de juego tendrá que definir las hitboxes y los disparadores de animación.
+
+#### Bestiario de cinco pisos
+
+Se entregaron 15 plantillas animadas con sonidos del Creator Store. El [bestiario](docs/bestiario.md)
+reúne los identificadores de importación, las vistas y los marcadores de las nueve habilidades.
+La configuración de oleadas y la lógica de combate quedan pendientes de integración.
 
 #### Bocetos previos de fábrica
 

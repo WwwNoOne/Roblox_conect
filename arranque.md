@@ -134,3 +134,11 @@ Al clonar el GUI a `PlayerGui`, asignar `Overlay.Scene.CurrentCamera` a `Overlay
 En `Overlay.Status`, cambiar `Track.Fill.Size.X.Scale` y el texto de `Percent` a partir del progreso real disponible. En el viaje se usa el tiempo transcurrido y se reserva 100 % para `End`. En la carga inicial, usar los hitos del cargador existente y conservar su salida por tiempo máximo. Al llegar a la tienda, cambiar `Title.Text` a «EN LA PARADA». Al cerrar, deshabilitar o destruir el clon, incluidas las salidas por cancelación.
 
 **Verificación del asset.** Lune volvió a importar las dos interfaces, comprobó las uniones de los rigs, las poses de descenso y de apertura, y el estado inicial de las barras. Se revisaron previsualizaciones de ambos clips. Queda pendiente probar las plantillas integradas en Play.
+
+## Bestiario de cinco pisos (2026-11-29)
+
+- [x] Entrega de arte en `assets_build/exports/enemies/`. Incluye 15 modelos, 69 clips editables
+  y 39 sonidos 3D. Studio deserializó todos los modelos, leyó sus clips con `KeyframeClips`
+  y verificó que cargaran los sonidos. Ver [bestiario e integración](docs/bestiario.md).
+- [ ] Integrar modelos en `ServerStorage.GameAssets.Creatures`, asignar los grupos de oleadas
+  y conectar los marcadores de sonido y habilidad en una prueba de combate cooperativa.
