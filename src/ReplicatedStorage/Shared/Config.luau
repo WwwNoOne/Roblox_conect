@@ -207,7 +207,8 @@ local Objectives = table.freeze({
 		HoldSeconds = 0.3,
 		-- Variantes de reparación (GDD §3): se reparten al azar entre los generadores del piso sin repetir mientras queden. El
 		-- progreso de cada generador se conserva si se interrumpe la reparación. Reparto provisional (el GDD lo deja por definir).
-		Variants = { "Calibration", "Wires", "Lever" },
+		-- Decisión 29/11 (usuario): solo cables y calibración (barra en la franja); la palanca queda retirada.
+		Variants = { "Calibration", "Wires" },
 		-- Cables: conectar cada cable con la terminal de su color (orden de las terminales al azar). Error = chispazo y ruido.
 		Wires = table.freeze({ Count = 4, WrongLockout = 1.0 }),
 		-- Palanca: mantener para empujarla y restablecer el circuito. Cada RedEvery s hay una sobrecarga (aviso ámbar WarnSeconds antes,
@@ -395,7 +396,7 @@ local Loot = table.freeze({
 -- marcadores CreatureSpawn/PatrolN del mapa lejos de los jugadores y fuera de su vista. Valores de prueba.
 -- Estadísticas base del enemigo de referencia (el zombi). Cada tipo de Waves.Enemies parte de aquí y cambia lo suyo.
 local ZombieBase = {
-	Template = "Zombie_Clasico", -- ServerStorage.GameAssets.Creatures
+	Template = "Pinza_Ferro", -- respaldo si un mapa no tiene grupo (el zombi prototipo se retiró el 29/11)
 	Health = 100, -- enemigo básico de referencia (docs/sistema_armas.md §6)
 	WalkSpeed = 9, -- sin ver a nadie
 	ChaseSpeed = 15, -- persiguiendo (el jugador anda a ~16 y corre más: hay que moverse)
@@ -440,7 +441,6 @@ local Waves = table.freeze({
 	-- Ranged: dentro de su franja y viendo al objetivo se queda quieto apuntando en vez de acercarse.
 	-- Stalker: con alguien mirándole (Angle grados, con línea de visión) va a ×WatchedFactor de velocidad.
 	Enemies = table.freeze({
-		Zombie_Clasico = enemy({ Role = "Horda" }),
 		-- 1 · Fábrica
 		Pinza_Ferro = enemy({ Role = "Duelista", Health = 130, WalkSpeed = 9, ChaseSpeed = 15, Damage = 18 }),
 		Vigia_Baliza = enemy({
@@ -494,7 +494,7 @@ local Waves = table.freeze({
 	}),
 	-- Qué sale en cada mapa: Weight (probabilidad relativa), MinWave (desde qué oleada), MaxAlive (vivos a la vez de ese tipo).
 	Pools = table.freeze({
-		Level_1 = { { Type = "Zombie_Clasico", Weight = 3 }, { Type = "Pinza_Ferro", Weight = 4 }, { Type = "Vigia_Baliza", Weight = 1.5, MinWave = 2, MaxAlive = 2 }, { Type = "Bastion_Alarma", Weight = 1, MinWave = 3, MaxAlive = 1 } },
+		Level_1 = { { Type = "Pinza_Ferro", Weight = 7 }, { Type = "Vigia_Baliza", Weight = 1.5, MinWave = 2, MaxAlive = 2 }, { Type = "Bastion_Alarma", Weight = 1, MinWave = 3, MaxAlive = 1 } },
 		Level_2 = { { Type = "Paciente_Vendado", Weight = 6 }, { Type = "Celador_Valvula", Weight = 1.5, MinWave = 2, MaxAlive = 2 }, { Type = "Bomba_Suero", Weight = 1.5, MaxAlive = 2 } },
 		Level_3 = { { Type = "Titere_Tiza", Weight = 5 }, { Type = "Garabato", Weight = 2.5 }, { Type = "Timbre_Averiado", Weight = 1.5, MinWave = 2, MaxAlive = 2 } },
 		Level_4 = { { Type = "Topiario_Rosado", Weight = 5, MaxAlive = 5 }, { Type = "Retrato_Hueco", Weight = 2, MaxAlive = 2 }, { Type = "Custodio_Brasas", Weight = 1, MinWave = 2, MaxAlive = 1 } },
