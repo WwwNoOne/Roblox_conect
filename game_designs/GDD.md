@@ -162,7 +162,7 @@ El prototipo usará modelos propios para las armas. La primera es `Pistola_LowPo
 
 ### Oleadas y dificultad
 
-* **Primer prototipo:** oleadas solo con `Zombie_Clasico` (básico / corredor), con número, intervalo y límite de activos en `Config`. Las variantes y roles especiales llegan después.
+* **Primer prototipo:** oleadas solo con `Zombie_Clasico` (básico / corredor), con número, intervalo y límite de activos en `Config`. Las variantes y roles especiales llegan después. Implementado de forma provisional (2026-11-28, [oleadas.md](../docs/oleadas.md)).
 * Empezar con oleadas simples configurables. Alternar combinaciones de enemigos básicos y especiales con ventanas breves de menor presión. Escalar la dificultad por profundidad y tamaño del equipo.
 * Aprovechar los puntos de aparición variables y las rutas alternativas de los mapas fijos. Evitar apariciones repentinas delante del jugador y limitar los enemigos activos para impedir acumulaciones. La navegación trata las puertas cerradas como obstáculos y mantiene abiertas las rutas de vuelta al Ascensor.
 * El Ascensor es zona segura. Los enemigos no detectan ni atacan a jugadores dentro de la cabina. Si todo el equipo está dentro, los enemigos se alejan del acceso.

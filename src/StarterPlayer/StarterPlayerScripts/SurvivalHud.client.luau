@@ -144,7 +144,7 @@ local function makeSlot(i: number): Slot
 end
 
 -- ===== Energía (generadores del nivel; hasta completarla el ascensor no baja) =====
-local powerPanel = panel({ Name = "Energia", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -28, 0, 64), Size = UDim2.fromOffset(270, 96), Visible = false }, gui)
+local powerPanel = panel({ Name = "Energia", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -28, 0, 64), Size = UDim2.fromOffset(270, 112), Visible = false }, gui)
 scaleOf(powerPanel)
 local powerTitle = text({ Text = "ENERGÍA", TextSize = 12, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 8), Size = UDim2.fromOffset(150, 14) }, powerPanel)
 local powerValue = text({ Text = "", TextSize = 13, FontFace = MONO_BOLD, TextXAlignment = Enum.TextXAlignment.Right, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 7), Size = UDim2.fromOffset(110, 16) }, powerPanel)
@@ -155,6 +155,8 @@ local powerCells: { Frame } = {}
 local extraLabel = text({ Text = "", TextSize = 11, TextColor3 = PAPER, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 42), Size = UDim2.fromOffset(246, 14), RichText = true }, powerPanel)
 local cabinLabel = text({ Text = "", TextSize = 11, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 58), Size = UDim2.fromOffset(246, 14), RichText = true }, powerPanel)
 local moneyLabel = text({ Text = "", TextSize = 11, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 74), Size = UDim2.fromOffset(246, 14) }, powerPanel)
+-- Oleadas (WaveService: atributos WaveNumber, WaveLeft, WaveCalmUntil de Workspace).
+local waveLabel = text({ Text = "", TextSize = 11, FontFace = MONO_BOLD, TextColor3 = AMBER, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 90), Size = UDim2.fromOffset(246, 14) }, powerPanel)
 
 -- ===== Viñeta y color de pantalla =====
 local function edge(anchor: Vector2, pos: UDim2, size: UDim2, rotation: number): Frame
@@ -402,6 +404,17 @@ RunService.RenderStepped:Connect(function(dt)
 	local needed = q and q.powerNeeded or 0
 	powerPanel.Visible = inRun and q ~= nil and q.runState == "Level" and needed > 0
 	moneyLabel.Text = if q and q.money then string.format("FONDO COMÚN $%d", q.money) else ""
+	local waveN, waveLeft, calmUntil = workspace:GetAttribute("WaveNumber"), workspace:GetAttribute("WaveLeft"), workspace:GetAttribute("WaveCalmUntil")
+	local calm = if type(calmUntil) == "number" then calmUntil - workspace:GetServerTimeNow() else 0
+	if calm > 0 then
+		waveLabel.Text = string.format("%s EN %d s", if type(waveN) == "number" then "OLEADA " .. (waveN + 1) else "PRIMERA OLEADA", math.ceil(calm))
+		waveLabel.TextColor3 = DIM
+	elseif type(waveN) == "number" then
+		waveLabel.Text = string.format("OLEADA %d · QUEDAN %d", waveN, if type(waveLeft) == "number" then waveLeft else 0)
+		waveLabel.TextColor3 = RED
+	else
+		waveLabel.Text = ""
+	end
 	if q and needed > 0 then
 		local doneP = q.powerDone or 0
 		local ok = doneP >= needed

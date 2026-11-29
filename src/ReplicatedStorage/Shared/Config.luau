@@ -343,6 +343,37 @@ local Loot = table.freeze({
 	SafeSupplyPool = { "Vendaje", "Botiquin", "Senuelo" }, -- una caja fuerte da monedas y uno de estos
 })
 
+-- Oleadas (WaveService + Enemies + EnemyAnimator; GDD §3 «Oleadas y dificultad», T13). Primer prototipo: solo el zombi básico
+-- Zombie_Clasico. Las oleadas empiezan poco después de llegar al piso y alternan presión con ventanas de respiro. Aparecen en los
+-- marcadores CreatureSpawn/PatrolN del mapa lejos de los jugadores y fuera de su vista. Valores de prueba.
+local Waves = table.freeze({
+	Enabled = true,
+	FirstDelay = 12, -- s desde que empieza el nivel hasta la primera oleada
+	Calm = 25, -- s de respiro entre el final de una oleada y la siguiente
+	MaxWaveSeconds = 120, -- una oleada que no se termina pasa a la siguiente igualmente
+	BaseCount = 5, -- zombis de la primera oleada (1 jugador, primer nivel)
+	PerWave = 2, -- + por cada oleada del mismo piso
+	PerExtraPlayer = 3, -- + por cada jugador más
+	PerLevel = 2, -- + por cada nivel de profundidad
+	MaxActive = 12, -- zombis vivos a la vez como máximo (rendimiento en móvil)
+	SpawnEvery = 0.7, -- s entre apariciones dentro de una oleada
+	MinSpawnDistance = 45, -- lejos de todos los jugadores…
+	MaxSpawnDistance = 160, -- …pero no al otro lado del mapa
+	Zombie = table.freeze({
+		Template = "Zombie_Clasico", -- ServerStorage.GameAssets.Creatures
+		Health = 60,
+		WalkSpeed = 9, -- sin ver a nadie
+		ChaseSpeed = 15, -- persiguiendo (el jugador anda a ~16 y corre más: hay que moverse)
+		Damage = 15,
+		AttackRange = 4.5, -- studs entre raíces para empezar el golpe
+		HitRange = 6, -- y para que el golpe conecte en el marcador Contact
+		AttackCooldown = 1.3,
+		ContactTime = 0.28, -- s desde el inicio del clip Attack hasta el impacto (marcador Contact)
+		RepathEvery = 0.8,
+		CorpseSeconds = 4, -- el cuerpo se deshace y desaparece
+	}),
+})
+
 -- Cabina del ascensor (CabinService + ControlStationClient; GDD §6). La batería alimenta la Estación de Control: radar, cámaras y
 -- soporte remoto. Cada generador reparado la llena y enciende las cámaras de su sector. Valores de prueba.
 local Cabin = table.freeze({
@@ -619,6 +650,7 @@ return table.freeze({
 	ElevatorMarker = ElevatorMarker,
 	CameraFx = CameraFx,
 	SafeZone = SafeZone,
+	Waves = Waves,
 	FirstPerson = FirstPerson,
 	Avatar = Avatar,
 	Movement = Movement,
