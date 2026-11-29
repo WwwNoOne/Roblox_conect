@@ -26,6 +26,8 @@ export type Run = {
 	partDone: number,
 	hackNeeded: number, -- terminales a hackear (etapas con Terminal)
 	hackDone: number,
+	bossNeeded: number, -- jefe del piso (Config.Run.Stages[i].Boss): 1 hasta que muere (BossService)
+	bossDone: number,
 	cabinBattery: number, -- % de la batería de la cabina (Estación de Control)
 	jammed: boolean, -- cortocircuito: puerta del ascensor trabada (etapas con ShortCircuit)
 	retained: { number }, -- UserIds que se quedaron fuera al bajar y esperan rescate en el siguiente piso
@@ -197,6 +199,8 @@ function Runs.Start(code: string, members: { number })
 		partDone = 0,
 		hackNeeded = 0,
 		hackDone = 0,
+		bossNeeded = 0,
+		bossDone = 0,
 		cabinBattery = Config.Cabin.BatteryStart,
 		jammed = false,
 		retained = {},
@@ -273,6 +277,7 @@ end
 -- ¿Están cumplidos todos los objetivos obligatorios del piso?
 function Runs.MandatoryDone(run: Run): boolean
 	return run.powerDone >= run.powerNeeded and run.partDone >= run.partNeeded and run.hackDone >= run.hackNeeded
+		and run.bossDone >= run.bossNeeded
 end
 
 -- Lo llama ObjectiveService/CabinService tras completar un objetivo: con todo cumplido empieza la alerta.
@@ -344,6 +349,8 @@ depart = function(run: Run)
 	run.partDone = 0
 	run.hackNeeded = 0
 	run.hackDone = 0
+	run.bossNeeded = 0
+	run.bossDone = 0
 	run.alert = false
 	run.jammed = false
 	workspace:SetAttribute("ElevatorJammed", nil)
@@ -506,7 +513,7 @@ function Runs.Step(dt: number)
 				run.zone += 1
 				moveElevatorTo(run, run.zone)
 				setState(run, if target.Kind == "Parada" then "Stopover" else "Level")
-				run.levelDeadline = if target.Kind == "Parada" then nil else os.clock() + Config.Run.LevelSeconds
+				run.levelDeadline = if target.Kind == "Parada" then nil else os.clock() + (target.LevelSeconds or Config.Run.LevelSeconds)
 				run.cabinBattery = Config.Cabin.BatteryStart
 			end
 		end

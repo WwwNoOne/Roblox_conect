@@ -15,6 +15,8 @@ export type HudPayload = {
 	partDone: number?,
 	hackNeeded: number?, -- terminal a hackear (0/1)
 	hackDone: number?,
+	bossNeeded: number?, -- jefe del piso a derrotar (0/1)
+	bossDone: number?,
 	cabinBattery: number?, -- % batería de la cabina
 	jammed: boolean?, -- cortocircuito: puerta trabada
 }

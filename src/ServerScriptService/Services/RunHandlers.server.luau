@@ -83,6 +83,26 @@ Runs.Ended:Connect(function(code: string, result: string, reason: string)
 			return
 		end
 		local ids = table.clone(ended.members)
+		-- Lobby en otra experiencia (Config.Run.LobbyPlaceId): se teletransporta a la tripulación. Sin PlaceId (hoy) el lobby es
+		-- este mismo lugar y Runs.Close los devuelve a la sala.
+		local lobbyPlace = Config.Run.LobbyPlaceId
+		if lobbyPlace then
+			local list: { Player } = {}
+			for _, userId in ids do
+				local p = Players:GetPlayerByUserId(userId)
+				if p then
+					table.insert(list, p)
+				end
+			end
+			if #list > 0 then
+				local ok, err = pcall(function()
+					game:GetService("TeleportService"):TeleportAsync(lobbyPlace, list)
+				end)
+				if not ok then
+					warn("[Run] no se pudo volver al lobby: " .. tostring(err))
+				end
+			end
+		end
 		Runs.Close(code)
 		Rooms.SetState(code, "Lobby")
 		for _, userId in ids do
@@ -133,6 +153,8 @@ while true do
 			payload.partDone = run.partDone
 			payload.hackNeeded = run.hackNeeded
 			payload.hackDone = run.hackDone
+			payload.bossNeeded = run.bossNeeded
+			payload.bossDone = run.bossDone
 			payload.cabinBattery = math.floor(run.cabinBattery + 0.5)
 			payload.jammed = run.jammed
 			local left = Runs.LevelTimeLeft(run)

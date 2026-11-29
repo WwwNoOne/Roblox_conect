@@ -172,10 +172,45 @@ function Enemies.Timing(name: string): Timing
 	return t
 end
 
--- Daño a un enemigo (armas, T14). Devuelve true si lo mató.
+-- Jefe (BossService): misma plantilla, pero la raíz va anclada (lo mueve el servidor por CFrame: un Humanoid de 24 studs no
+-- camina bien), las juntas no se rompen al morir (clip Defeat) y no se deshace solo. Las piezas del núcleo (HitZone WeakPoint)
+-- empiezan sin recibir disparos: BossService las abre durante el Pulso.
+function Enemies.SpawnBoss(name: string, pivot: CFrame, health: number): Model?
+	local t = template(name)
+	if not t then
+		return nil
+	end
+	local m = t:Clone()
+	local humanoid = m:FindFirstChildOfClass("Humanoid") :: Humanoid
+	humanoid.BreakJointsOnDeath = false
+	humanoid.MaxHealth = health
+	humanoid.Health = health
+	humanoid.WalkSpeed = 0
+	m:SetAttribute("Enemy", name)
+	m:SetAttribute("Boss", true)
+	m:SetAttribute("Anim", "Idle")
+	m:SetAttribute("AnimAt", workspace:GetServerTimeNow())
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.CanQuery = d ~= m.PrimaryPart and d.Transparency < 1 and d:GetAttribute("HitZone") ~= "WeakPoint"
+			d.CanCollide = false
+		end
+	end
+	local root = m.PrimaryPart :: BasePart
+	root.Anchored = true
+	root.CanCollide = false
+	m:PivotTo(pivot)
+	m.Parent = folder
+	humanoid.Died:Connect(function()
+		killed:Fire(m, nil)
+	end)
+	return m
+end
+
+-- Daño a un enemigo (armas, T14). Devuelve true si lo mató. Con el atributo Invulnerable (jefe dormido) no recibe daño.
 function Enemies.Damage(model: Model, amount: number, attacker: Player?): boolean
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
-	if not humanoid or humanoid.Health <= 0 or model.Parent ~= folder then
+	if not humanoid or humanoid.Health <= 0 or model.Parent ~= folder or model:GetAttribute("Invulnerable") == true then
 		return false
 	end
 	if attacker then

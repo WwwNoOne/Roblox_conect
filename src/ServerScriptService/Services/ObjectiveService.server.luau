@@ -949,6 +949,12 @@ local function spawnObjectives(run: Runs.Run)
 	local byPlayers = G.NeededByPlayers
 	local needed = math.min(#machines, byPlayers[math.clamp(players, 1, #byPlayers)])
 	local count = math.min(#machines, needed + G.Spare)
+	-- Etapa con número fijo de generadores (último piso: Stages[].Generators): aparecen todos y hacen falta todos.
+	local fixed = ((Config.Run.Stages :: any)[run.zone] or {}).Generators
+	if type(fixed) == "number" then
+		needed = math.min(#machines, fixed)
+		count = needed
+	end
 	local variants = table.clone(G.Variants)
 	shuffle(variants)
 	for i = 1, count do

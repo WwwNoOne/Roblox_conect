@@ -30,9 +30,7 @@ local Z = W.Zombie
 local Defs = W.Enemies :: any
 local rng = Random.new()
 
-local fxFolder = Instance.new("Folder")
-fxFolder.Name = "EnemyFx"
-fxFolder.Parent = workspace
+local fxFolder = require(script.Parent:WaitForChild("EnemyFx")).Folder -- avisos en el suelo (compartido con BossService)
 
 -- ===== Estado del nivel =====
 local activeRun: string? = nil
@@ -612,7 +610,9 @@ end
 local function waveSize(run: Runs.Run, wave: number): number
 	local players = #targets(run)
 	local base = W.BaseCount + (wave - 1) * W.PerWave + math.max(players - 1, 0) * W.PerExtraPlayer + (depthOf(run) - 1) * W.PerLevel
-	return math.max(math.floor(base * (W.CountMultiplier or 1) + 0.5), 1)
+	local stage = (Config.Run.Stages :: any)[run.zone]
+	local scale = (W.CountMultiplier or 1) * (if stage and stage.WaveScale then stage.WaveScale else 1)
+	return math.max(math.floor(base * scale + 0.5), 1)
 end
 
 local forceNext = false

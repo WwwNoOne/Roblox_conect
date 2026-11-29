@@ -433,6 +433,9 @@ RunService.RenderStepped:Connect(function(dt)
 		if (q.hackNeeded or 0) > 0 then
 			table.insert(extras, mark((q.hackDone or 0) >= (q.hackNeeded or 0), "HACKEAR TERMINAL"))
 		end
+		if (q.bossNeeded or 0) > 0 then
+			table.insert(extras, mark((q.bossDone or 0) >= (q.bossNeeded or 0), "DERROTAR AL INVESTIGADOR"))
+		end
 		extraLabel.Text = table.concat(extras, "   ")
 		local battery = q.cabinBattery or 0
 		cabinLabel.Text = if q.jammed

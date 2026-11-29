@@ -24,6 +24,9 @@ local Upgrades = table.freeze({
 local Run = table.freeze({
 	StartMoney = 0,
 	EndScreenSeconds = 8, -- tiempo de la pantalla final antes de volver a la sala
+	-- Vuelta al lobby al terminar (RunHandlers). Hoy el lobby está en este mismo lugar (nil): se vuelve a la sala. Cuando el lobby sea
+	-- otra experiencia, poner aquí su PlaceId y los jugadores se teletransportan allí al terminar la partida.
+	LobbyPlaceId = nil :: number?,
 	TravelSeconds = 20, -- duración del viaje entre etapas
 	-- Temporizador de cada nivel (solo en Kind "Level"). Al llegar a 0 la partida se pierde (decisión 2026-11-28; el GDD aún
 	-- valora una salida de emergencia).
@@ -52,7 +55,13 @@ local Run = table.freeze({
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
 		table.freeze({ Kind = "Level", Map = "Level_4", Part = true, ShortCircuit = true }), -- Mansión
 		table.freeze({ Kind = "Parada", Map = "Parada" }),
-		table.freeze({ Kind = "Level", Map = "Level_5", Part = true, Terminal = true, ShortCircuit = true }), -- Centro comercial (final)
+		table.freeze({ Kind = "Level", Map = "Level_5", Part = true, Terminal = true, ShortCircuit = true }), -- Centro comercial
+		table.freeze({ Kind = "Parada", Map = "Parada" }),
+		-- Último piso (decisión 29/11): reparar 10 generadores, matar al jefe y subir al ascensor; al cerrarse la puerta se gana.
+		-- Generators fija cuántos hay y hacen falta todos; WaveScale reduce las oleadas (enemigos de los otros pisos, Waves.Pools).
+		table.freeze({
+			Kind = "Level", Map = "Level_6", Generators = 10, Boss = "Investigador_Corrupto", LevelSeconds = 900, WaveScale = 0.5,
+		}), -- Unidad de Contención (final)
 	}),
 })
 
@@ -83,6 +92,27 @@ local LevelAtmosphere = table.freeze({
 			Color = { 58, 54, 48 },
 			Decay = { 40, 36, 30 },
 			Tint = { 255, 240, 220 },
+			Contrast = 0.12,
+			Saturation = -0.1,
+			BloomIntensity = 0.6,
+			BloomSize = 30,
+			BloomThreshold = 1.4,
+		}),
+		Level_6 = table.freeze({ -- unidad de contención: penumbra fría y clínica
+			ClockTime = 0,
+			Brightness = 0,
+			Ambient = { 44, 41, 38 },
+			OutdoorAmbient = { 30, 30, 32 },
+			EnvironmentDiffuseScale = 0.15,
+			EnvironmentSpecularScale = 0.35,
+			ExposureCompensation = 0.1,
+			Density = 0.42,
+			Offset = 0.05,
+			Haze = 2.2,
+			Glare = 0,
+			Color = { 46, 52, 58 },
+			Decay = { 40, 36, 30 },
+			Tint = { 225, 240, 255 },
 			Contrast = 0.12,
 			Saturation = -0.1,
 			BloomIntensity = 0.6,
@@ -394,6 +424,27 @@ local Loot = table.freeze({
 -- Oleadas (WaveService + Enemies + EnemyAnimator; GDD §3 «Oleadas y dificultad», T13). Cada mapa tiene su grupo de enemigos
 -- (Waves.Pools, bestiario de Codex: docs/bestiario.md). Las oleadas empiezan poco después de llegar al piso y alternan presión con ventanas de respiro. Aparecen en los
 -- marcadores CreatureSpawn/PatrolN del mapa lejos de los jugadores y fuera de su vista. Valores de prueba.
+-- Jefes (BossService; docs/investigador_corrupto.md). El jefe espera en Marcadores.BossSpawnAnchor.BossSpawn y despierta (clip
+-- Intro, invulnerable mientras tanto) cuando alguien entra a AggroRadius del centro de la arena. Se mueve dentro de MoveRadius
+-- alrededor de su punto de aparición. Daño recibido: zonas de daño de WeaponService (garra y obturadores = Armor; el núcleo =
+-- WeakPoint, solo se puede tocar entre Reveal y Close del Pulso). Valores de prueba.
+local Bosses = table.freeze({
+	Investigador_Corrupto = table.freeze({
+		Name = "INVESTIGADOR CORRUPTO",
+		Health = 5000,
+		HealthPerExtraPlayer = 0.6, -- +60 % de vida por cada jugador más
+		WalkSpeed = 9,
+		TurnSpeed = 2.5, -- rad/s
+		MoveRadius = 18, -- BossArena.PivotRadius: la silueta no se sale del centro de la arena
+		AggroRadius = 60,
+		ThinkEvery = 0.2,
+		Sweep = table.freeze({ Clip = "Attack", Range = 22, Width = 30, Damage = 30, Push = 45, Cooldown = 2.5, Color = Color3.fromRGB(255, 120, 60) }),
+		Slam = table.freeze({ Clip = "Special", MaxRange = 30, Radius = 11, Damage = 45, Cooldown = 6, ClawOffset = Vector3.new(-7, 0, -9.6), Color = Color3.fromRGB(255, 60, 40) }),
+		-- Pulso: onda alrededor del jefe; la cobertura (parapetos) la para. Abre el núcleo: StaggerDamage en el núcleo lo aturde.
+		Pulse = table.freeze({ Clip = "Pulse", Radius = 45, Damage = 32, Cooldown = 11, StaggerDamage = 350, Color = Color3.fromRGB(255, 190, 80) }),
+	}),
+})
+
 -- Estadísticas base del enemigo de referencia (el zombi). Cada tipo de Waves.Enemies parte de aquí y cambia lo suyo.
 local ZombieBase = {
 	Template = "Pinza_Ferro", -- respaldo si un mapa no tiene grupo (el zombi prototipo se retiró el 29/11)
@@ -498,6 +549,13 @@ local Waves = table.freeze({
 		Level_2 = { { Type = "Paciente_Vendado", Weight = 6 }, { Type = "Celador_Valvula", Weight = 1.5, MinWave = 2, MaxAlive = 2 }, { Type = "Bomba_Suero", Weight = 1.5, MaxAlive = 2 } },
 		Level_3 = { { Type = "Titere_Tiza", Weight = 5 }, { Type = "Garabato", Weight = 2.5 }, { Type = "Timbre_Averiado", Weight = 1.5, MinWave = 2, MaxAlive = 2 } },
 		Level_4 = { { Type = "Topiario_Rosado", Weight = 5, MaxAlive = 5 }, { Type = "Retrato_Hueco", Weight = 2, MaxAlive = 2 }, { Type = "Custodio_Brasas", Weight = 1, MinWave = 2, MaxAlive = 1 } },
+		-- Último piso: un poco de todos los pisos anteriores (oleadas reducidas con Stages[].WaveScale).
+		Level_6 = {
+			{ Type = "Pinza_Ferro", Weight = 3 }, { Type = "Paciente_Vendado", Weight = 3 }, { Type = "Titere_Tiza", Weight = 3 },
+			{ Type = "Topiario_Rosado", Weight = 2 }, { Type = "Mascota_Promocional", Weight = 2 }, { Type = "Garabato", Weight = 1.5 },
+			{ Type = "Vigia_Baliza", Weight = 1, MaxAlive = 1 }, { Type = "Celador_Valvula", Weight = 1, MaxAlive = 1 },
+			{ Type = "Bomba_Suero", Weight = 1, MaxAlive = 1 }, { Type = "Maniqui_Escaparate", Weight = 1, MaxAlive = 1 },
+		},
 		Level_5 = { { Type = "Mascota_Promocional", Weight = 4 }, { Type = "Maniqui_Escaparate", Weight = 3 }, { Type = "Megafono_Liquidacion", Weight = 1, MinWave = 2, MaxAlive = 1 } },
 	}),
 })
@@ -967,6 +1025,7 @@ local Audio = table.freeze({
 			Level_3 = "Task Loop",
 			Level_4 = "Facility (Loop)",
 			Level_5 = "Liminal Space",
+			Level_6 = "Task Loop",
 		}),
 		Volume = 0.1,
 		FadeSeconds = 2.5, -- cruce entre pistas
@@ -1004,6 +1063,7 @@ return table.freeze({
 	CameraFx = CameraFx,
 	SafeZone = SafeZone,
 	Waves = Waves,
+	Bosses = Bosses,
 	Weapons = Weapons,
 	FirstPerson = FirstPerson,
 	Avatar = Avatar,

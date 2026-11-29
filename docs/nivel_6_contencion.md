@@ -50,3 +50,32 @@ Estos comandos regeneran el modelo y la planta desde la raíz del proyecto.
 python3 tools/levelgen/containment.py
 python3 tools/levelgen/containment_plan.py
 ```
+
+## Integración en el juego (29/11, Claude)
+
+- **Mapa:** está en `Workspace.Maps.Level_6`, desplazado (−1600, 50, 1755) para no solaparse con los demás. El jefe está en `ServerStorage.GameAssets.Creatures.Investigador_Corrupto`. Son cambios del lugar: hay que guardarlo.
+- **Etapa:** es la última de `Config.Run.Stages`, tras una Parada.
+  - Aparecen 10 generadores y hacen falta todos (`Generators = 10`).
+  - El tiempo del piso es de 15 min (`LevelSeconds = 900`).
+  - Las oleadas van a la mitad (`WaveScale = 0.5`) y mezclan enemigos de todos los pisos (`Waves.Pools.Level_6`).
+  - Para ganar hay que reparar los 10 generadores, derrotar al jefe y tirar de la palanca. Al cerrarse la puerta se gana.
+- **Jefe (`BossService`, `Config.Bosses`):**
+  - Duerme invulnerable hasta que alguien entra en la arena; entonces reproduce `Intro` y despierta.
+  - Se mueve por CFrame, con la raíz anclada, dentro de un radio de 18 studs.
+  - Barrido (`Attack`): franja de 30 de daño que empuja.
+  - Golpe de ruptura (`Special`): disco donde cae la garra, 45 de daño.
+  - Pulso (`Pulse`): onda de 45 studs con 32 de daño; los parapetos la paran. Entre `Reveal` y `Close` expone el núcleo (×2,5). Si el núcleo recibe 350 de daño en ese tiempo, el jefe se aturde.
+  - Al morir reproduce `Defeat` sin desarmarse.
+  - Tiene barra de vida (`BossHud`) y su objetivo en el panel de energía.
+  - Gancho de pruebas: `ServerStorage.AdminBoss:Invoke("Info" | "Damage", n | "Attack", tipo)`.
+- **Vuelta al lobby:** `Config.Run.LobbyPlaceId`. Hoy vale `nil` y se vuelve a la sala de este lugar. Cuando el lobby sea otra experiencia, se pone su PlaceId y `RunHandlers` teletransporta a la tripulación al terminar.
+- **Comprobado en Play con 1 jugador:**
+  - Llegada al piso con 10 generadores y el jefe dormido con 5000 de vida.
+  - El jefe despierta y lanza el Pulso (32 de daño); el núcleo se abre.
+  - Las armas le quitan vida.
+  - Derrota con las juntas intactas y la alerta al completar los objetivos.
+  - La palanca da victoria y a los 8 s se vuelve al lobby.
+- **Pendiente:**
+  - El mapa no tiene `TreasureSpawn`, así que no aparecen cajas de munición ni botiquines.
+  - Ajustar la vida y el daño del jefe jugando.
+  - Probar con 2 jugadores.
