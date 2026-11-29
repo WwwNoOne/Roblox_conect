@@ -611,7 +611,8 @@ end
 -- ===== Director =====
 local function waveSize(run: Runs.Run, wave: number): number
 	local players = #targets(run)
-	return W.BaseCount + (wave - 1) * W.PerWave + math.max(players - 1, 0) * W.PerExtraPlayer + (depthOf(run) - 1) * W.PerLevel
+	local base = W.BaseCount + (wave - 1) * W.PerWave + math.max(players - 1, 0) * W.PerExtraPlayer + (depthOf(run) - 1) * W.PerLevel
+	return math.max(math.floor(base * (W.CountMultiplier or 1) + 0.5), 1)
 end
 
 local forceNext = false
@@ -642,9 +643,6 @@ local function runDirector(code: string, mySession: number)
 		local started = os.clock()
 		local waveEnemies: { Model } = {}
 		waveList = waveEnemies
-		for _, p in targets(run) do
-			p.player:SetAttribute("HudNotice", string.format("OLEADA %d|%f", wave, os.clock()))
-		end
 		print(string.format("[Waves] oleada %d: %d enemigos (nivel %d)", wave, total, depthOf(run)))
 		local function remaining(): number
 			local alive = 0

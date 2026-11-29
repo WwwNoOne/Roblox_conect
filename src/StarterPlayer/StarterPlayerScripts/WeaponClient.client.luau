@@ -730,6 +730,10 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 	local cf = camCF
 		* CFrame.new(offset + Vector3.new(swayX * sway, swayY * sway - drawDrop, recoilBack))
 		* CFrame.Angles(math.rad(recoilPitch) + swayY * 0.6 * sway, swayX * 0.6 * sway, 0)
+	local hold = v.def.HoldAngles
+	if hold then -- la empuñadura está en el origen del modelo: girar aquí la deja en la mano
+		cf *= CFrame.Angles(math.rad(hold.X), math.rad(hold.Y), math.rad(hold.Z))
+	end
 	v.root.CFrame = cf
 
 	-- Brazos: mano derecha en la empuñadura, izquierda en el apoyo.

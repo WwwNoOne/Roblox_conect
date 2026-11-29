@@ -299,7 +299,7 @@ local Inventory = table.freeze({
 	UseCooldown = 0.4,
 	DropDistance = 3, -- studs delante del jugador
 	PickupDistance = 8, -- ProximityPrompt de los objetos en el suelo
-	StartItems = { "Pistola" }, -- se reparten al empezar la partida (cada uno en su ranura)
+	StartItems = { "Subfusil", "Bate", "Botiquin" }, -- decisión 29/11 (usuario): subfusil, bate y un botiquín (cada uno en su ranura)
 	Items = table.freeze({
 		Pistola = table.freeze({
 			Name = "Pistola", Code = "PIS", Category = "Secondary", Model = "Pistola_LowPoly", Weapon = "Pistola", Droppable = false,
@@ -355,7 +355,7 @@ local Inventory = table.freeze({
 			HealFraction = 0.6, UseSeconds = 3, NoiseRadius = 25, -- 3 s de aplicación con ruido leve
 		}),
 		Vendaje = table.freeze({
-			Name = "Vendaje", Code = "VND", Category = "Health", Price = 35, Color = Color3.fromRGB(235, 225, 200),
+			Name = "Vendaje", Code = "VND", Category = "Health", Color = Color3.fromRGB(235, 225, 200), -- retirado (29/11): sin precio ni botín
 			HealFraction = 0.25, UseSeconds = 1.2, NoiseRadius = 10, -- curación menor y rápida (valores de prueba)
 		}),
 		Bateria = table.freeze({ Name = "Batería de repuesto", Code = "BAT", Category = "Utility", Price = 40, Color = Color3.fromRGB(230, 200, 60) }),
@@ -385,8 +385,9 @@ local Loot = table.freeze({
 	CoinsPerKill = 12, -- monedas que suelta un zombi básico (GDD §3, valor inicial)
 	CoinRadius = 4.5, -- distancia de recogida automática
 	SupplyCount = 6,
-	SupplyPool = { "Bateria", "MunicionP", "MunicionP", "MunicionP", "MunicionM", "MunicionM", "MunicionG", "Vendaje", "Botiquin" },
-	SafeSupplyPool = { "Vendaje", "Botiquin", "Senuelo" }, -- una caja fuerte da monedas y uno de estos
+	-- Decisión 29/11 (usuario): la vida solo se recupera con el botiquín (sin regeneración ni vendajes).
+	SupplyPool = { "Bateria", "MunicionP", "MunicionP", "MunicionP", "MunicionM", "MunicionM", "MunicionG", "Botiquin" },
+	SafeSupplyPool = { "Botiquin", "Senuelo" }, -- una caja fuerte da monedas y uno de estos
 })
 
 -- Oleadas (WaveService + Enemies + EnemyAnimator; GDD §3 «Oleadas y dificultad», T13). Cada mapa tiene su grupo de enemigos
@@ -423,6 +424,7 @@ local Waves = table.freeze({
 	PerWave = 2, -- + por cada oleada del mismo piso
 	PerExtraPlayer = 3, -- + por cada jugador más
 	PerLevel = 2, -- + por cada nivel de profundidad
+	CountMultiplier = 1.2, -- decisión 29/11 (usuario): +20 % de enemigos por oleada
 	MaxActive = 12, -- zombis vivos a la vez como máximo (rendimiento en móvil)
 	SpawnEvery = 0.7, -- s entre apariciones dentro de una oleada
 	MinSpawnDistance = 45, -- lejos de todos los jugadores…
@@ -506,7 +508,8 @@ local Waves = table.freeze({
 -- ReloadSeconds (por cartucho si ReloadPerShell), Spread (grados de cono a la cadera; × AimSpread apuntando), Falloff (daño pleno
 -- hasta Start studs, baja hasta ×Min en End), Melee (sin munición: Range, Radius, MaxTargets, ContactTime = marcador Contact,
 -- Knockback = studs de empuje).
--- Vista: HipOffset/AimOffset desde la cámara, Scale del modelo, RecoilKick (studs) y RecoilPitch (grados).
+-- Vista: HipOffset/AimOffset desde la cámara, Scale del modelo, RecoilKick (studs) y RecoilPitch (grados); HoldAngles (grados X, Y, Z)
+-- gira el arma sobre la empuñadura (cuerpo a cuerpo: de horizontal a vertical).
 -- Valores de prueba.
 -- Sonidos de las armas: Sound de Workspace.sonidos.Armas/<arma> buscados por prefijo del nombre (Sfx; con varias variantes
 -- _1, _2... se elige una al azar). Disparos y recargas: «Snake's Authentic Gun Sounds» (F8 Studios, uso comercial libre); cuerpo
@@ -604,6 +607,7 @@ local Weapons = table.freeze({
 		AttackClip = "Slash",
 		NoiseRadius = 12,
 		HipOffset = Vector3.new(0.55, -0.6, -1.2),
+		HoldAngles = Vector3.new(75, 0, -12), -- grados sobre la empuñadura: el modelo viene tumbado hacia delante; así va vertical en la mano
 		Scale = 0.36,
 		RecoilKick = 0,
 		RecoilPitch = 0,
@@ -644,6 +648,7 @@ local Weapons = table.freeze({
 		AttackClip = "Swing",
 		NoiseRadius = 18,
 		HipOffset = Vector3.new(0.5, -0.62, -1.25),
+		HoldAngles = Vector3.new(75, 0, -12), -- grados sobre la empuñadura: el modelo viene tumbado hacia delante; así va vertical en la mano
 		Scale = 0.32,
 		RecoilKick = 0,
 		RecoilPitch = 0,
@@ -662,6 +667,7 @@ local Weapons = table.freeze({
 		AttackClip = "Slash",
 		NoiseRadius = 14,
 		HipOffset = Vector3.new(0.55, -0.6, -1.2),
+		HoldAngles = Vector3.new(75, 0, -12), -- grados sobre la empuñadura: el modelo viene tumbado hacia delante; así va vertical en la mano
 		Scale = 0.3,
 		RecoilKick = 0,
 		RecoilPitch = 0,

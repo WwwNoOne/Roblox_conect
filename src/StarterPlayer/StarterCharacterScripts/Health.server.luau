@@ -1,0 +1,3 @@
+--!strict
+-- Sustituye al script «Health» que Roblox añade a cada personaje (regenera la vida poco a poco). Decisión 29/11 (usuario): la vida
+-- solo se recupera con el botiquín (InventoryService), así que este script vacío anula la regeneración.

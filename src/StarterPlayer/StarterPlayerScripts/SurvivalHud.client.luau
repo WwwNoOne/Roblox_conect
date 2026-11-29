@@ -408,17 +408,7 @@ RunService.RenderStepped:Connect(function(dt)
 	local needed = q and q.powerNeeded or 0
 	powerPanel.Visible = inRun and q ~= nil and q.runState == "Level" and needed > 0
 	moneyLabel.Text = if q and q.money then string.format("FONDO COMÚN $%d", q.money) else ""
-	local waveN, waveLeft, calmUntil = workspace:GetAttribute("WaveNumber"), workspace:GetAttribute("WaveLeft"), workspace:GetAttribute("WaveCalmUntil")
-	local calm = if type(calmUntil) == "number" then calmUntil - workspace:GetServerTimeNow() else 0
-	if calm > 0 then
-		waveLabel.Text = string.format("%s EN %d s", if type(waveN) == "number" then "OLEADA " .. (waveN + 1) else "PRIMERA OLEADA", math.ceil(calm))
-		waveLabel.TextColor3 = DIM
-	elseif type(waveN) == "number" then
-		waveLabel.Text = string.format("OLEADA %d · QUEDAN %d", waveN, if type(waveLeft) == "number" then waveLeft else 0)
-		waveLabel.TextColor3 = RED
-	else
-		waveLabel.Text = ""
-	end
+	waveLabel.Text = "" -- decisión 29/11 (usuario): sin mensajes de oleadas en el HUD
 	if q and needed > 0 then
 		local doneP = q.powerDone or 0
 		local ok = doneP >= needed
