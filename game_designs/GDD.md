@@ -110,11 +110,25 @@ Cada nivel contiene `ElevatorDock`, `MachineSpawn`, marcadores de puzzles, `Crea
 * Descartada el 2026-11-28 con la dirección de combate y oleadas. Se retiran el medidor, el desgaste por oscuridad, las alucinaciones, la respiración ruidosa y las pastillas estabilizadoras. La tensión la sostienen las oleadas, la luz y el sonido.
 
 ### Inventario rápido
-De 3 a 4 espacios por jugador (**[POR DEFINIR]** capacidad base y si las armas usan espacios propios); acceso con `1`–`4`, soltar con `G` y equivalentes táctiles. La linterna no ocupa espacio (§3, Movimiento). Valores iniciales de balance:
+Inventario clásico de shooter cooperativo, **5 espacios fijos por categoría** (decisión 2026-11-28). Se seleccionan con `1`–`5` y se suelta con `G`, con equivalentes táctiles. La linterna no ocupa espacio (§3, Movimiento).
+
+| Tecla | Espacio | Contenido |
+| :-- | :-- | :-- |
+| `1` | Arma principal | Fusil, escopeta, subfusil… |
+| `2` | Secundaria | Pistola **o** arma cuerpo a cuerpo |
+| `3` | Salud | Botiquín o vendaje |
+| `4` | Utilidad | Granadas, señuelo, adrenalina, batería… |
+| `5` | Utilidad | Igual que el 4 |
+
+Recoger un objeto de una categoría ocupada lo cambia por el que se lleva, que cae al suelo. Las mejoras de un espacio adicional dejan de tener sentido. **[POR DEFINIR]** Arma inicial (pistola), si los objetos de utilidad se apilan y si las granadas son la primera utilidad nueva.
+
+Valores iniciales de balance:
 
 | Ítem | Efecto | Obtención |
 | :--- | :--- | :--- |
 | Botiquín | Recupera 60% de vida. Aplicación de 3 s con ruido leve. | Parada, cajas fuertes |
+| Vendaje | Curación menor y más rápida que el botiquín. **[POR DEFINIR]** valores. | Parada, cajas fuertes |
+| Granada | Utilidad arrojadiza con daño en área. **[POR DEFINIR]** daño, radio y precio. | Parada |
 | Batería de repuesto | Recarga la linterna o la Estación de Control. | Parada, estanterías |
 | Adrenalina | Recupera estamina al 100% y da 8 s de sprint sin consumo. | Parada, puzzles de interruptores |
 | Señuelo sonoro | Dispositivo arrojadizo. Emite ruido durante 10 s. Su efecto sobre el nuevo bestiario queda por probar. | Parada, cajas fuertes |
@@ -164,8 +178,8 @@ El prototipo usará modelos propios para las armas. La primera es `Pistola_LowPo
 * Reforzar el progreso de generadores y la evacuación con señales claras. La música dinámica y las alarmas pueden acompañar los cambios de intensidad. **[POR DEFINIR]** Si las bajas múltiples, las rachas o sus recompensas aportan valor sin saturar el HUD.
 
 ### Economía de partida y progreso permanente
-* **Monedas liminales:** las sueltan los enemigos al morir (decisión 2026-11-28; se retiran las monedas repartidas por el mapa). Recogida instantánea al pasar cerca. Se suman al fondo común temporal, sin ocupar inventario ni condicionar el descenso. Las cajas fuertes siguen dando recompensa. **[POR DEFINIR]** valor por tipo de enemigo y tiempo antes de que desaparezcan.
-* **Parada:** consumibles y mejoras temporales como mayor alcance de linterna, un espacio adicional o radar portátil. Los terminales de emergencia del mapa permiten gastar saldo en batería de cabina o una distracción remota. **[POR DEFINIR]** precios, recargas, autorización del gasto común y oferta de armas, munición y mejoras de combate.
+* **Monedas liminales:** las sueltan los enemigos al morir (decisión 2026-11-28; se retiran las monedas repartidas por el mapa). Recogida instantánea al pasar cerca. Se suman al fondo común temporal, sin ocupar inventario ni condicionar el descenso. Las cajas fuertes siguen dando recompensa. Valor inicial: **12 monedas** por zombi básico. **[POR DEFINIR]** valor del resto de tipos de enemigo y tiempo antes de que desaparezcan.
+* **Parada:** consumibles y mejoras temporales como mayor alcance de linterna o radar portátil. Los terminales de emergencia del mapa permiten gastar saldo en batería de cabina o una distracción remota. **[POR DEFINIR]** precios, recargas, autorización del gasto común y oferta de armas, munición y mejoras de combate.
 * **Archivos confidenciales:** cintas o disquetes opcionales en zonas peligrosas. Insertarlos en la consola del Ascensor concede moneda permanente y desbloquea historias de biomas o criaturas para consultar en el Lobby. **[POR DEFINIR]** si se pueden repetir recompensas y en qué momento se guardan.
 
 ## 4. Arquitectura de datos y eventos (Roblox)
