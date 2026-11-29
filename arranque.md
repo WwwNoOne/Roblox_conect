@@ -117,3 +117,20 @@ Se retiraron Agresivo, Acosador, Acechador, SujetoFeliz y Acosador del Tramo Fin
 - [x] Exportado [Parada.rbxmx](assets_build/exports/Parada.rbxmx). Importar el modelo `Parada` dentro de `Workspace.Maps` y guardar el place. Incluye `ElevatorDock` como pivote, `Platform`, `Bounds` y la vendedora R6 con las secuencias editables `Idle` y `Saludo` en `Vendedora.ClipsEditables`.
 - [x] Comprobado en Studio con una copia temporal de la cabina y la puerta abierta. 273 muestras verificaron suelo y altura libre entre la cabina y el mostrador. Studio aceptó ambas secuencias.
 - [ ] Integración Luau. Habilitar salir y volver a la cabina durante `Stopover`. Conectar `Parada.ShopStation.PromptAttachment` con la tienda existente y adaptar la validación de ubicación para que el equipo pueda comprar desde el mostrador. Configurar la reproducción de los clips de la vendedora.
+
+## Pantallas de carga del ascensor (29/11/2026)
+
+[Importar `Carga_Ascensor.rbxmx`](assets_build/exports/Carga_Ascensor.rbxmx) en Studio. Contiene dos `ScreenGui` desactivados, cada uno con un `ViewportFrame`, su cámara, un rig y un clip editable de 6 s. Los clips son de una sola reproducción y no requieren las mallas del ascensor de la partida.
+
+| Plantilla | Clip en `Overlay.Scene.World.Rig.ClipsEditables` | Uso |
+| --- | --- | --- |
+| `CargaAscensor` | `Descenso` | Carga inicial y viajes con destino a un nivel. La cabina baja mientras las vigas del hueco suben. |
+| `CargaAscensorTienda` | `DescensoYLlegada` | Viajes con destino a `Parada`. La cabina se alinea con el andén en 4,8 s y la persiana del mostrador termina de abrir en 6 s. |
+
+**Integración de Claude.** Usar `ReplicatedFirst/LoadingScreen.client.luau` para la entrada y `DescentFx.client.luau` para los viajes. El servidor envía hoy `Start` y `End` sin destino. Añadir al aviso el tipo de la etapa de destino (`Config.Run.Stages[run.zone + 1].Kind` al salir), para elegir la variante correcta desde el inicio. Reutilizar `Config.Run.TravelSeconds` para el avance del viaje y sincronizar la apertura final de la persiana con el `End` de la llegada a `Stopover`.
+
+Al clonar el GUI a `PlayerGui`, asignar `Overlay.Scene.CurrentCamera` a `Overlay.Scene.SceneCamera` e iniciar la pose de tiempo cero antes de habilitarlo. El clip puede escalarse al viaje con interpolación de sus poses por `Motor6D`, o publicarse como animación del rig y reproducirse con un `Animator` dentro del `WorldModel`. En la variante de tienda, distribuir los primeros 4,8 s del clip durante el viaje y reproducir los 1,2 s finales al llegar. Retener el último fotograma hasta el fundido del `Overlay`.
+
+En `Overlay.Status`, cambiar `Track.Fill.Size.X.Scale` y el texto de `Percent` a partir del progreso real disponible. En el viaje se usa el tiempo transcurrido y se reserva 100 % para `End`. En la carga inicial, usar los hitos del cargador existente y conservar su salida por tiempo máximo. Al llegar a la tienda, cambiar `Title.Text` a «EN LA PARADA». Al cerrar, deshabilitar o destruir el clon, incluidas las salidas por cancelación.
+
+**Verificación del asset.** Lune volvió a importar las dos interfaces, comprobó las uniones de los rigs, las poses de descenso y de apertura, y el estado inicial de las barras. Se revisaron previsualizaciones de ambos clips. Queda pendiente probar las plantillas integradas en Play.
