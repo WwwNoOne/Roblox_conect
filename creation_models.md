@@ -148,6 +148,10 @@ Las tres plantillas están en `ServerStorage.GameAssets.Weapons`. Usan `Viewmode
 
 El rifle tiene `SupportGripAttachment`, `Aim` y `Muzzle`, y sus clips incluyen `MuzzleFX`, `MagazineOut` y `MagazineIn`. Las armas cuerpo a cuerpo incluyen `Tip` y un marcador `Contact` en cada clip de ataque. El bate añade un marcador de apoyo para la mano. Queda pendiente conectar las tres plantillas al inventario, la tienda y el combate.
 
+### Suministros de munición
+
+`Municion_LowPoly` es una caja mediana de munición universal con 616 triángulos. La plantilla de Studio está en `ServerStorage.GameAssets.Items.Municion_LowPoly`. Su `PrimaryPart` se llama `Handle`, tiene el pivote centrado y mide aproximadamente 1 × 0,61 × 0,75 studs. Puede usarse para `MunicionM` al asignarla como modelo del suministro. [Modelo Roblox](assets_build/exports/supplies/Municion_LowPoly.rbxmx) · [GLB](assets_build/exports/supplies/Municion_LowPoly.glb).
+
 ### Máquinas y puzzles
 `machine_comm`: `Body`, `PromptAttachment`, `Screen`, `StatusLight`. `puzzle_door`: `Door`, `Frame`, `PromptAttachment`, `StatusLight`. `puzzle_chest`: `Handle`/`Lid`, `PromptAttachment`.
 
