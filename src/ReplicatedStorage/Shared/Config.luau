@@ -683,21 +683,23 @@ local Sfx = table.freeze({
 	ElevatorDefeat = "Alarma_perdieron", -- cualquier derrota
 	ElevatorArrive = "Cuando_llega_al_siguiente_nivel", -- el ascensor llega a un nivel o a la Parada
 	PanelClick = "Panel_Click", -- botón del panel del ascensor
-	-- Ambiente de las salas de la instalación; los usa FacilityAmbience.client.
-	FacilityAmbience = "Ambiente_Instalacion",
-	PipeGroan = "Tuberia_Gemido",
+	-- Monedas y acierto de disparo (sonidos del usuario, 28/11).
+	Coin = "coin2", -- recoger una moneda (LootService)
+	Hit = "bullet_hit", -- el disparo acierta a un enemigo (WeaponClient)
 })
 
--- Audio de partida: música por contexto (Workspace.sonidos.Musica_background, por nombre) y mezcla de los efectos del ascensor.
+-- Audio de partida: música por contexto (Sound de Workspace.sonidos, por nombre) y mezcla de los efectos del ascensor.
+-- Decisión 2026-11-28: los niveles usan la música nueva del usuario (sonidos/musica_niveles/Acid Factory); se retira la antigua
+-- «Horror Atmosphere» de los niveles (sigue en el lobby).
 local Audio = table.freeze({
 	Music = table.freeze({
 		Lobby = "Lobby", -- fuera de partida
 		Levels = table.freeze({
-			Level_1 = "Nivel(1)",
-			Level_2 = "Pendiente(2)",
-			Level_3 = "Nivel(1)",
-			Level_4 = "Nivel(2)",
-			Level_5 = "Pendiente(2)",
+			Level_1 = "Acid Factory",
+			Level_2 = "Acid Factory",
+			Level_3 = "Acid Factory",
+			Level_4 = "Acid Factory",
+			Level_5 = "Acid Factory",
 		}),
 		Volume = 0.22,
 		FadeSeconds = 2.5, -- cruce entre pistas; en la Parada y los viajes la música se desvanece

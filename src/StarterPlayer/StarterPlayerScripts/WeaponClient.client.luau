@@ -21,6 +21,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local KeyframeClips = require(Shared:WaitForChild("KeyframeClips"))
 local S = require(script.Parent:WaitForChild("HudStyle"))
+local Sfx = require(Shared:WaitForChild("Sfx"))
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local weaponFire = remotes:WaitForChild("WeaponFire") :: RemoteEvent
 local weaponReload = remotes:WaitForChild("WeaponReload") :: RemoteEvent
@@ -395,7 +396,10 @@ local function fire()
 		impactSpark(result.Position, result.Normal, enemy)
 		if enemy then
 			hitUntil = os.clock() + 0.12
-			playSound(v.def.Sounds.HitMarker, 0.7)
+			-- Sonido de acierto del usuario (Workspace.sonidos.bullet_hit, Config.Sfx.Hit); si falta, el de Shapeforms.
+			if not Sfx.Play(Config.Sfx.Hit, nil, 0.8) then
+				playSound(v.def.Sounds.HitMarker, 0.7)
+			end
 		end
 	end
 end

@@ -4,3 +4,5 @@ legacy/
 
 # Assets de terceros (licencia: no redistribuir). Se suben a Roblox; aquí solo en local.
 assets_build/_privado/
+
+tools/roblox-opencloud-mcp/__pycache__/

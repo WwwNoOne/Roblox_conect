@@ -10,6 +10,7 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 local Types = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Types"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
 local Pickups = require(script.Parent:WaitForChild("Pickups"))
+local Sfx = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Sfx"))
 
 local L = Config.Loot
 local rng = Random.new()
@@ -115,12 +116,15 @@ while true do
 					local amount = if type(value) == "number" then value else 0
 					Runs.AddMoney(run.code, amount)
 					r.player:SetAttribute("HudNotice", string.format("+$%d (fondo común)|%f", amount, os.clock()))
-					local s = pickupSound:Clone()
-					s.Parent = r.root
-					s:Play()
-					s.Ended:Connect(function()
-						s:Destroy()
-					end)
+					-- Sonido de moneda del usuario (Workspace.sonidos.coin2, Config.Sfx.Coin); si falta, el de recogida.
+					if not Sfx.Play(Config.Sfx.Coin, r.root, 0.8, 60) then
+						local s = pickupSound:Clone()
+						s.Parent = r.root
+						s:Play()
+						s.Ended:Connect(function()
+							s:Destroy()
+						end)
+					end
 					coin:Destroy()
 					break
 				end

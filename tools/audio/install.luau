@@ -37,7 +37,7 @@ for _,name in {'Lobby','Nivel(1)','Nivel(2)','Pendiente(2)'} do
 end
 local static=bank.Ambiente_Instalacion
 local eq=Instance.new('EqualizerSoundEffect');eq.LowGain=-16;eq.MidGain=-8;eq.HighGain=-18;eq.Parent=static
-local ids={'9112796599','9112810051','9125446564','9125446564','4860560167','9125446564'}
+local ids={'9112796599','9112810051','9125446564','9125446564','9125446564','9125446564'} -- 28/11: sin la estática de radio (4860560167), retirada a petición del usuario
 local emitters=0
 for i=1,6 do
  local map=workspace.Maps:FindFirstChild('Level_'..i)

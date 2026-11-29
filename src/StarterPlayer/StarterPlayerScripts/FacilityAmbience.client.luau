@@ -1,23 +1,15 @@
 --!strict
 -- Ambiente de la instalación abandonada (salas decoradas con el kit de ForgeGUI):
 --  * lámparas de jaula (etiqueta "LamparaInstalacion", atributo Parpadeo) que parpadean de vez en cuando;
---  * bucle de ambiente (Config.Sfx.FacilityAmbience) mientras el jugador está en una partida;
---  * gemidos de tubería (Config.Sfx.PipeGroan) cada cierto tiempo, en un punto cercano al jugador (sonido 3D).
--- Los sonidos se buscan por prefijo en Workspace.sonidos (Shared/Sfx); si no existen, no suena nada.
+-- (2026-11-28: se retiraron el bucle de estática «Ambiente_Instalacion» y los gemidos de tubería aleatorios, a petición del
+-- usuario; solo queda el parpadeo.)
 local CollectionService = game:GetService("CollectionService")
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local SoundService = game:GetService("SoundService")
-local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
-local Sfx = require(Shared:WaitForChild("Sfx"))
 
-local player = Players.LocalPlayer
-local AMBIENCE_VOLUME = 0.45
-local GROAN_MIN, GROAN_MAX = 18, 45 -- segundos entre gemidos de tubería
 
 -- ===== Lámparas que parpadean =====
 type Lamp = { light: PointLight, base: number, nextAt: number, offUntil: number }
@@ -59,65 +51,6 @@ RunService.Heartbeat:Connect(function()
 			l.nextAt = l.offUntil + 2 + math.random() * 7
 		else
 			l.light.Brightness = l.base * scaleOf(l.light)
-		end
-	end
-end)
-
--- ===== Bucle de ambiente =====
-local ambience: Sound? = nil
-local function ensureAmbience(): Sound?
-	if ambience and ambience.Parent then
-		return ambience
-	end
-	local template = Sfx.Find(Config.Sfx.FacilityAmbience)
-	if not template then
-		return nil
-	end
-	local s = template:Clone()
-	s.Looped = true
-	s.Volume = 0
-	s.Parent = SoundService
-	s:Play()
-	ambience = s
-	return s
-end
-
-local function inRun(): boolean
-	return player:GetAttribute("InRun") == true
-end
-
-task.spawn(function()
-	while true do
-		local want = if inRun() then AMBIENCE_VOLUME else 0
-		local s = if want > 0 then ensureAmbience() else ambience
-		if s then
-			TweenService:Create(s, TweenInfo.new(2), { Volume = want }):Play()
-		end
-		task.wait(1)
-	end
-end)
-
--- ===== Gemidos de tubería =====
-task.spawn(function()
-	while true do
-		task.wait(GROAN_MIN + math.random() * (GROAN_MAX - GROAN_MIN))
-		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-		if inRun() and root and root:IsA("BasePart") then
-			local angle = math.random() * math.pi * 2
-			local offset = Vector3.new(math.cos(angle), (math.random() - 0.5) * 0.6, math.sin(angle)) * (20 + math.random() * 25)
-			local spot = Instance.new("Part")
-			spot.Anchored = true
-			spot.CanCollide = false
-			spot.CanQuery = false
-			spot.CanTouch = false
-			spot.Transparency = 1
-			spot.Size = Vector3.one
-			spot.Position = root.Position + offset
-			spot.Parent = workspace
-			Sfx.Play(Config.Sfx.PipeGroan, spot, 0.8, 120)
-			task.delay(10, function()
-				spot:Destroy()
-			end)
 		end
 	end
 end)

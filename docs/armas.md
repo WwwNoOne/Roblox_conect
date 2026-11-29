@@ -28,3 +28,9 @@ Icono de bala: `bullet.png` invertido a blanco → 95794518362848. Los originale
 Pistola en la ranura 2 al empezar, vista y HUD (12/48), disparos con clic real (el cargador baja y los zombis pierden vida), recarga con R (9 → 12, reserva 48 → 45, «RECARGANDO…»), 3 zombis abatidos a tiros → fondo común $36, mira alineada al apuntar y pistola orientada hacia delante en la mano para los demás.
 
 Pendiente: probar con 2 clientes (sonido y fogonazo ajenos), ajustar sensación (retroceso, escala) en manos del usuario, sonidos de zombi.
+
+## Audio del usuario (2026-11-28)
+* Acierto: `Workspace.sonidos.bullet_hit` (`Config.Sfx.Hit`); si falta, el de Shapeforms.
+* Monedas: `Workspace.sonidos.coin2` (`Config.Sfx.Coin`, LootService).
+* Música de los cinco niveles: `Workspace.sonidos.musica_niveles.Acid Factory` (`Config.Audio.Music.Levels`). El lobby mantiene su pista.
+* Retirados: la música antigua de nivel (`Musica_background/Nivel(1)`, `Nivel(2)`, `Pendiente(2)`), el bucle de estática `Ambiente_Instalacion` y los gemidos de tubería aleatorios de `FacilityAmbience`, el latido `Heartbeat` de la cordura y los 4 `RoomTone` de estática de radio de Level_4 (también quitados de `tools/audio/install.luau`).
