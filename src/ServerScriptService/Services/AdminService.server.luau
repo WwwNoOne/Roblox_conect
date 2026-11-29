@@ -83,6 +83,7 @@ Players.PlayerRemoving:Connect(clear)
 --   "Zone", n             -> la próxima llegada será a la etapa n (deja el viaje a punto de terminar)
 --   "Depart"              -> baja ya (quien esté fuera queda retenido)
 --   "Battery", n          -> fija la batería de la cabina (%)
+--   "Lever", userId?      -> tira de la palanca como ese jugador (o el primero): mismas reglas que el prompt
 do
 	local Runs = require(script.Parent:WaitForChild("Runs"))
 	local hook = Instance.new("BindableFunction")
@@ -112,6 +113,12 @@ do
 			run.cabinBattery = arg
 		elseif action == "Depart" then
 			Runs.DebugDepart(run.code)
+		elseif action == "Lever" then
+			local id = arg or run.members[1]
+			local r = Runs.RequestDescend(id)
+			if not r.ok then
+				return "palanca: " .. tostring(r.err)
+			end
 		elseif action == "Zone" then
 			run.zone = arg - 1
 			run.travelT = 1e6

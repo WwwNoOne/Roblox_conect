@@ -15,7 +15,6 @@ Contrato entre el trabajo de mapas, ambientación y sonido (Codex) y el código 
 - Excepción: Codex puede ajustar **valores** (no estructura) en `src/ReplicatedStorage/Shared/Config.luau`:
   - `LevelAtmosphere.Profiles.Level_N` (ambiente de cada nivel);
   - `Audio.Music.Levels` y volúmenes de `Audio`;
-  - textos de `Hiding` (`PromptText`, `ObjectText`).
   
   Sin añadir ni quitar claves, sin cambiar `Run.Stages` (orden, nombres de mapa, cuotas) ni `LevelSeconds`.
 
@@ -50,11 +49,9 @@ Contrato entre el trabajo de mapas, ambientación y sonido (Codex) y el código 
 - La decoración puede ir con `CanQuery = false`. Suelos, muros y escaleras, no.
 - No dejar obstáculos a menos de 6 studs de la salida del ascensor (`SafeZone`): es la zona segura y tiene que ser transitable.
 
-### Escondites
+### Escondites (retirados el 29/11)
 
-- Un `BasePart` llamado `Escondite` dentro del mueble (taquilla, armario, arbusto): invisible (`Transparency = 1`), sin colisión ni `CanQuery`, del tamaño de un jugador (la taquilla usa 2,6 × 6 × 2). El jugador queda anclado en su centro. En el generador, `common.hide_volume`.
-- Atributos: `Kind` = `Locker` o `Bush` (elige la vista desde dentro), `Label` = texto del aviso («Taquilla», «Armario», «Arbusto»).
-- **La cara −Z del volumen (`LookVector`) mira hacia fuera** (la puerta de la taquilla, el claro del arbusto): el jugador mira en esa dirección.
+- La mecánica de esconderse se eliminó (decisión del usuario): las taquillas, armarios y arbustos quedan como decoración. Los volúmenes `Escondite` que sigan en los mapas no hacen nada; no hace falta añadirlos en mapas nuevos.
 
 ### Piezas, luces y rendimiento
 
@@ -75,7 +72,7 @@ Contrato entre el trabajo de mapas, ambientación y sonido (Codex) y el código 
 
 ## 6. Ascensor, lobby y criaturas
 
-- Ascensor (`Workspace.Inicial.Elevator`): no renombrar `Gate`, `Door`, `DoorOpen`, `DoorClosed`, `EntryPoint`, `ExitPoint`, `InteriorZone`, `InsidePrompt`, `OutsidePrompt`, `Frame`, `Equipment` (`SellStation`, `ShopStation`), `StatusGauge`, `StatusLight`.
+- Ascensor (`Workspace.Inicial.Elevator`): no renombrar `Gate`, `Door`, `DoorOpen`, `DoorClosed`, `EntryPoint`, `ExitPoint`, `InteriorZone`, `InsidePrompt`, `OutsidePrompt`, `Frame`, `Equipment` (`SellStation`), `StatusGauge`, `StatusLight`. La tienda ya no está en la cabina (29/11): está en `Workspace.Maps.Parada.ShopStation` (con `PromptAttachment`), junto a la vendedora; no renombrar.
 - Lobby: la puerta del ascensor está en la pared norte (`NorthWall_West` + `NorthWall_Lintel`). No tapar el paso del spawn a la puerta.
 - Enemigos: el contrato de modelos del próximo prototipo se definirá en el [GDD](../game_designs/GDD.md).
 

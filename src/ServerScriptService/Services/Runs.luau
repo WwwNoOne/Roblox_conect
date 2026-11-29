@@ -29,6 +29,8 @@ export type Run = {
 	cabinBattery: number, -- % de la batería de la cabina (Estación de Control)
 	jammed: boolean, -- cortocircuito: puerta del ascensor trabada (etapas con ShortCircuit)
 	retained: { number }, -- UserIds que se quedaron fuera al bajar y esperan rescate en el siguiente piso
+	closingUntil: number?, -- os.clock() en que termina de cerrarse la puerta tras la palanca (nil = no se está cerrando)
+	departAt: number?, -- puerta ya cerrada: se parte en este instante (pausa para que se vea morir a los zombis de dentro)
 }
 
 export type Result = { ok: boolean, err: string? }
@@ -50,6 +52,10 @@ local leftBehind = Instance.new("BindableEvent")
 Runs.LeftBehind = leftBehind.Event -- (code: string, userIds: { number }) quedaron fuera al bajar (RescueService)
 local ended = Instance.new("BindableEvent")
 Runs.Ended = ended.Event -- (code: string, result: "Won" | "Lost", reason: string)
+local doorClosing = Instance.new("BindableEvent")
+Runs.DoorClosing = doorClosing.Event -- (code: string, seconds: number) la palanca cierra la puerta despacio (ElevatorService)
+local doorShut = Instance.new("BindableEvent")
+Runs.DoorShut = doorShut.Event -- (code: string) puerta cerrada justo antes de partir: mueren los zombis de dentro (WaveService)
 
 local function elevator(): Model?
 	return WorldRefs.Elevator()
@@ -141,6 +147,8 @@ local function finish(run: Run, result: "Won" | "Lost", reason: string)
 		return -- solo una vez, aunque coincidan dos condiciones de final
 	end
 	run.ended = true
+	run.closingUntil = nil
+	run.departAt = nil
 	setState(run, result)
 	ended:Fire(run.code, result, reason)
 end
@@ -192,6 +200,8 @@ function Runs.Start(code: string, members: { number })
 		cabinBattery = Config.Cabin.BatteryStart,
 		jammed = false,
 		retained = {},
+		closingUntil = nil,
+		departAt = nil,
 	}
 	runs[code] = run
 	for _, userId in members do
@@ -307,7 +317,9 @@ local function boardStragglers(run: Run)
 end
 
 depart = function(run: Run)
-	if run.state == "Level" then
+	if run.state == "Stopover" then
+		boardStragglers(run) -- en la Parada nadie se queda: quien siga fuera sube a bordo
+	elseif run.state == "Level" then
 		local outside: { number } = {}
 		for _, id in aliveMembers(run) do
 			local root = aliveRoot(id)
@@ -323,6 +335,8 @@ depart = function(run: Run)
 			end
 		end
 	end
+	run.closingUntil = nil
+	run.departAt = nil
 	run.levelDeadline = nil
 	run.powerNeeded = 0
 	run.powerDone = 0
@@ -357,12 +371,18 @@ function Runs.RequestDescend(userId: number): Result
 	if run.jammed then
 		return { ok = false, err = "JAMMED" }
 	end
-	if run.zone >= #Config.Run.Stages then
-		finish(run, "Won", "Evacuated")
-		return { ok = true }
+	if run.closingUntil or run.departAt then
+		return { ok = false, err = "CLOSING" }
 	end
-	depart(run)
+	-- La puerta se cierra despacio; al terminar (Runs.Step) se parte o, en el último nivel, se evacúa.
+	run.closingUntil = os.clock() + Config.Run.DoorCloseSeconds
+	doorClosing:Fire(run.code, Config.Run.DoorCloseSeconds)
 	return { ok = true }
+end
+
+-- ¿La puerta se está cerrando tras la palanca?
+function Runs.IsClosing(run: Run): boolean
+	return run.closingUntil ~= nil or run.departAt ~= nil
 end
 
 -- Solo pruebas (AdminService en Studio): baja ya, sin comprobar objetivos ni quién está dentro.
@@ -463,6 +483,20 @@ function Runs.Step(dt: number)
 		if alive == 0 and #run.members > 0 then
 			finish(run, "Lost", "AllDead")
 			continue
+		end
+		-- Puerta cerrada tras la palanca: zombis de dentro fuera y se parte (o se gana en el último nivel).
+		if run.closingUntil and os.clock() >= run.closingUntil then
+			run.closingUntil = nil
+			run.departAt = os.clock() + Config.Run.DepartPause
+			doorShut:Fire(run.code)
+		end
+		if run.departAt and os.clock() >= run.departAt then
+			run.departAt = nil
+			if run.zone >= #Config.Run.Stages then
+				finish(run, "Won", "Evacuated")
+				continue
+			end
+			depart(run)
 		end
 		if run.state == "Descending" then
 			run.travelT += dt

@@ -17,9 +17,10 @@ export type Result = { ok: boolean, err: string?, state: Types.ShopState? }
 
 local Economy = {}
 
+-- Vivo (la tienda está fuera del ascensor, en la Parada: EconomyHandlers comprueba la distancia a la vendedora).
 local function aliveInside(player: Player): boolean
 	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-	return humanoid ~= nil and humanoid.Health > 0 and Runs.IsUserInside(player.UserId)
+	return humanoid ~= nil and humanoid.Health > 0
 end
 
 function Economy.ShopState(player: Player): Types.ShopState?

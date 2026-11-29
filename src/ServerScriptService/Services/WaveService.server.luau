@@ -19,7 +19,6 @@ local Types = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Typ
 local Runs = require(script.Parent:WaitForChild("Runs"))
 local Enemies = require(script.Parent:WaitForChild("Enemies"))
 local SafeZone = require(script.Parent:WaitForChild("SafeZone"))
-local Hiding = require(script.Parent:WaitForChild("Hiding"))
 
 local playerHit = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("PlayerHit") :: RemoteEvent
 local W = Config.Waves
@@ -88,7 +87,7 @@ local function targets(run: Runs.Run): { Target }
 end
 
 local function huntable(t: Target): boolean
-	return not SafeZone.IsPlayerSafe(t.root.Position) and not Hiding.IsHidden(t.player) and t.player:GetAttribute("Retained") == nil
+	return not SafeZone.IsPlayerSafe(t.root.Position) and t.player:GetAttribute("Retained") == nil
 end
 
 local sightParams = RaycastParams.new()
@@ -502,3 +501,16 @@ if RunService:IsStudio() then
 		return { wave = workspace:GetAttribute("WaveNumber"), left = workspace:GetAttribute("WaveLeft"), alive = #alive, list = info }
 	end
 end
+
+-- La puerta del ascensor se cerró tras la palanca (Runs.DoorShut): los zombis que se colaron dentro mueren.
+Runs.DoorShut:Connect(function(_code: string)
+	for _, m in Enemies.Alive() do
+		local root = m.PrimaryPart
+		if root and Runs.IsPositionInside(root.Position) then
+			local humanoid = m:FindFirstChildOfClass("Humanoid")
+			if humanoid then
+				humanoid.Health = 0
+			end
+		end
+	end
+end)

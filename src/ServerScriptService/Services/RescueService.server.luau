@@ -15,7 +15,6 @@ local Config = require(Shared:WaitForChild("Config"))
 local Types = require(Shared:WaitForChild("Types"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
 local Noise = require(script.Parent:WaitForChild("Noise"))
-local Hiding = require(script.Parent:WaitForChild("Hiding"))
 
 local R = Config.Rescue
 local rescueAction = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("RescueAction") :: RemoteFunction
@@ -324,9 +323,6 @@ Runs.LeftBehind:Connect(function(code: string, ids: { number })
 			continue -- seguían encerrados: mueren al cerrarse el piso (killCell)
 		end
 		local p = Players:GetPlayerByUserId(id)
-		if p and Hiding.IsHidden(p) then
-			Hiding.Release(p)
-		end
 		local root = p and rootOf(p)
 		if p and root then
 			n += 1

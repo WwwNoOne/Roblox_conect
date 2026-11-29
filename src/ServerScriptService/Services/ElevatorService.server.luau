@@ -1,13 +1,19 @@
 --!strict
--- Puerta del ascensor (T04): prompts salir/entrar, puerta abierta solo en niveles (no en la Parada), cabina sellada al viajar.
+-- Puerta del ascensor durante la partida (decisión 29/11: sin botón de salir). La hoja (Gate.Door) se desliza entre los
+-- marcadores DoorClosed y DoorOpen y se cruza andando:
+--   * Al llegar a un nivel o a la Parada se abre sola (Config.Run.DoorOpenDelay / DoorOpenSeconds).
+--   * La palanca de la cabina (Runs.RequestDescend) la cierra despacio (Runs.DoorClosing, DoorCloseSeconds); al cerrarse se parte.
+--   * Cortocircuito (Runs.SetJammed): se cierra de golpe y el botón «Destrabar puerta» (mantener) la vuelve a abrir.
+-- En el lobby la puerta es de BoardingService.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Types = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Types"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
-local WorldRefs = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("WorldRefs"))
-local Sfx = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Sfx"))
+local WorldRefs = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("WorldRefs"))
+local Sfx = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Sfx"))
 local descentFx = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("DescentFx") :: RemoteEvent
 
 local sub = WorldRefs.WaitElevator(30)
@@ -16,86 +22,75 @@ if not sub then
 	return
 end
 
+local R = Config.Run
 local gate = sub:WaitForChild("Gate")
 local door = gate:WaitForChild("Door") :: BasePart
-local insideAtt = gate:FindFirstChild("InsidePrompt", true) :: Attachment
-local outsideAtt = gate:FindFirstChild("OutsidePrompt", true) :: Attachment
-local entryAtt = gate:FindFirstChild("EntryPoint", true) :: Attachment
-local exitAtt = gate:FindFirstChild("ExitPoint", true) :: Attachment
 local doorClosed = gate:FindFirstChild("DoorClosed", true) :: Attachment
+local doorOpen = gate:FindFirstChild("DoorOpen", true) :: Attachment
+local entryAtt = gate:FindFirstChild("EntryPoint", true) :: Attachment
 
-local gateOpen = false
+-- ===== Movimiento de la hoja =====
+local doorTween: Tween? = nil
+local cycle = 0 -- invalida aperturas programadas
 
--- Un solo botón para entrar y salir: dos botones casi en el mismo sitio se tapaban entre sí y, muy cerca de la puerta,
--- el que se mostraba era el del lado contrario (no hacía nada). El texto "Entrar"/"Salir" lo pone cada cliente (GatePromptText).
-local gatePrompt = Instance.new("ProximityPrompt")
-gatePrompt.Name = "GatePrompt"
-gatePrompt.ActionText = "Puerta"
-gatePrompt.ObjectText = "Ascensor"
-gatePrompt.KeyboardKeyCode = Enum.KeyCode.E
-gatePrompt.HoldDuration = 0.3
-gatePrompt.MaxActivationDistance = 12
-gatePrompt.RequiresLineOfSight = false
-gatePrompt.Enabled = false
-gatePrompt.Parent = gate:FindFirstChild("Frame") or insideAtt
+local function moveDoor(open: boolean, seconds: number)
+	if doorTween then
+		doorTween:Cancel()
+		doorTween = nil
+	end
+	local target = if open then doorOpen.WorldCFrame else doorClosed.WorldCFrame
+	local tween = TweenService:Create(door, TweenInfo.new(seconds, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), { CFrame = target })
+	doorTween = tween
+	tween.Completed:Connect(function()
+		if doorTween == tween then
+			doorTween = nil
+		end
+	end)
+	tween:Play()
+	Sfx.Play(if open then Config.Sfx.ElevatorExit else Config.Sfx.ElevatorEnter, door, Config.Audio.ElevatorVolume, Config.Audio.ElevatorRollOff)
+end
 
-local function setGate(open: boolean)
-	gateOpen = open
-	gatePrompt.Enabled = open
-	-- La puerta permanece cerrada siempre: se entra y se sale solo con los botones (teletransporte).
+-- Cierre inmediato (al partir o al empezar el viaje): sin animación.
+local function snapClosed()
+	cycle += 1
+	if doorTween then
+		doorTween:Cancel()
+		doorTween = nil
+	end
 	door.CFrame = doorClosed.WorldCFrame
 	door.CanCollide = true
 end
 
--- Punto libre junto a `att`: si otro jugador ya está ahí, prueba al lado y un paso más allá. Dos personajes teletransportados al
--- mismo punto se solapan y la física expulsa a uno bajo el suelo (cae al vacío y pierde el HumanoidRootPart).
-local SPREAD = 2.5
-local SPOT_OFFSETS = {
-	Vector3.zero,
-	Vector3.new(SPREAD, 0, 0),
-	Vector3.new(-SPREAD, 0, 0),
-	Vector3.new(0, 0, -SPREAD),
-	Vector3.new(SPREAD, 0, -SPREAD),
-	Vector3.new(-SPREAD, 0, -SPREAD),
-}
-
-local function freeSpot(att: Attachment, self: Player): CFrame
-	local base = att.WorldCFrame
-	for _, offset in SPOT_OFFSETS do
-		local cf = base * CFrame.new(offset)
-		local taken = false
-		for _, other in Players:GetPlayers() do
-			local r = other ~= self and other.Character and other.Character:FindFirstChild("HumanoidRootPart")
-			if r and r:IsA("BasePart") and (r.Position - cf.Position).Magnitude < SPREAD - 0.3 then
-				taken = true
-				break
+-- Quien esté en el umbral cuando la puerta termina de cerrarse pasa dentro (la hoja es anclada y lo dejaría atrapado).
+local function clearDoorway(run: Runs.Run)
+	local n = 0
+	for _, userId in run.members do
+		local p = Players:GetPlayerByUserId(userId)
+		local root = p and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			local rel = doorClosed.WorldCFrame:PointToObjectSpace(root.Position)
+			if math.abs(rel.Z) < Config.Boarding.DoorwayClear and math.abs(rel.X) < door.Size.X / 2 + 1 and math.abs(rel.Y) < 6 then
+				local offset = Vector3.new(((n % 3) - 1) * 2.5, 0, -math.floor(n / 3) * 2.5)
+				n += 1
+				root.CFrame = entryAtt.WorldCFrame * CFrame.new(offset)
+				root.AssemblyLinearVelocity = Vector3.zero
 			end
 		end
-		if not taken then
-			return cf
-		end
 	end
-	return base
 end
 
-local function cross(player: Player, to: Attachment)
-	local run = Runs.GetByUser(player.UserId)
-	if not run or run.state ~= "Level" or not gateOpen then
-		return
-	end
-	local character = player.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
-	if not humanoid or humanoid.Health <= 0 or not root then
-		return
-	end
-	root.CFrame = freeSpot(to, player)
-	Sfx.Play(if to == entryAtt then Config.Sfx.ElevatorEnter else Config.Sfx.ElevatorExit, to.Parent, Config.Audio.ElevatorVolume, Config.Audio.ElevatorRollOff)
-	root.AssemblyLinearVelocity = Vector3.zero
-end
+-- ===== Cortocircuito: botón para destrabar =====
+local unjamPrompt = Instance.new("ProximityPrompt")
+unjamPrompt.Name = "UnjamPrompt"
+unjamPrompt.ActionText = "Destrabar puerta"
+unjamPrompt.ObjectText = "Ascensor"
+unjamPrompt.KeyboardKeyCode = Enum.KeyCode.E
+unjamPrompt.HoldDuration = Config.Cabin.UnjamHold
+unjamPrompt.MaxActivationDistance = 12
+unjamPrompt.RequiresLineOfSight = false
+unjamPrompt.Enabled = false
+unjamPrompt.Parent = gate:FindFirstChild("Frame") or door
 
--- Cortocircuito (CabinService/Runs.SetJammed): la puerta no deja pasar; el mismo botón, manteniéndolo, la destraba desde
--- cualquier lado (el primero que regresa o quien espera dentro).
 local sparks = Instance.new("ParticleEmitter")
 sparks.Name = "JamSparks"
 sparks.Texture = "rbxasset://textures/particles/sparkles_main.dds"
@@ -108,37 +103,73 @@ sparks.Size = NumberSequence.new(0.15)
 sparks.Enabled = false
 sparks.Parent = gate:FindFirstChild("Frame") or door
 
+local function activeRun(): Runs.Run?
+	for _, p in Players:GetPlayers() do
+		local run = Runs.GetByUser(p.UserId)
+		if run and not run.ended then
+			return run
+		end
+	end
+	return nil
+end
+
 local function refreshJam()
 	local jammed = workspace:GetAttribute("ElevatorJammed") == true
-	gatePrompt.ActionText = if jammed then "Destrabar puerta" else "Puerta"
-	gatePrompt.HoldDuration = if jammed then Config.Cabin.UnjamHold else 0.3
+	unjamPrompt.Enabled = jammed
 	sparks.Enabled = jammed
-end
-workspace:GetAttributeChangedSignal("ElevatorJammed"):Connect(refreshJam)
-refreshJam()
-
-gatePrompt.Triggered:Connect(function(player: Player)
-	local run = Runs.GetByUser(player.UserId)
-	if run and run.jammed then
-		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-		if humanoid and humanoid.Health > 0 then
-			Runs.SetJammed(run.code, false)
-			for _, id in run.members do
-				local p = Players:GetPlayerByUserId(id)
-				if p then
-					p:SetAttribute("HudNotice", player.DisplayName .. " destrabó la puerta del ascensor|" .. tostring(os.clock()))
-				end
-			end
-		end
+	local run = activeRun()
+	if not run or run.state ~= "Level" then
 		return
 	end
-	if Runs.IsUserInside(player.UserId) then
-		cross(player, exitAtt)
-	else
-		cross(player, entryAtt)
+	cycle += 1
+	if jammed then
+		moveDoor(false, R.DoorJamSeconds)
+	elseif not Runs.IsClosing(run) then
+		moveDoor(true, R.DoorOpenSeconds)
+	end
+end
+workspace:GetAttributeChangedSignal("ElevatorJammed"):Connect(refreshJam)
+
+unjamPrompt.Triggered:Connect(function(player: Player)
+	local run = Runs.GetByUser(player.UserId)
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if not run or not run.jammed or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+	Runs.SetJammed(run.code, false)
+	for _, id in run.members do
+		local p = Players:GetPlayerByUserId(id)
+		if p then
+			p:SetAttribute("HudNotice", player.DisplayName .. " destrabó la puerta del ascensor|" .. tostring(os.clock()))
+		end
 	end
 end)
 
+-- ===== Palanca: cierre lento =====
+Runs.DoorClosing:Connect(function(code: string, seconds: number)
+	local run = Runs.Get(code)
+	if not run then
+		return
+	end
+	cycle += 1
+	moveDoor(false, seconds)
+	for _, userId in run.members do
+		local p = Players:GetPlayerByUserId(userId)
+		if p then
+			p:SetAttribute("HudNotice", "La puerta del ascensor se está cerrando: ¡suban!|" .. tostring(os.clock()))
+		end
+	end
+end)
+
+Runs.DoorShut:Connect(function(code: string)
+	local run = Runs.Get(code)
+	if run then
+		clearDoorway(run)
+	end
+	snapClosed()
+end)
+
+-- ===== Estados de la partida =====
 Runs.StateChanged:Connect(function(code: string, state: Types.RunState)
 	local run = Runs.Get(code)
 	if not run then
@@ -146,20 +177,25 @@ Runs.StateChanged:Connect(function(code: string, state: Types.RunState)
 	end
 	local phase: string? = nil
 	if state == "Descending" then
-		setGate(false)
+		snapClosed()
 		phase = "Start"
-	elseif state == "Level" then
-		setGate(true) -- se sale a explorar
+	elseif state == "Level" or state == "Stopover" then
 		phase = "End"
-	elseif state == "Stopover" then
-		setGate(false) -- Parada: nadie sale; se opera desde dentro
-		phase = "End"
+		snapClosed()
+		local myCycle = cycle
+		task.delay(R.DoorOpenDelay, function()
+			if cycle == myCycle and run.state == state and not run.jammed and not Runs.IsClosing(run) then
+				moveDoor(true, R.DoorOpenSeconds)
+			end
+		end)
+	elseif state == "Won" or state == "Lost" then
+		snapClosed()
 	end
 	if phase then
 		for _, userId in run.members do
 			local p = Players:GetPlayerByUserId(userId)
 			if p then
-				descentFx:FireClient(p, phase)
+				descentFx:FireClient(p, phase, run.zone)
 			end
 		end
 	end

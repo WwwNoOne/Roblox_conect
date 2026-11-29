@@ -32,6 +32,14 @@ local Run = table.freeze({
 	-- Al bajar, quien sigue vivo fuera del ascensor queda retenido y aparece encerrado en el siguiente piso (RescueService).
 	-- true = se sube a bordo (comportamiento provisional anterior).
 	BoardStragglers = false,
+	-- Puerta del ascensor (ElevatorService, decisión 29/11): se abre sola al llegar a un nivel o a la Parada (no hay botón de
+	-- salir). Al tirar de la palanca se cierra despacio; al cerrarse, los zombis que hayan quedado dentro mueren y se parte.
+	-- En la Parada, quien siga fuera sube a bordo; en un nivel queda retenido (BoardStragglers).
+	DoorOpenDelay = 1, -- s desde que llega el ascensor hasta que empieza a abrirse
+	DoorOpenSeconds = 1.6,
+	DoorCloseSeconds = 4, -- cierre lento tras la palanca
+	DoorJamSeconds = 0.5, -- cortocircuito: la puerta se cierra de golpe
+	DepartPause = 0.8, -- s entre la puerta cerrada (mueren los zombis de dentro) y la partida
 	Stages = table.freeze({
 		-- 2026-11-28: el pantano (antiguo Level_2) se retiró por problemas de diseño y los niveles se renumeraron en orden. Su export
 		-- queda en assets_build/exports/Pantano_retirado.rbxmx para rehacerlo más adelante.
@@ -52,19 +60,6 @@ local MapNavigation = table.freeze({
 	CenterHeight = 4,
 	BodyRadius = 2.0,
 	GridSpacing = 10,
-})
-
--- Esconderse (Hiding + HidingHandlers): cada volumen `Escondite` del laberinto (la caja industrial de cada pieza) lleva un
--- ProximityPrompt. Pulsar E te mete en la caja (quedas quieto e invisible, atributo de jugador Hidden = true) y otra vez E sales
--- por donde entraste. Los enemigos ignoran a quien está escondido.
-local Hiding = table.freeze({
-	HoldSeconds = 0.4, -- tiempo que hay que mantener E
-	Distance = 7, -- distancia máxima al centro de la caja para ver el aviso
-	PromptText = "Esconderse / Salir",
-	ObjectText = "Caja industrial",
-	Cooldown = 0.6, -- segundos entre usos del mismo jugador (evita rebotes)
-	-- Texto del aviso según el atributo Label del volumen (los mapas nuevos lo traen: Taquilla, Armario, Arbusto).
-	-- Kind = Locker | Bush: HidingView dibuja la vista desde dentro (rendijas de la taquilla u hojas del arbusto).
 })
 
 -- Ambiente de cada nivel (LevelAtmosphere, cliente): se aplica mientras el mapa está cargado en Workspace.Maps y se restaura el del
@@ -340,18 +335,19 @@ local Inventory = table.freeze({
 		-- solo en la tienda. Cada tamaño tiene su color, con contorno (Highlight) del mismo color: verde 15 %, azul 30 %, dorado 50 %.
 		MunicionP = table.freeze({
 			Name = "Munición (caja pequeña)", Code = "M15", Category = "Ammo", Fill = 0.15, Color = Color3.fromRGB(90, 200, 100), -- verde
-			PickupSize = Vector3.new(0.7, 0.45, 0.5),
+			Model = "Municion_LowPoly", PickupSize = Vector3.new(0.7, 0.45, 0.5),
 		}),
 		MunicionM = table.freeze({
 			Name = "Munición (caja mediana)", Code = "M30", Category = "Ammo", Fill = 0.30, Color = Color3.fromRGB(70, 150, 255), -- azul
-			PickupSize = Vector3.new(1, 0.6, 0.7),
+			Model = "Municion_Mediana_LowPoly", PickupScale = 1.25, PickupSize = Vector3.new(1, 0.6, 0.7),
 		}),
 		MunicionG = table.freeze({
 			Name = "Munición (caja grande)", Code = "M50", Category = "Ammo", Fill = 0.50, Color = Color3.fromRGB(255, 175, 40), -- dorado
-			PickupSize = Vector3.new(1.4, 0.8, 0.9),
+			Model = "Municion_Grande_LowPoly", PickupScale = 1.5, PickupSize = Vector3.new(1.4, 0.8, 0.9),
 		}),
 		MunicionTienda = table.freeze({
 			Name = "Recarga completa de munición", Code = "MUN", Category = "Ammo", Fill = 1, Price = 40, Color = Color3.fromRGB(200, 170, 90),
+			Model = "Municion_Grande_LowPoly",
 		}),
 		Botiquin = table.freeze({
 			Name = "Botiquín", Code = "MED", Category = "Health", Price = 80, Color = Color3.fromRGB(220, 60, 50),
@@ -994,7 +990,6 @@ return table.freeze({
 	Loot = Loot,
 	Cabin = Cabin,
 	Rescue = Rescue,
-	Hiding = Hiding,
 	LevelAtmosphere = LevelAtmosphere,
 	MapNavigation = MapNavigation,
 	Upgrades = Upgrades,

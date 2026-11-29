@@ -1,88 +1,130 @@
 --!strict
--- Efecto de descenso en cabina sellada: vibración y fundido a negro con engranaje girando y texto (Config.Loading.TravelText),
--- para que el viaje (inicio, Parada, siguiente nivel) no sea una pantalla negra vacía.
+-- Pantallas de carga del ascensor durante el viaje entre pisos (decisión 29/11, diseño del usuario: ReplicatedStorage.Shared
+-- CargaAscensor / CargaAscensorTienda). DescentFx(phase, zone) llega de ElevatorService:
+--   * "Start": el ascensor parte desde la etapa `zone`. Si la siguiente es la Parada se muestra CargaAscensorTienda («RUMBO A LA
+--     PARADA», clip DescensoYLlegada estirado al viaje: la llegada coincide con el final); si no, CargaAscensor («DESCENDIENDO»,
+--     clip Descenso en bucle). La barra y el porcentaje siguen Config.Run.TravelSeconds.
+--   * "End": llega; barra al 100 % y fundido de salida.
+-- Los clips son KeyframeSequence de la carpeta Rig.ClipsEditables (sin subir animaciones): KeyframeClips escribe Motor6D.Transform.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
-local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local KeyframeClips = require(Shared:WaitForChild("KeyframeClips"))
 local descentFx = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("DescentFx") :: RemoteEvent
 local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
 
-local gui = Instance.new("ScreenGui")
-gui.Name = "DescentFx"
-gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = true
-gui.DisplayOrder = 100
-gui.Parent = player:WaitForChild("PlayerGui")
+local FADE_IN = 0.6
+local FADE_OUT = 0.9
 
-local blackout = Instance.new("Frame")
-blackout.Size = UDim2.fromScale(1, 1)
-blackout.BackgroundColor3 = Color3.new(0, 0, 0)
-blackout.BackgroundTransparency = 1
-blackout.BorderSizePixel = 0
-blackout.Parent = gui
+type Screen = {
+	gui: ScreenGui,
+	overlay: CanvasGroup,
+	percent: TextLabel?,
+	fill: Frame?,
+	motors: { [string]: Motor6D },
+	clip: KeyframeClips.Clip?,
+	stretch: boolean, -- true: el clip dura todo el viaje (llegada al final); false: en bucle
+	startedAt: number,
+	ending: boolean,
+}
+local screen: Screen? = nil
 
-local gear = Instance.new("TextLabel")
-gear.AnchorPoint = Vector2.new(0.5, 0.5)
-gear.Position = UDim2.fromScale(0.5, 0.47)
-gear.Size = UDim2.fromOffset(96, 96)
-gear.BackgroundTransparency = 1
-gear.Text = "⚙"
-gear.TextScaled = true
-gear.TextColor3 = Color3.fromRGB(120, 180, 230)
-gear.TextTransparency = 1
-gear.Font = Enum.Font.GothamBold
-gear.Parent = blackout
-
-local label = Instance.new("TextLabel")
-label.AnchorPoint = Vector2.new(0.5, 0)
-label.Position = UDim2.new(0.5, 0, 0.47, 64)
-label.Size = UDim2.fromOffset(320, 30)
-label.BackgroundTransparency = 1
-label.Text = Config.Loading.TravelText
-label.TextSize = 20
-label.TextColor3 = Color3.fromRGB(150, 175, 200)
-label.TextTransparency = 1
-label.Font = Enum.Font.Gotham
-label.Parent = blackout
-
-local function fadeSpinner(target: number, seconds: number)
-	local info = TweenInfo.new(seconds)
-	TweenService:Create(gear, info, { TextTransparency = target }):Play()
-	TweenService:Create(label, info, { TextTransparency = target }):Play()
+local function destroyScreen(s: Screen)
+	s.gui:Destroy()
+	if screen == s then
+		screen = nil
+	end
 end
 
-RunService.RenderStepped:Connect(function(dt: number)
-	if gear.TextTransparency < 1 then
-		gear.Rotation = (gear.Rotation + dt * 140) % 360
+local function show(toParada: boolean)
+	if screen then
+		destroyScreen(screen)
 	end
-end)
+	local template = Shared:FindFirstChild(if toParada then "CargaAscensorTienda" else "CargaAscensor")
+	if not template or not template:IsA("ScreenGui") then
+		return
+	end
+	local gui = template:Clone()
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	local overlay = gui:FindFirstChild("Overlay") :: CanvasGroup
+	local rig = gui:FindFirstChild("Rig", true)
+	local clips = if rig and rig:FindFirstChild("ClipsEditables") then KeyframeClips.Load(rig:FindFirstChild("ClipsEditables") :: Instance) else {}
+	local clip: KeyframeClips.Clip? = nil
+	for _, c in clips do
+		clip = c
+		break
+	end
+	overlay.GroupTransparency = 1
+	gui.Enabled = true
+	gui.Parent = playerGui
+	TweenService:Create(overlay, TweenInfo.new(FADE_IN), { GroupTransparency = 0 }):Play()
+	screen = {
+		gui = gui,
+		overlay = overlay,
+		percent = gui:FindFirstChild("Percent", true) :: TextLabel?,
+		fill = gui:FindFirstChild("Fill", true) :: Frame?,
+		motors = if rig then KeyframeClips.Motors(rig) else {},
+		clip = clip,
+		stretch = toParada,
+		startedAt = os.clock(),
+		ending = false,
+	}
+end
 
-local shake = 0 -- 0..1
-local shakeTarget = 0
+local function setProgress(s: Screen, p: number)
+	p = math.clamp(p, 0, 1)
+	if s.percent then
+		s.percent.Text = string.format("%d%%", math.floor(p * 100))
+	end
+	if s.fill then
+		s.fill.Size = UDim2.new(p, 0, s.fill.Size.Y.Scale, s.fill.Size.Y.Offset)
+	end
+end
 
-RunService:BindToRenderStep("DescentShake", Enum.RenderPriority.Camera.Value + 3, function(dt: number)
-	shake += (shakeTarget - shake) * math.min(1, dt * 3)
-	if shake > 0.01 then
-		local t = os.clock() * 25
-		local camera = workspace.CurrentCamera
-		if camera then
-			camera.CFrame *= CFrame.new(math.noise(t, 0) * shake * 0.4, math.noise(0, t) * shake * 0.4, 0)
-				* CFrame.Angles(0, 0, math.noise(t, t) * shake * 0.03)
+local function hide()
+	local s = screen
+	if not s or s.ending then
+		return
+	end
+	s.ending = true
+	setProgress(s, 1)
+	local tween = TweenService:Create(s.overlay, TweenInfo.new(FADE_OUT), { GroupTransparency = 1 })
+	tween.Completed:Once(function()
+		destroyScreen(s)
+	end)
+	tween:Play()
+end
+
+RunService.RenderStepped:Connect(function()
+	local s = screen
+	if not s then
+		return
+	end
+	local elapsed = os.clock() - s.startedAt
+	local travel = math.max(Config.Run.TravelSeconds, 0.1)
+	if not s.ending then
+		setProgress(s, elapsed / travel)
+	end
+	local clip = s.clip
+	if clip and clip.length > 0 then
+		local t = if s.stretch then math.min(elapsed / travel, 1) * clip.length else elapsed % clip.length
+		for name, motor in s.motors do
+			motor.Transform = KeyframeClips.Sample(clip, t, name)
 		end
 	end
 end)
 
-descentFx.OnClientEvent:Connect(function(phase: string)
+descentFx.OnClientEvent:Connect(function(phase: string, zone: number?)
 	if phase == "Start" then
-		shakeTarget = 1
-		TweenService:Create(blackout, TweenInfo.new(1.2), { BackgroundTransparency = 0 }):Play()
-		fadeSpinner(0, 1.2)
+		local nextStage = (Config.Run.Stages :: any)[(zone or 0) + 1]
+		show(nextStage ~= nil and nextStage.Kind == "Parada")
 	elseif phase == "End" then
-		shakeTarget = 0
-		TweenService:Create(blackout, TweenInfo.new(1.5), { BackgroundTransparency = 1 }):Play()
-		fadeSpinner(1, 0.8)
+		hide()
 	end
 end)

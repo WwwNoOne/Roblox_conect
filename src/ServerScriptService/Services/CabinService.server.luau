@@ -135,6 +135,7 @@ local LEVER_ERRORS: { [string]: string } = {
 	NOT_INSIDE = "Debes estar dentro del ascensor",
 	NOT_DOCKED = "El ascensor está en movimiento",
 	JAMMED = "Cortocircuito: destraben la puerta en la estación de reparación",
+	CLOSING = "La puerta ya se está cerrando",
 }
 leverPrompt.Triggered:Connect(function(player: Player)
 	local run = runOf(player)
@@ -231,7 +232,7 @@ local function refreshPrompts()
 		end
 	end
 	local state = run and run.state
-	leverPrompt.Enabled = state == "Level" or state == "Stopover"
+	leverPrompt.Enabled = (state == "Level" or state == "Stopover") and not (run and Runs.IsClosing(run))
 	if run then
 		local ready = state == "Stopover" or (Runs.MandatoryDone(run) and not run.jammed)
 		leverPrompt.ActionText = if state == "Stopover" then "Continuar viaje" elseif run.zone >= #Config.Run.Stages then "Evacuar" else "Bajar"

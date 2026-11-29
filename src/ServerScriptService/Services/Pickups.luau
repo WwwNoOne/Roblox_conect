@@ -29,6 +29,9 @@ function Pickups.MakeModel(id: string): Model
 	local model: Model
 	if template and template:IsA("Model") then
 		model = template:Clone()
+		if d.PickupScale then
+			model:ScaleTo(d.PickupScale) -- p. ej. cajas de munición: la mediana y la grande se ven más grandes
+		end
 	else
 		model = Instance.new("Model")
 		local part = Instance.new("Part")
@@ -104,7 +107,7 @@ function Pickups.SpawnItem(id: string, position: Vector3): Model?
 		hl.Name = "AmmoOutline"
 		hl.Adornee = model
 		hl.FillColor = d.Color
-		hl.FillTransparency = 0.6
+		hl.FillTransparency = 0.8 -- el modelo de la caja se sigue viendo; el contorno marca el tamaño
 		hl.OutlineColor = d.Color
 		hl.OutlineTransparency = 0
 		hl.DepthMode = Enum.HighlightDepthMode.Occluded
