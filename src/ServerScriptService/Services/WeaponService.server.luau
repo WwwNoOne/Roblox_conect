@@ -209,6 +209,46 @@ end
 local overlap = OverlapParams.new()
 overlap.FilterType = Enum.RaycastFilterType.Include
 
+-- Empuje del cuerpo a cuerpo (bate): el enemigo retrocede `distance` studs en 0,2 s (sin atravesar paredes) y se tambalea
+-- (atributo StaggerUntil: WaveService no lo mueve mientras dura).
+local PUSH_SECONDS = 0.2
+local STAGGER_SECONDS = 0.6
+local function knockback(enemy: Model, from: Vector3, distance: number)
+	local root = enemy.PrimaryPart
+	local humanoid = enemy:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid or not Enemies.IsAlive(enemy) or root.Anchored then
+		return
+	end
+	local away = Vector3.new(root.Position.X - from.X, 0, root.Position.Z - from.Z)
+	if away.Magnitude < 0.01 then
+		return
+	end
+	away = away.Unit
+	refreshFilter()
+	local wall = workspace:Raycast(root.Position, away * (distance + 1.5), rayParams)
+	local push = if wall then math.max(wall.Distance - 1.5, 0) else distance
+	enemy:SetAttribute("StaggerUntil", workspace:GetServerTimeNow() + STAGGER_SECONDS)
+	humanoid:MoveTo(root.Position)
+	if push <= 0.1 then
+		return
+	end
+	local att = Instance.new("Attachment")
+	att.Parent = root
+	local lv = Instance.new("LinearVelocity")
+	lv.Attachment0 = att
+	lv.RelativeTo = Enum.ActuatorRelativeTo.World
+	lv.VelocityConstraintMode = Enum.VelocityConstraintMode.Plane
+	lv.PrimaryTangentAxis = Vector3.xAxis
+	lv.SecondaryTangentAxis = Vector3.zAxis
+	lv.PlaneVelocity = Vector2.new(away.X, away.Z) * (push / PUSH_SECONDS)
+	lv.MaxForce = 1e6
+	lv.Parent = root
+	task.delay(PUSH_SECONDS, function()
+		lv:Destroy()
+		att:Destroy()
+	end)
+end
+
 local function swingMelee(player: Player, weapon: string, def: any, dir: Vector3)
 	task.delay(def.ContactTime or 0, function()
 		local humanoid, head = aliveParts(player)
@@ -251,6 +291,11 @@ local function swingMelee(player: Player, weapon: string, def: any, dir: Vector3
 					count += 1
 					damage(player, c.model, c.part, def.Damage, tally)
 				end
+			end
+		end
+		if def.Knockback then
+			for m in struck do
+				knockback(m, head.Position, def.Knockback)
 			end
 		end
 		report(player, tally)

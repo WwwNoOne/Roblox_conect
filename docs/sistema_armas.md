@@ -14,6 +14,9 @@ Valores en `Config.Weapons` y `Config.Inventory.Items`. Código: `WeaponService`
 | Subfusil estándar (`Subfusil`) | `MP5_LowPoly` | 1 | 30 / 240 (90) | 22 | 0,085 s (~700 RPM), automática | Dispersión 1,2° (×0,35 apuntando). Tienda: 220. |
 | Escopeta de corredera (`Escopeta`) | `Escopeta_LowPoly` | 1 | 8 / 48 (24) | 8 × 20 = 160 | 0,85 s + clip `Cycle` | Dispersión 4,5°. Daño pleno hasta 15 studs, baja hasta ×0,35 a 45. Recarga cartucho a cartucho (disparar la interrumpe). Tienda: 260. |
 | Cuchillo (`Cuchillo`) | `Cuchillo_LowPoly` | 2 | — | 35 | 0,45 s | Cuerpo a cuerpo, 6 studs, 1 objetivo, impacto en el marcador `Contact`. Sustituye a la pistola en la ranura 2. Tienda: 60. |
+| Rifle de asalto equilibrado (`Rifle`) | `Rifle_LowPoly` | 1 | 30 / 180 (60) | 34 | 0,1 s (600 RPM), automático | Dispersión 0,9° (×0,25 apuntando). Tienda: 300. |
+| Bate (`Bate`) | `Bate_LowPoly` | 2 | — | 55 | 0,8 s | 7 studs, hasta 2 objetivos, **empuje** de 4 studs y tambaleo de 0,6 s (`StaggerUntil`: la IA no persigue). Clip `Swing`. Tienda: 90. |
+| Machete (`Machete`) | `Machete_LowPoly` | 2 | — | 80 | 0,55 s | 7 studs, **hasta 3 objetivos** (daño múltiple). Tienda: 140. |
 
 * **Zombi básico:** 100 HP (antes 60). Pistola: 3 al cuerpo, 2 a la cabeza.
 * **Multiplicadores por zona** (`Config.Weapons.Zones`): cabeza ×2, punto débil ×2,5, torso ×1, brazos ×0,85, piernas ×0,75, blindaje ×0,35. Se reconocen por el nombre de la pieza (`Head`/`Eye`/`Mouth`, `Arm`/`Hand`, `Leg`/`Foot`) o por el atributo `HitZone` de la pieza (`Head`, `WeakPoint`, `Torso`, `Arm`, `Leg`, `Armor`), que sirve para criaturas no humanoides.
@@ -343,3 +346,7 @@ Los sonidos del usuario se renombraron; el nombre original queda en su atributo 
 **Brazos en primera persona:** vuelven a ser bloques (mano y antebrazo) color piel, iguales para todos (`Config.Weapons.Arms`: `UseAvatar = false`, `Sleeve`/`Glove`). Con `UseAvatar = true` se recuperan las manos del avatar.
 
 Verificado en Play: los 31 sonidos de `Armas` cargan, cada nombre de `Config` encuentra su sonido y los bloques se ven con la pistola y la escopeta. Falta oírlos disparando de verdad (con el ratón).
+
+## Rifle, bate y machete (29/11/2026)
+
+Verificado en Play con 1 cliente: rifle 34 al cuerpo + 68 a la cabeza = baja; el machete golpea a 3 zombis juntos (80 cada uno); el bate quita 55, empuja al zombi unos 2 studs (con la pared detrás) y lo deja tambaleándose; las tres armas se ven en la mano con los bloques color piel. El machete usa de momento `Katana_Aire` y `Hacha_Golpe` (no tiene sonidos propios).

@@ -319,9 +319,21 @@ local Inventory = table.freeze({
 			Name = "Escopeta de corredera", Code = "ESC", Category = "Primary", Model = "Escopeta_LowPoly", Weapon = "Escopeta", Price = 260,
 			Color = Color3.fromRGB(110, 70, 40),
 		}),
+		Rifle = table.freeze({
+			Name = "Rifle de asalto", Code = "RIF", Category = "Primary", Model = "Rifle_LowPoly", Weapon = "Rifle", Price = 300,
+			Color = Color3.fromRGB(70, 74, 60),
+		}),
 		Cuchillo = table.freeze({
 			Name = "Cuchillo", Code = "CUC", Category = "Secondary", Model = "Cuchillo_LowPoly", Weapon = "Cuchillo", Price = 60,
 			Color = Color3.fromRGB(170, 175, 180),
+		}),
+		Bate = table.freeze({
+			Name = "Bate", Code = "BTE", Category = "Secondary", Model = "Bate_LowPoly", Weapon = "Bate", Price = 90,
+			Color = Color3.fromRGB(150, 105, 60),
+		}),
+		Machete = table.freeze({
+			Name = "Machete", Code = "MCH", Category = "Secondary", Model = "Machete_LowPoly", Weapon = "Machete", Price = 140,
+			Color = Color3.fromRGB(120, 125, 120),
 		}),
 		-- Munición universal (§7): no ocupa ranura; recupera Fill de la reserva máxima de UNA arma: la de la mano si es de fuego y no
 		-- está llena, si no la del inventario con menos reserva (Weapons.AmmoTarget). Las cajas salen en el mapa; la recarga completa,
@@ -415,7 +427,8 @@ local Waves = table.freeze({
 -- servidor valida cadencia, munición y distancia y hace sus propios rayos desde la cabeza para el daño (Enemies.Damage).
 -- Campos: Damage (por perdigón si Pellets > 1), FireInterval (s), Auto (mantener el clic), MagSize/ReserveStart/ReserveMax,
 -- ReloadSeconds (por cartucho si ReloadPerShell), Spread (grados de cono a la cadera; × AimSpread apuntando), Falloff (daño pleno
--- hasta Start studs, baja hasta ×Min en End), Melee (sin munición: Range, Radius, MaxTargets, ContactTime = marcador Contact).
+-- hasta Start studs, baja hasta ×Min en End), Melee (sin munición: Range, Radius, MaxTargets, ContactTime = marcador Contact,
+-- Knockback = studs de empuje).
 -- Vista: HipOffset/AimOffset desde la cámara, Scale del modelo, RecoilKick (studs) y RecoilPitch (grados).
 -- Valores de prueba.
 -- Sonidos de las armas: Sound de Workspace.sonidos.Armas/<arma> buscados por prefijo del nombre (Sfx; con varias variantes
@@ -518,6 +531,64 @@ local Weapons = table.freeze({
 		RecoilKick = 0,
 		RecoilPitch = 0,
 		Sounds = table.freeze({ Swing = "Cuchillo_Aire", Hit = "Cuchillo_Golpe" }),
+	}),
+	Rifle = table.freeze({
+		Model = "Rifle_LowPoly", -- clips Idle, Fire, Reload (MagazineOut, MagazineIn)
+		Label = "RIFLE",
+		Damage = 34, -- rifle de asalto equilibrado (§2)
+		FireInterval = 0.1, -- 600 RPM
+		Auto = true,
+		MagSize = 30,
+		ReserveStart = 60,
+		ReserveMax = 180,
+		ReloadSeconds = 2.0,
+		Spread = 0.9,
+		AimSpread = 0.25,
+		Range = 300,
+		NoiseRadius = 100,
+		HipOffset = Vector3.new(0.58, -0.62, -1.35),
+		AimOffset = Vector3.new(0, 0, -1.1),
+		Scale = 0.27,
+		RecoilKick = 0.07,
+		RecoilPitch = 2.2,
+		Sounds = gunSounds("Rifle"),
+	}),
+	Bate = table.freeze({
+		Model = "Bate_LowPoly", -- clips Idle, Swing (marcador Contact), Inspect
+		Label = "BATE",
+		Melee = true,
+		Damage = 55,
+		FireInterval = 0.8, -- media
+		Range = 7,
+		Radius = 3,
+		MaxTargets = 2,
+		Knockback = 4, -- empuje: studs que retrocede el enemigo golpeado (y se tambalea 0,6 s)
+		ContactTime = 0.31,
+		AttackClip = "Swing",
+		NoiseRadius = 18,
+		HipOffset = Vector3.new(0.5, -0.62, -1.25),
+		Scale = 0.32,
+		RecoilKick = 0,
+		RecoilPitch = 0,
+		Sounds = table.freeze({ Swing = "Bate_Aire", Hit = "Bate_Golpe" }),
+	}),
+	Machete = table.freeze({
+		Model = "Machete_LowPoly", -- clips Idle, Slash (marcador Contact), Inspect
+		Label = "MACHETE",
+		Melee = true,
+		Damage = 80,
+		FireInterval = 0.55, -- rápida
+		Range = 7,
+		Radius = 3,
+		MaxTargets = 3, -- daño múltiple
+		ContactTime = 0.23,
+		AttackClip = "Slash",
+		NoiseRadius = 14,
+		HipOffset = Vector3.new(0.55, -0.6, -1.2),
+		Scale = 0.3,
+		RecoilKick = 0,
+		RecoilPitch = 0,
+		Sounds = table.freeze({ Swing = "Katana_Aire", Hit = "Hacha_Golpe" }), -- sin sonidos propios todavía
 	}),
 	-- Multiplicadores por zona (§5). La zona sale del atributo HitZone de la pieza o de su nombre (Head/Eye/Mouth, Arm/Hand, Leg/Foot).
 	Zones = table.freeze({ Head = 2, WeakPoint = 2.5, Torso = 1, Arm = 0.85, Leg = 0.75, Armor = 0.35 }),

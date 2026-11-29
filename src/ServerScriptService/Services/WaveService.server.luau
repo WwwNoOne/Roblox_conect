@@ -221,6 +221,11 @@ local function think(b: Brain, run: Runs.Run, ts: { Target }, mySession: number)
 	if b.attacking or b.computing then
 		return
 	end
+	-- Tambaleo por un golpe con empuje (bate, WeaponService): no persigue mientras dura.
+	local stagger = b.model:GetAttribute("StaggerUntil")
+	if type(stagger) == "number" and workspace:GetServerTimeNow() < stagger then
+		return
+	end
 	local pos = b.root.Position
 	-- Objetivo: el más cercano que se puede cazar.
 	local best: Target? = nil
