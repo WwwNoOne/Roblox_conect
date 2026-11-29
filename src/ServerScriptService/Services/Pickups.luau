@@ -114,11 +114,18 @@ function Pickups.SpawnItem(id: string, position: Vector3): Model?
 		if not humanoid or humanoid.Health <= 0 or player:GetAttribute("InRun") ~= true then
 			return
 		end
-		if Inventory.Add(player, id) then
+		-- Con su categoría llena, se cambia por el que se lleva (que cae donde estaba este).
+		local slot, old = Inventory.AddOrSwap(player, id)
+		if slot then
 			model:Destroy()
-			notice(player, d.Name .. " recogido")
+			if old then
+				Pickups.SpawnItem(old, position)
+				notice(player, string.format("%s recogido (sueltas %s)", d.Name, def(old).Name))
+			else
+				notice(player, d.Name .. " recogido")
+			end
 		else
-			notice(player, "Inventario lleno")
+			notice(player, "No cabe en el inventario")
 		end
 	end)
 	model:SetAttribute("ItemId", id)

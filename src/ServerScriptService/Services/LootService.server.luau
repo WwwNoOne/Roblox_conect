@@ -1,7 +1,8 @@
 --!strict
--- Monedas liminales y suministros del mapa (GDD §3 «Economía de partida», Config.Loot). Al empezar un nivel reparte, en los
--- TreasureSpawn del mapa que no tapan un objetivo, CoinCount monedas (al fondo común al pasar cerca) y SupplyCount suministros
--- (se recogen con E). Se limpian al dejar el nivel.
+-- Suministros del mapa y recogida de monedas (GDD §3 «Economía de partida», Config.Loot). Al empezar un nivel reparte
+-- SupplyCount suministros (se recogen con E) en los TreasureSpawn del mapa que no tapan un objetivo. Las monedas ya no salen en
+-- el mapa (decisión 2026-11-28): las sueltan los enemigos (Pickups.SpawnCoin) y aquí se recogen al pasar cerca, al fondo común.
+-- Todo se limpia al dejar el nivel.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -69,14 +70,7 @@ local function spawnLoot()
 		end
 		Pickups.SpawnItem(L.SupplyPool[rng:NextInteger(1, #L.SupplyPool)], slots[i])
 	end
-	for _ = 1, L.CoinCount do
-		i += 1
-		if not slots[i] then
-			break
-		end
-		Pickups.SpawnCoin(slots[i], rng:NextInteger(L.CoinValue[1], L.CoinValue[2]))
-	end
-	print(string.format("[Loot] %d huecos: %d suministros, %d monedas", #slots, math.min(L.SupplyCount, #slots), math.clamp(#slots - L.SupplyCount, 0, L.CoinCount)))
+	print(string.format("[Loot] %d huecos: %d suministros", #slots, math.min(L.SupplyCount, #slots)))
 end
 
 Runs.StateChanged:Connect(function(code: string, state: Types.RunState)

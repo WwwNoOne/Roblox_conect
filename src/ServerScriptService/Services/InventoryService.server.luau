@@ -1,7 +1,7 @@
 --!strict
 -- Inventario rápido (GDD §3, Config.Inventory): reparte el inventario inicial, pone en la mano el objeto seleccionado y aplica
 -- el uso de cada objeto. Remoto InventoryAction (validado aquí):
---   ("Select", slot)  -> selecciona la ranura (0 = manos vacías). Cambiar de objeto apaga la linterna.
+--   ("Select", slot)  -> selecciona la ranura (0 = manos vacías).
 --   ("Use", dir?)     -> usa el objeto en la mano (dir: mirada de la cámara, para arrojar el señuelo).
 --   ("Drop")          -> lo suelta delante (se recoge con E).
 local Players = game:GetService("Players")
@@ -11,7 +11,6 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 local Inventory = require(script.Parent:WaitForChild("Inventory"))
 local Lamp = require(script.Parent:WaitForChild("Lamp"))
 local Pickups = require(script.Parent:WaitForChild("Pickups"))
-local Sanity = require(script.Parent:WaitForChild("Sanity"))
 local Noise = require(script.Parent:WaitForChild("Noise"))
 local Rooms = require(script.Parent:WaitForChild("Rooms"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
@@ -74,9 +73,6 @@ local function attachHeld(player: Player, id: string?)
 end
 
 Inventory.HeldChanged:Connect(function(player: Player, id: string?)
-	if id ~= "Linterna" and player:GetAttribute("LampOn") == true then
-		Lamp.SetOn(player, false) -- la linterna solo alumbra en la mano
-	end
 	player:SetAttribute("UsingItem", nil) -- cambiar de objeto cancela una aplicación en curso
 	attachHeld(player, id)
 end)
@@ -135,18 +131,7 @@ local function useHeld(player: Player, slot: number, id: string, arg: unknown): 
 	if not d or not humanoid then
 		return { ok = false, err = "NOT_AVAILABLE" }
 	end
-	if id == "Linterna" then
-		local err = Lamp.Toggle(player)
-		if err == "NO_BATTERY" then
-			notice(player, "Linterna sin batería")
-		end
-		return { ok = err == nil, err = err }
-	elseif id == "Pastillas" then
-		Sanity.Add(player, d.SanityRestore)
-		Sanity.Shield(player, d.ShieldSeconds)
-		Inventory.RemoveAt(player, slot)
-		notice(player, "Pastillas: cordura estable")
-	elseif id == "Botiquin" then
+	if d.Category == "Health" then -- Botiquín o vendaje: aplicación con cuenta atrás
 		if humanoid.Health >= humanoid.MaxHealth then
 			return { ok = false, err = "FULL_HEALTH" }
 		end
@@ -170,7 +155,7 @@ local function useHeld(player: Player, slot: number, id: string, arg: unknown): 
 			if h and Inventory.HeldSlot(player) == slot and Inventory.ItemAt(player, slot) == id then
 				h.Health = math.min(h.MaxHealth, h.Health + h.MaxHealth * d.HealFraction)
 				Inventory.RemoveAt(player, slot)
-				notice(player, "Botiquín aplicado")
+				notice(player, d.Name .. " aplicado")
 			end
 		end)
 	elseif id == "Bateria" then
@@ -185,11 +170,6 @@ local function useHeld(player: Player, slot: number, id: string, arg: unknown): 
 		player:SetAttribute("FreeSprintUntil", os.clock() + d.FreeSprintSeconds)
 		Inventory.RemoveAt(player, slot)
 		notice(player, "Adrenalina")
-		task.delay(d.FreeSprintSeconds, function()
-			if player.Parent then
-				Sanity.Add(player, -d.SanityCost)
-			end
-		end)
 	elseif id == "Senuelo" then
 		local dir = if typeof(arg) == "Vector3" and arg.Magnitude > 0.5 and arg.Magnitude < 1.5 then arg.Unit else nil
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?

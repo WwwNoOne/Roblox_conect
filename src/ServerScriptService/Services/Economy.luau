@@ -57,9 +57,7 @@ local function applyUpgrade(run: Runs.Run, id: string, level: number)
 	for _, userId in run.members do
 		local p = Players:GetPlayerByUserId(userId)
 		if p then
-			if id == "Slot" then
-				Inventory.SetCapacity(p, Config.Inventory.Slots + level)
-			elseif id == "Lamp" then
+			if id == "Lamp" then
 				p:SetAttribute("Up_Lamp", level) -- LampClient
 			end
 		end

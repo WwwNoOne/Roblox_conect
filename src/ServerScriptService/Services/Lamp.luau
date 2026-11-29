@@ -1,10 +1,9 @@
 --!strict
--- Linterna con batería (GDD §3, Config.LampBattery). Atributos del Player: LampOn, LampBattery (0..1). Solo alumbra en la mano:
--- encenderla pone su ranura como seleccionada; cambiar de objeto la apaga (InventoryService).
+-- Linterna con batería (GDD §3, Config.LampBattery). Atributos del Player: LampOn, LampBattery (0..1). Decisión 2026-11-28: es un
+-- botón (F) y no ocupa ranura ni la mano; la luz sale de la cabeza (LampClient).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
-local Inventory = require(script.Parent:WaitForChild("Inventory"))
 
 local Lamp = {}
 
@@ -30,17 +29,9 @@ function Lamp.SetOn(player: Player, on: boolean): string?
 	if not alive(player) then
 		return "DEAD"
 	end
-	local slot = table.find(Inventory.Get(player), "Linterna")
-	if not slot then
-		player:SetAttribute("LampOn", false)
-		return "NO_LAMP"
-	end
 	if Lamp.Battery(player) <= 0 then
 		player:SetAttribute("LampOn", false)
 		return "NO_BATTERY"
-	end
-	if Inventory.HeldSlot(player) ~= slot then
-		Inventory.Select(player, slot) -- a la mano
 	end
 	player:SetAttribute("LampOn", true)
 	return nil

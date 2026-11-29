@@ -2,10 +2,9 @@
 -- Constantes compartidas (ver game_designs/GDD.md).
 -- Mejoras de la tienda (precios por nivel). Valores de prueba aprobados, no están en el GDD.
 local Upgrades = table.freeze({
-	Slot = table.freeze({ Name = "Ranura extra", Order = 1, Prices = { 120 } }), -- +1 ranura a cada miembro
 	Lamp = table.freeze({
 		Name = "Luz potente",
-		Order = 2,
+		Order = 1,
 		Prices = { 150 },
 		-- Por nivel. No sube el alcance: SpotLight.Range tiene tope real de 120, así que sería invisible.
 		BrightnessBonus = 1.5, -- sumado a LampBrightness
@@ -288,35 +287,39 @@ local Power = table.freeze({
 	AlertNotice = "¡ALERTA! Energía restablecida: vuelvan al ascensor",
 })
 
--- Inventario rápido (GDD §3; Inventory + InventoryService + SurvivalHud). Las teclas 1..N SELECCIONAN la ranura: el objeto pasa a la
--- mano (modelo GameAssets/Items/<Model>, o una pieza de color si no hay modelo). Clic izquierdo (o tocar la ranura ya elegida en
--- móvil) USA el objeto; G lo suelta. F enciende/apaga la linterna (la pone en la mano). La linterna solo alumbra en la mano.
--- Objetos y efectos: tabla de «Inventario rápido» del GDD (valores iniciales de balance; la lista de utilidades sigue en decisión).
+-- Inventario rápido (GDD §3 «Inventario rápido», decisión 2026-11-28; Inventory + InventoryService + SurvivalHud). Cinco ranuras
+-- fijas por categoría: 1 arma principal, 2 secundaria (pistola o cuerpo a cuerpo), 3 salud, 4-5 utilidades. Las teclas 1..5
+-- SELECCIONAN la ranura (el objeto pasa a la mano: GameAssets/Items/<Model> o una pieza de color). Clic izquierdo (o tocar la ranura
+-- ya elegida en móvil) USA el objeto; G lo suelta. Recoger un objeto con su categoría llena lo cambia por el que se lleva (cae al
+-- suelo). La linterna NO ocupa ranura: es la tecla F (LampService).
 local Inventory = table.freeze({
-	Slots = 4, -- GDD: 3-4, capacidad base por definir
-	MaxSlots = 5, -- con la mejora «Ranura extra» de la Parada
-	StartItems = { "Linterna" }, -- en orden de ranura
+	Slots = table.freeze({
+		table.freeze({ Category = "Primary", Label = "PRINCIPAL" }),
+		table.freeze({ Category = "Secondary", Label = "SECUNDARIA" }),
+		table.freeze({ Category = "Health", Label = "SALUD" }),
+		table.freeze({ Category = "Utility", Label = "UTILIDAD" }),
+		table.freeze({ Category = "Utility", Label = "UTILIDAD" }),
+	}),
 	UseCooldown = 0.4,
 	DropDistance = 3, -- studs delante del jugador
 	PickupDistance = 8, -- ProximityPrompt de los objetos en el suelo
 	Items = table.freeze({
-		Linterna = table.freeze({ Name = "Linterna", Code = "LUZ", Model = "Linterna", Droppable = false }),
-		Pastillas = table.freeze({
-			Name = "Pastillas estabilizadoras", Code = "PST", Price = 60, Color = Color3.fromRGB(120, 200, 230),
-			SanityRestore = 50, ShieldSeconds = 45, -- recupera 50 % y bloquea la pérdida 45 s
-		}),
 		Botiquin = table.freeze({
-			Name = "Botiquín", Code = "MED", Price = 80, Color = Color3.fromRGB(220, 60, 50),
+			Name = "Botiquín", Code = "MED", Category = "Health", Price = 80, Color = Color3.fromRGB(220, 60, 50),
 			HealFraction = 0.6, UseSeconds = 3, NoiseRadius = 25, -- 3 s de aplicación con ruido leve
 		}),
-		Bateria = table.freeze({ Name = "Batería de repuesto", Code = "BAT", Price = 40, Color = Color3.fromRGB(230, 200, 60) }),
-		Adrenalina = table.freeze({
-			Name = "Adrenalina", Code = "ADR", Price = 70, Color = Color3.fromRGB(240, 140, 40),
-			FreeSprintSeconds = 8, SanityCost = 15, -- estamina al 100 %, 8 s sin consumo y -15 % de cordura al terminar
+		Vendaje = table.freeze({
+			Name = "Vendaje", Code = "VND", Category = "Health", Price = 35, Color = Color3.fromRGB(235, 225, 200),
+			HealFraction = 0.25, UseSeconds = 1.2, NoiseRadius = 10, -- curación menor y rápida (valores de prueba)
 		}),
-		Bobina = table.freeze({ Name = "Bobina del ascensor", Code = "BOB", Color = Color3.fromRGB(200, 120, 60) }), -- objetivo (Part)
+		Bateria = table.freeze({ Name = "Batería de repuesto", Code = "BAT", Category = "Utility", Price = 40, Color = Color3.fromRGB(230, 200, 60) }),
+		Adrenalina = table.freeze({
+			Name = "Adrenalina", Code = "ADR", Category = "Utility", Price = 70, Color = Color3.fromRGB(240, 140, 40),
+			FreeSprintSeconds = 8, -- estamina al 100 % y 8 s sin consumo
+		}),
+		Bobina = table.freeze({ Name = "Bobina del ascensor", Code = "BOB", Category = "Utility", Color = Color3.fromRGB(200, 120, 60) }), -- objetivo (Part)
 		Senuelo = table.freeze({
-			Name = "Señuelo sonoro", Code = "SEÑ", Price = 50, Color = Color3.fromRGB(150, 230, 120),
+			Name = "Señuelo sonoro", Code = "SEÑ", Category = "Utility", Price = 50, Color = Color3.fromRGB(150, 230, 120),
 			Seconds = 10, NoiseRadius = 90, NoiseEvery = 1, ThrowSpeed = 55, -- arrojadizo: ruido durante 10 s
 		}),
 	}),
@@ -329,35 +332,15 @@ local LampBattery = table.freeze({
 	LowFraction = 0.2, -- por debajo, la ranura avisa en rojo
 })
 
--- Monedas liminales y suministros del mapa (LootService). Aparecen en los TreasureSpawn del mapa (provisional: el GDD aún no decide si
--- se reutilizan). Las monedas se recogen al pasar cerca y van al fondo común; los suministros se recogen con E (ocupan ranura).
+-- Monedas y suministros (LootService). Decisión 2026-11-28: el mapa ya no reparte monedas; las sueltan los enemigos al morir
+-- (CoinsPerKill, oleadas T13) y se recogen al pasar cerca. Los suministros del mapa aparecen en los TreasureSpawn libres y se
+-- recogen con E (ocupan su ranura).
 local Loot = table.freeze({
-	CoinCount = 18,
-	CoinValue = { 5, 15 },
+	CoinsPerKill = 12, -- monedas que suelta un zombi básico (GDD §3, valor inicial)
 	CoinRadius = 4.5, -- distancia de recogida automática
 	SupplyCount = 4,
-	SupplyPool = { "Bateria", "Bateria", "Pastillas", "Botiquin" },
-	SafeSupplyPool = { "Pastillas", "Botiquin", "Senuelo" }, -- una caja fuerte da monedas y uno de estos
-})
-
--- Cordura (SanityService + SanityFx). Independiente de la vida; por sí sola no mata. Valores de prueba (GDD: ritmos por definir).
-local Sanity = table.freeze({
-	Max = 100,
-	DarkDrain = 1.0, -- /s en oscuridad total con la linterna apagada (sector sin energía y sin luz tenue cerca)
-	DimLightRadius = 18, -- una luz tenue de circuito principal a esta distancia ya no es oscuridad total
-	ElevatorRegen = 1.5, -- /s dentro del ascensor
-	WitnessLoss = 20, -- ver morir a un aliado
-	WitnessRange = 70,
-	Threshold = 40, -- por debajo: alucinaciones, respiración agitada y efectos de pantalla
-	BreathEvery = { 7, 13 }, -- segundos entre respiraciones agitadas (ruido real)
-	BreathNoiseRadius = 22,
-	HallucinationEvery = { 9, 20 }, -- segundos entre pasos falsos y golpes (solo locales)
-	-- Sonidos (prefijos de Workspace.sonidos, ver Shared/Sfx). Provisionales hasta audio propio (Codex).
-	Sounds = table.freeze({
-		Breath = "Heartbeat", -- respiración agitada (el ruido real lo emite el servidor)
-		Knock = "sonido_spontaneo_variante1",
-		Steps = "sonido_spontaneo",
-	}),
+	SupplyPool = { "Bateria", "Bateria", "Vendaje", "Botiquin" },
+	SafeSupplyPool = { "Vendaje", "Botiquin", "Senuelo" }, -- una caja fuerte da monedas y uno de estos
 })
 
 -- Cabina del ascensor (CabinService + ControlStationClient; GDD §6). La batería alimenta la Estación de Control: radar, cámaras y
@@ -407,7 +390,7 @@ local Economy = table.freeze({
 	DefaultGlyph = "gauge",
 	StationUseDistance = 14, -- studs máx. a la estación (validación de remotos)
 	-- Mejoras del equipo (toda la tripulación). Los consumibles se venden según Inventory.Items[*].Price.
-	Shop = table.freeze({ Lamp = Upgrades.Lamp, Slot = Upgrades.Slot }),
+	Shop = table.freeze({ Lamp = Upgrades.Lamp }),
 })
 
 -- Sprint (SprintClient + StaminaService + MovementClient): mantener Shift (botón "Correr" en táctil) para correr gastando estamina.
@@ -723,7 +706,6 @@ return table.freeze({
 	Inventory = Inventory,
 	LampBattery = LampBattery,
 	Loot = Loot,
-	Sanity = Sanity,
 	Cabin = Cabin,
 	Rescue = Rescue,
 	Hiding = Hiding,

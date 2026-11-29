@@ -1,5 +1,12 @@
 # Fase 2 del GDD: inventario, utilidades, monedas, tienda y cordura (2026-11-28)
 
+> **Actualizado por T12 (2026-11-28).** Lo que sigue describe la versión anterior; donde choque, manda esto:
+> * **Inventario de 5 ranuras fijas por categoría** (`Config.Inventory.Slots`): 1 principal, 2 secundaria, 3 salud, 4-5 utilidades. Cada objeto tiene `Category`. Recoger un objeto con su categoría llena lo cambia por el de la mano (si es de esa categoría) o por el primero de la categoría; el viejo cae al suelo (`Inventory.AddOrSwap`). En la tienda, si la categoría está llena, la compra falla. Se quita la mejora «Ranura extra».
+> * **Linterna:** tecla `F` (botón táctil «Luz»), sin ranura ni mano; la luz sale de la cabeza. La batería se ve en la cabecera de la vida (`LUZ ON 82% [F]`).
+> * **Cordura eliminada:** `Sanity`, `SanityService`, `SanityFx`, el panel del HUD, `Config.Sanity` y las pastillas. La adrenalina ya no resta nada.
+> * **Vendaje** (salud): 25 % de vida en 1,2 s. Sustituye a las pastillas en los repartos de suministros y cajas fuertes.
+> * **Monedas:** el mapa ya no las reparte. `Config.Loot.CoinsPerKill = 12` para cuando los enemigos las suelten (T13); `LootService` sigue recogiéndolas por proximidad.
+
 Valores de prueba en `Config.Inventory`, `Config.LampBattery`, `Config.Loot`, `Config.Sanity` y `Config.Economy.Shop`. Las utilidades son las de la tabla «Inventario rápido» del GDD; la lista sigue en decisión y se cambia solo en Config (más su efecto en `InventoryService.useHeld`).
 
 ## Inventario rápido
