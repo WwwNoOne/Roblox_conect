@@ -350,3 +350,7 @@ Verificado en Play: los 31 sonidos de `Armas` cargan, cada nombre de `Config` en
 ## Rifle, bate y machete (29/11/2026)
 
 Verificado en Play con 1 cliente: rifle 34 al cuerpo + 68 a la cabeza = baja; el machete golpea a 3 zombis juntos (80 cada uno); el bate quita 55, empuja al zombi unos 2 studs (con la pared detrás) y lo deja tambaleándose; las tres armas se ven en la mano con los bloques color piel. El machete usa de momento `Katana_Aire` y `Hacha_Golpe` (no tiene sonidos propios).
+
+## Cajas de munición con color y contorno (29/11/2026)
+
+Cada tamaño tiene su color y un contorno (`Highlight`) del mismo color, y el prompt indica cuánto da: **verde** pequeña (+15 %), **azul** mediana (+30 %), **dorada** grande (+50 %). Verificado en Play.

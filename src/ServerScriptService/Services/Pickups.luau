@@ -98,6 +98,18 @@ function Pickups.SpawnItem(id: string, position: Vector3): Model?
 	end
 	local _, size = model:GetBoundingBox()
 	model:PivotTo(CFrame.new(position + Vector3.new(0, size.Y / 2 + 0.05, 0)) * CFrame.Angles(0, math.random() * math.pi * 2, 0))
+	-- Munición: contorno del color de su tamaño (cuánta da) y el porcentaje en el nombre del prompt.
+	if d.Category == "Ammo" and d.Color then
+		local hl = Instance.new("Highlight")
+		hl.Name = "AmmoOutline"
+		hl.Adornee = model
+		hl.FillColor = d.Color
+		hl.FillTransparency = 0.6
+		hl.OutlineColor = d.Color
+		hl.OutlineTransparency = 0
+		hl.DepthMode = Enum.HighlightDepthMode.Occluded
+		hl.Parent = model
+	end
 	local glow = Instance.new("PointLight")
 	glow.Name = "LootGlow"
 	glow.Range = 6
@@ -106,7 +118,7 @@ function Pickups.SpawnItem(id: string, position: Vector3): Model?
 	glow.Parent = root
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.ActionText = "Recoger"
-	prompt.ObjectText = d.Name
+	prompt.ObjectText = if d.Category == "Ammo" and d.Fill then string.format("%s · +%d %%", d.Name, math.floor(d.Fill * 100 + 0.5)) else d.Name
 	prompt.KeyboardKeyCode = Enum.KeyCode.E
 	prompt.HoldDuration = 0.2
 	prompt.MaxActivationDistance = I.PickupDistance

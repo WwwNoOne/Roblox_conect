@@ -337,17 +337,17 @@ local Inventory = table.freeze({
 		}),
 		-- Munición universal (§7): no ocupa ranura; recupera Fill de la reserva máxima de UNA arma: la de la mano si es de fuego y no
 		-- está llena, si no la del inventario con menos reserva (Weapons.AmmoTarget). Las cajas salen en el mapa; la recarga completa,
-		-- solo en la tienda.
+		-- solo en la tienda. Cada tamaño tiene su color, con contorno (Highlight) del mismo color: verde 15 %, azul 30 %, dorado 50 %.
 		MunicionP = table.freeze({
-			Name = "Munición (caja pequeña)", Code = "M15", Category = "Ammo", Fill = 0.15, Color = Color3.fromRGB(200, 170, 90),
+			Name = "Munición (caja pequeña)", Code = "M15", Category = "Ammo", Fill = 0.15, Color = Color3.fromRGB(90, 200, 100), -- verde
 			PickupSize = Vector3.new(0.7, 0.45, 0.5),
 		}),
 		MunicionM = table.freeze({
-			Name = "Munición (caja mediana)", Code = "M30", Category = "Ammo", Fill = 0.30, Color = Color3.fromRGB(215, 150, 50),
+			Name = "Munición (caja mediana)", Code = "M30", Category = "Ammo", Fill = 0.30, Color = Color3.fromRGB(70, 150, 255), -- azul
 			PickupSize = Vector3.new(1, 0.6, 0.7),
 		}),
 		MunicionG = table.freeze({
-			Name = "Munición (caja grande)", Code = "M50", Category = "Ammo", Fill = 0.50, Color = Color3.fromRGB(230, 120, 30),
+			Name = "Munición (caja grande)", Code = "M50", Category = "Ammo", Fill = 0.50, Color = Color3.fromRGB(255, 175, 40), -- dorado
 			PickupSize = Vector3.new(1.4, 0.8, 0.9),
 		}),
 		MunicionTienda = table.freeze({
@@ -870,21 +870,29 @@ local Sfx = table.freeze({
 	Hit = "bullet_hit", -- el disparo acierta a un enemigo (WeaponClient)
 })
 
--- Audio de partida: música por contexto (Sound de Workspace.sonidos, por nombre) y mezcla de los efectos del ascensor.
--- Decisión 2026-11-28: los niveles usan la música nueva del usuario (sonidos/musica_niveles/Acid Factory); se retira la antigua
--- «Horror Atmosphere» de los niveles (sigue en el lobby).
+-- Audio de partida (MusicClient): dos capas en bucle por contexto, buscadas por nombre en Workspace.sonidos (sin distinguir
+-- mayúsculas). Decisión del usuario 29/11: pistas nuevas de Workspace.sonidos.Musica_background, todo a volumen muy bajo; se
+-- retira «Acid Factory» de los niveles. Un Sound puede llevar el atributo MixGain (multiplica el volumen de su capa).
 local Audio = table.freeze({
 	Music = table.freeze({
-		Lobby = "Lobby", -- fuera de partida
+		Lobby = "Lobby", -- fuera de partida (la antigua «Horror Atmosphere» queda como Lobby_Antiguo_HorrorAtmosphere)
+		Descending = "Elevator Loop V2.02", -- el ascensor baja entre pisos
+		Stopover = "Cozy Shop", -- en la Parada
 		Levels = table.freeze({
-			Level_1 = "Acid Factory",
-			Level_2 = "Acid Factory",
-			Level_3 = "Acid Factory",
-			Level_4 = "Acid Factory",
-			Level_5 = "Acid Factory",
+			Level_1 = "Facility (Loop)",
+			Level_2 = "Liminal Space",
+			Level_3 = "Task Loop",
+			Level_4 = "Facility (Loop)",
+			Level_5 = "Liminal Space",
 		}),
-		Volume = 0.22,
-		FadeSeconds = 2.5, -- cruce entre pistas; en la Parada y los viajes la música se desvanece
+		Volume = 0.1,
+		FadeSeconds = 2.5, -- cruce entre pistas
+	}),
+	-- Capa de ambiente bajo la música (bucles cortos de zumbido).
+	Ambience = table.freeze({
+		Level = "Core loop sound",
+		Stopover = "COD Zombies perk machine humming loop",
+		Volume = 0.05,
 	}),
 	ElevatorVolume = 0.6,
 	ElevatorRollOff = 160, -- studs: los efectos del ascensor se oyen dentro y cerca, no en todo el mapa

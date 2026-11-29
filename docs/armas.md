@@ -34,5 +34,5 @@ Pendiente: probar con 2 clientes (sonido y fogonazo ajenos), ajustar sensación 
 ## Audio del usuario (2026-11-28)
 * Acierto: `Workspace.sonidos.bullet_hit` (`Config.Sfx.Hit`); si falta, el de Shapeforms.
 * Monedas: `Workspace.sonidos.coin2` (`Config.Sfx.Coin`, LootService).
-* Música de los cinco niveles: `Workspace.sonidos.musica_niveles.Acid Factory` (`Config.Audio.Music.Levels`). El lobby mantiene su pista.
+* ~~Música de los cinco niveles: «Acid Factory»~~ retirada el 29/11 (ver `Config.Audio` y MusicClient: pistas de `Musica_background`).
 * Retirados: la música antigua de nivel (`Musica_background/Nivel(1)`, `Nivel(2)`, `Pendiente(2)`), el bucle de estática `Ambiente_Instalacion` y los gemidos de tubería aleatorios de `FacilityAmbience`, el latido `Heartbeat` de la cordura y los 4 `RoomTone` de estática de radio de Level_4 (también quitados de `tools/audio/install.luau`).
