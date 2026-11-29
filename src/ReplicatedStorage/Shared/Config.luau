@@ -413,8 +413,21 @@ local Weapons = table.freeze({
 		}),
 	}),
 	AmmoIcon = "rbxassetid://95794518362848", -- bala blanca (bullet.png, generada con IA por el usuario)
-	-- Brazos de la vista en primera persona (bloques): manga oscura de operario y guante.
+	-- Brazos de la vista en primera persona. UseAvatar: antebrazos y manos del avatar R15 del jugador a tamaño fijo (decisión del
+	-- usuario 28/11; la ropa no se copia). Si el avatar no es R15, bloques de respaldo: manga oscura de operario y guante.
 	Arms = table.freeze({
+		UseAvatar = true,
+		Avatar = table.freeze({
+			HandWidth = 0.3, -- ancho de la mano (a la escala 0,55 del arma; se ajusta con Scale)
+			ForeWidth = 0.3,
+			ForeLength = 1.5,
+			-- Hacia dónde va cada codo desde la mano (espacio del arma: +X derecha, -Y abajo, +Z hacia la cámara) y giro de la mano
+			-- sobre su antebrazo (grados).
+			RightElbow = Vector3.new(0.5, -0.8, 1),
+			LeftElbow = Vector3.new(-1, -0.75, 0.8),
+			RightTwist = 0,
+			LeftTwist = 45, -- la izquierda rodea la empuñadura
+		}),
 		Sleeve = Color3.fromRGB(52, 56, 62),
 		Glove = Color3.fromRGB(32, 30, 28),
 		HandSize = Vector3.new(0.22, 0.26, 0.3),

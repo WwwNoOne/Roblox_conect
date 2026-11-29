@@ -1,8 +1,9 @@
 --!strict
 -- Armas en primera persona (GDD §3 «Combate armado», Config.Weapons, T14). Servidor: WeaponService.
 --   * Vista: con un arma en la mano (atributo HeldSlot + Config.Inventory.Items[id].Weapon) se dibuja una copia local del modelo
---     (ReplicatedStorage.WeaponModels) delante de la cámara, con brazos de bloques (manga oscura y guante, Config.Weapons.Arms)
---     en sus marcadores de mano.
+--     (ReplicatedStorage.WeaponModels) delante de la cámara, con los antebrazos y manos del avatar R15 del jugador (clonados y
+--     llevados a un tamaño fijo, Config.Weapons.Arms.Avatar) agarrando el arma por sus marcadores. Sin brazos R15 (R6 o fallo),
+--     brazos de bloques de respaldo (manga oscura y guante).
 --     Los brazos reales y el arma soldada a la mano (la ven los demás) se ocultan solo para el jugador local.
 --   * Clips de Codex (Idle, Fire, Reload) con KeyframeClips; marcadores MuzzleFX y MagazineIn para el fogonazo y el sonido.
 --   * Clic izquierdo dispara (semiautomática), botón derecho apunta (vista centrada), R recarga; sin balas recarga sola.
@@ -77,6 +78,7 @@ type View = {
 	motors: { [string]: Motor6D },
 	clips: KeyframeClips.Clips,
 	arms: { [string]: BasePart },
+	avatar: AvatarArms?, -- manos del avatar; si es nil, bloques
 	flash: PointLight,
 	flashPart: BasePart,
 	aimHeight: number, -- altura de la mira sobre la empuñadura (escalada)
@@ -107,6 +109,76 @@ local function makeArmPart(name: string, size: Vector3, color: Color3, parent: I
 	p.CastShadow = false
 	p.Parent = parent
 	return p
+end
+
+-- ===== Manos del avatar =====
+-- Cada lado: mano y antebrazo clonados, y las uniones ya escaladas (agarre de la mano, muñeca en la mano y en el antebrazo).
+type AvatarSide = { hand: BasePart, fore: BasePart, grip: CFrame, handWrist: CFrame, foreWrist: CFrame, baseDir: Vector3 }
+type AvatarArms = { right: AvatarSide, left: AvatarSide }
+
+local function attachmentCF(part: Instance, name: string, scale: Vector3): CFrame?
+	local a = part:FindFirstChild(name)
+	if not a or not a:IsA("Attachment") then
+		return nil
+	end
+	local cf = a.CFrame
+	return CFrame.new(cf.Position * scale) * cf.Rotation
+end
+
+local function cloneArmPart(src: BasePart, size: Vector3, parent: Instance): BasePart
+	local p = src:Clone()
+	p:ClearAllChildren() -- sin uniones, WrapTarget ni accesorios: solo la malla
+	p.Size = size
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = false
+	p.Massless = true
+	p.Transparency = 0
+	p.LocalTransparencyModifier = 0
+	p.Parent = parent
+	return p
+end
+
+local function buildAvatarSide(character: Model, side: "Right" | "Left", k: number, parent: Instance): AvatarSide?
+	local A = WCFG.Arms.Avatar
+	local hand = character:FindFirstChild(side .. "Hand")
+	local fore = character:FindFirstChild(side .. "LowerArm")
+	if not hand or not fore or not hand:IsA("BasePart") or not fore:IsA("BasePart") then
+		return nil
+	end
+	-- Tamaño fijo: la mano a HandWidth de ancho (uniforme); el antebrazo con ese grosor y ForeLength de largo.
+	local fh = A.HandWidth * k / hand.Size.X
+	local handScale = Vector3.new(fh, fh, fh)
+	local foreScale = Vector3.new(A.ForeWidth * k / fore.Size.X, A.ForeLength * k / fore.Size.Y, A.ForeWidth * k / fore.Size.X)
+	local grip = attachmentCF(hand, side .. "GripAttachment", handScale)
+	local handWrist = attachmentCF(hand, side .. "WristRigAttachment", handScale)
+	local foreWrist = attachmentCF(fore, side .. "WristRigAttachment", foreScale)
+	if not grip or not handWrist or not foreWrist then
+		return nil
+	end
+	-- Dirección del codo (eje +Y del antebrazo) en el espacio del marcador cuando la mano agarra sin girar.
+	local baseDir = (grip:Inverse() * handWrist * foreWrist:Inverse()).UpVector
+	return {
+		hand = cloneArmPart(hand, hand.Size * handScale, parent),
+		fore = cloneArmPart(fore, fore.Size * foreScale, parent),
+		grip = grip,
+		handWrist = handWrist,
+		foreWrist = foreWrist,
+		baseDir = baseDir,
+	}
+end
+
+-- Mano en el marcador del arma (como un Tool: mano * agarre = marcador), girada sobre el marcador para que el codo apunte a
+-- `elbow` (espacio del arma: +X derecha, -Y abajo, +Z hacia la cámara) y luego `twist` grados sobre el propio brazo. El
+-- antebrazo sale de la muñeca en línea con la mano.
+local function placeAvatarSide(s: AvatarSide, marker: CFrame, elbow: Vector3, twist: number)
+	local target = elbow.Unit
+	local rot = CFrame.fromAxisAngle(target, math.rad(twist)) * CFrame.fromRotationBetweenVectors(s.baseDir, target)
+	local handCF = marker * rot * s.grip:Inverse()
+	s.hand.CFrame = handCF
+	s.fore.CFrame = handCF * s.handWrist * s.foreWrist:Inverse()
 end
 
 local function destroyView()
@@ -146,10 +218,28 @@ local function buildView(weapon: string, def: any): View?
 	local arms: { [string]: BasePart } = {}
 	local A = WCFG.Arms
 	local k = def.Scale / 0.55 -- los brazos se pensaron para esta escala
-	arms.RightHand = makeArmPart("RightHand", A.HandSize * k, A.Glove, m)
-	arms.RightFore = makeArmPart("RightFore", A.ForeSize * k, A.Sleeve, m)
-	arms.LeftHand = makeArmPart("LeftHand", A.HandSize * k, A.Glove, m)
-	arms.LeftFore = makeArmPart("LeftFore", A.ForeSize * k, A.Sleeve, m)
+	local avatar: AvatarArms? = nil
+	local character = player.Character
+	if A.UseAvatar and character then
+		local right = buildAvatarSide(character, "Right", k, m)
+		local left = buildAvatarSide(character, "Left", k, m)
+		if right and left then
+			avatar = { right = right, left = left }
+		else
+			for _, side in { right, left } do
+				if side then
+					side.hand:Destroy()
+					side.fore:Destroy()
+				end
+			end
+		end
+	end
+	if not avatar then
+		arms.RightHand = makeArmPart("RightHand", A.HandSize * k, A.Glove, m)
+		arms.RightFore = makeArmPart("RightFore", A.ForeSize * k, A.Sleeve, m)
+		arms.LeftHand = makeArmPart("LeftHand", A.HandSize * k, A.Glove, m)
+		arms.LeftFore = makeArmPart("LeftFore", A.ForeSize * k, A.Sleeve, m)
+	end
 	-- Fogonazo.
 	local muzzle = frame:FindFirstChild("Muzzle") :: Attachment?
 	local flashPart = makeArmPart("Flash", Vector3.new(0.18, 0.18, 0.18), Color3.fromRGB(255, 210, 120), m)
@@ -174,6 +264,7 @@ local function buildView(weapon: string, def: any): View?
 		motors = KeyframeClips.Motors(m),
 		clips = clips,
 		arms = arms,
+		avatar = avatar,
 		flash = flash,
 		flashPart = flashPart,
 		aimHeight = aimHeight,
@@ -541,11 +632,31 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 	-- Brazos: mano derecha en la empuñadura, izquierda en el apoyo.
 	local rg = v.frame:FindFirstChild("RightGripAttachment") :: Attachment?
 	local sg = v.frame:FindFirstChild("SupportGripAttachment") :: Attachment?
-	if rg then
-		placeArm(v.arms.RightHand, v.arms.RightFore, rg.WorldCFrame, camCF, Vector3.new(0.35, -0.75, 1))
-	end
-	if sg then
-		placeArm(v.arms.LeftHand, v.arms.LeftFore, sg.WorldCFrame, camCF, Vector3.new(-0.55, -0.8, 0.9))
+	local av = v.avatar
+	if av then
+		local A = WCFG.Arms.Avatar
+		local rElbow, lElbow, rTwist, lTwist = A.RightElbow, A.LeftElbow, A.RightTwist, A.LeftTwist
+		if RunService:IsStudio() then -- ajuste en vivo: atributos DebugElbowR/L (Vector3) y DebugTwistR/L (grados)
+			local v1, v2 = player:GetAttribute("DebugElbowR"), player:GetAttribute("DebugElbowL")
+			local t1, t2 = player:GetAttribute("DebugTwistR"), player:GetAttribute("DebugTwistL")
+			rElbow = if typeof(v1) == "Vector3" then v1 else rElbow
+			lElbow = if typeof(v2) == "Vector3" then v2 else lElbow
+			rTwist = if type(t1) == "number" then t1 else rTwist
+			lTwist = if type(t2) == "number" then t2 else lTwist
+		end
+		if rg then
+			placeAvatarSide(av.right, rg.WorldCFrame, rElbow, rTwist)
+		end
+		if sg then
+			placeAvatarSide(av.left, sg.WorldCFrame, lElbow, lTwist)
+		end
+	else
+		if rg then
+			placeArm(v.arms.RightHand, v.arms.RightFore, rg.WorldCFrame, camCF, Vector3.new(0.35, -0.75, 1))
+		end
+		if sg then
+			placeArm(v.arms.LeftHand, v.arms.LeftFore, sg.WorldCFrame, camCF, Vector3.new(-0.55, -0.8, 0.9))
+		end
 	end
 	local mz = v.frame:FindFirstChild("Muzzle")
 	v.flashPart.CFrame = if mz and mz:IsA("Attachment") then mz.WorldCFrame else v.frame.CFrame
