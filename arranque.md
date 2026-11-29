@@ -156,3 +156,10 @@ En `Overlay.Status`, cambiar `Track.Fill.Size.X.Scale` y el texto de `Percent` a
   en `assets_build/exports/arsenal/`. Ver [armería y contrato de integración](docs/arsenal_referencias.md).
 - [ ] Importar los paquetes al place, registrar las armas en inventario y tienda y
   comprobar el encuadre y las recargas durante una partida.
+
+## Primer jefe del último piso (2026-11-29)
+
+- [x] Entregado [Investigador_Corrupto.rbxmx](assets_build/exports/jefes/Investigador_Corrupto.rbxmx),
+  con nueve clips, tres ataques y once sonidos de Toolbox verificados. La [ficha del jefe](docs/investigador_corrupto.md)
+  incluye la altura y el radio de barrido para la arena.
+- [ ] Integrar el encuentro del último piso, los tres ataques y la apertura del núcleo en Luau.

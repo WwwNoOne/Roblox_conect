@@ -123,6 +123,13 @@ La [armería de La Parada](docs/arsenal_referencias.md) contiene 30 armas low po
 rig de primera persona, clips editables y banco de sonidos. La ficha enlaza los siete paquetes
 de modelos e identifica cada arma para el inventario y la tienda.
 
+### Primer jefe del último piso
+
+El [Investigador corrupto](assets_build/exports/jefes/Investigador_Corrupto.rbxmx) es un gigante
+de 24,1 studs con bata de campo, garra mineral y núcleo que se abre durante el pulso. Incluye
+nueve clips y once sonidos de Toolbox. La [ficha del jefe](docs/investigador_corrupto.md) registra
+los marcadores, puntos de efectos, medidas para la arena y la integración pendiente.
+
 ### Arma de referencia para primera persona
 
 `Pistola_LowPoly` es un accesorio de primera persona de 1.296 triángulos. La plantilla está en `ServerStorage.GameAssets.Weapons.Pistola_LowPoly`. [Rig en Roblox](assets_build/exports/weapons/Pistola_LowPoly.rbxmx) · [GLB](assets_build/exports/weapons/Pistola_LowPoly.glb) · [Vistas en Studio](assets_build/exports/weapons/Vista_Pistola_LowPoly.jpg).
