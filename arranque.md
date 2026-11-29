@@ -163,3 +163,8 @@ En `Overlay.Status`, cambiar `Track.Fill.Size.X.Scale` y el texto de `Percent` a
   con nueve clips, tres ataques y once sonidos de Toolbox verificados. La [ficha del jefe](docs/investigador_corrupto.md)
   incluye la altura y el radio de barrido para la arena.
 - [ ] Integrar el encuentro del último piso, los tres ataques y la apertura del núcleo en Luau.
+
+## Unidad de Contención (2026-11-29)
+
+- [x] Entregado `Level_6` para el Investigador corrupto. Se verificaron en Studio las diez salas, los 930 nodos conectados de `MapNav` y el encaje de la cabina. [Mapa y contrato de integración](docs/nivel_6_contencion.md).
+- [ ] Integrar la etapa y configurar el encuentro en el lugar de Roblox.

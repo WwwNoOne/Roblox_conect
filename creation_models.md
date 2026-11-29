@@ -130,6 +130,9 @@ de 24,1 studs con bata de campo, garra mineral y núcleo que se abre durante el 
 nueve clips y once sonidos de Toolbox. La [ficha del jefe](docs/investigador_corrupto.md) registra
 los marcadores, puntos de efectos, medidas para la arena y la integración pendiente.
 
+La [Unidad de Contención](docs/nivel_6_contencion.md) es su mapa dedicado, `Level_6`.
+Contiene la arena de 100 × 100 studs, diez salas de generadores y la bahía sur del ascensor.
+
 ### Arma de referencia para primera persona
 
 `Pistola_LowPoly` es un accesorio de primera persona de 1.296 triángulos. La plantilla está en `ServerStorage.GameAssets.Weapons.Pistola_LowPoly`. [Rig en Roblox](assets_build/exports/weapons/Pistola_LowPoly.rbxmx) · [GLB](assets_build/exports/weapons/Pistola_LowPoly.glb) · [Vistas en Studio](assets_build/exports/weapons/Vista_Pistola_LowPoly.jpg).
