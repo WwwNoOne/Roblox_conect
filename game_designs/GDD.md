@@ -10,6 +10,12 @@
 >
 > **Nueva dirección de enemigos (2026-11-28).** Se aprueba como objetivo de diseño un survival horror cooperativo de acción con combate y oleadas. El combate, las oleadas y su balance están pendientes de prototipo. Se retiraron del proyecto las cinco criaturas 2.5D del prototipo y su lógica. La versión actual permite recorrer los mapas sin esas criaturas. Los mapas, los generadores y los sistemas existentes siguen disponibles para esas pruebas.
 >
+> **Decisiones tras los cambios de criaturas y bucle (2026-11-28):**
+> * **Siguiente paso:** oleadas con el zombi básico (`Zombie_Clasico`) y armas en primera persona con animaciones, empezando por `Pistola_LowPoly`; mejorar el aspecto de la vista en primera persona (brazos, arma y retroceso).
+> * **Monedas:** las sueltan los enemigos al morir. Las monedas repartidas por el mapa se retiran.
+> * **Linterna:** vuelve a ser un botón (`F`, más un botón táctil) y deja de ocupar un espacio del inventario. Conserva la batería.
+> * **Cordura:** se descarta (medidor, alucinaciones, respiración y pastillas). Es la única mecánica descartada; el resto del diseño se mantiene.
+>
 > Las secciones marcadas **[POR DEFINIR]** se detallarán más adelante. No implementarlas hasta que se definan.
 
 ## 1. Concepto
@@ -35,7 +41,7 @@ Rotación actual de prueba: `Level_1 → Parada → Level_2 → Parada → Level
 * PC: `WASD` mover, `Shift` **correr** (con estamina), `Espacio` saltar, `E` interactuar, `F` linterna. Mobile: joystick táctil + botones.
 * **Primera persona fija:** sin zoom, cuerpo visible (brazos, manos, torso, piernas) pero sin cabeza; puntito central; el cursor se libera solo en menús (tienda, panel del Ascensor) o con `Alt` izquierdo.
 * **Sprint con estamina:** mantener `Shift`; la estamina se gasta al correr y se recupera tras una pausa; al vaciarse queda agotado hasta recuperar un mínimo. **Correr hace ruido.** **[POR DEFINIR]** Qué roles reaccionan al ruido en el nuevo combate.
-* **Linterna** (`F`): luz portátil con batería; encenderla protege de la oscuridad. **[POR DEFINIR]** Qué enemigos del nuevo bestiario reaccionan a la luz.
+* **Linterna** (`F`, botón táctil en móvil): luz portátil con batería. No ocupa espacio del inventario ni la mano del arma (decisión 2026-11-28). **[POR DEFINIR]** Qué enemigos del nuevo bestiario reaccionan a la luz.
 * **Eliminado:** nadar, oxígeno, agua de Terrain, flotación, niebla por profundidad, dash.
 
 ### Temporizador
@@ -78,7 +84,7 @@ Cada nivel contiene `ElevatorDock`, `MachineSpawn`, marcadores de puzzles, `Crea
 
 ### Iluminación mixta
 * Base oscura con sombras. Los circuitos principales conservan fluorescentes tenues o intermitentes para orientarse durante persecuciones. Las salas secundarias y algunos objetivos pueden estar a oscuras, con monedas, cajas fuertes y amenazas.
-* Cada generador recupera la iluminación de su sector y reduce las zonas de desgaste de cordura. Al entrar en alerta, las luces activas cambian a rojo hasta el cierre. **[POR DEFINIR]** cadencia y opción de luz roja fija con efectos reducidos.
+* Cada generador recupera la iluminación de su sector. Al entrar en alerta, las luces activas cambian a rojo hasta el cierre. **[POR DEFINIR]** cadencia y opción de luz roja fija con efectos reducidos.
 
 ### Objetivos e interacción
 * **Generadores:** se conserva el minijuego actual de calibración de fase (detener la aguja dentro de la franja en tres fases). Se añaden dos variantes al diseño: conectar cables con sus terminales correspondientes y accionar una palanca para restablecer el circuito. El zumbido de reparación y el chispazo de fallo dan señales sonoras. **[POR DEFINIR]** Qué enemigos reaccionan a esas señales. El indicador cercano y las chispas ayudan a localizar la máquina averiada. La cantidad escala con el grupo (ejemplo: 2 en solitario, 3–4 en cooperativo). Implementado de forma provisional (2026-11-28): cada generador recibe una variante al azar, sin repetir mientras queden, y el progreso se conserva al interrumpir. La palanca obliga a soltar cuando avisa la sobrecarga. **[POR DEFINIR]** reparto definitivo de variantes y tabla por tamaño de grupo.
@@ -100,20 +106,17 @@ Cada nivel contiene `ElevatorDock`, `MachineSpawn`, marcadores de puzzles, `Crea
 * El resto del equipo recibe una pista para localizar la sala. Completar un único puzzle en la puerta libera a todos los retenidos. Una variante para probar es que desde dentro se vea una secuencia y desde fuera se introduzca en el panel, con señales disponibles para jugar sin voz.
 * El rescate es opcional y comparte los 10 minutos del piso. El equipo puede completar los objetivos y bajar sin rescatar. Si el piso termina con compañeros todavía encerrados, mueren y pasan a espectador.
 
-### Cordura
-* Medidor independiente de `Health`. Se desgasta por oscuridad y muerte de aliados. El apagón y la alerta pueden añadir presión. **[POR DEFINIR]** Cómo encajan la cordura y sus disparadores con las oleadas.
-* Por debajo del 40%, se oyen pasos falsos y golpes lejanos. La respiración agitada sí emite ruido en el mundo. Su detección depende del comportamiento que se asigne a cada enemigo. La viñeta y la aberración cromática interfieren de forma leve con la calibración. La cordura por sí sola no causa muerte.
-* Recuperación lenta y gratuita en el Ascensor o inmediata con pastillas. **[POR DEFINIR]** ritmos de desgaste y recuperación, y cómo limitar la acumulación de efectos.
+### Cordura (descartada)
+* Descartada el 2026-11-28 con la dirección de combate y oleadas. Se retiran el medidor, el desgaste por oscuridad, las alucinaciones, la respiración ruidosa y las pastillas estabilizadoras. La tensión la sostienen las oleadas, la luz y el sonido.
 
 ### Inventario rápido
-De 3 a 4 espacios por jugador (**[POR DEFINIR]** capacidad base); acceso con `1`–`4`, soltar con `G` y equivalentes táctiles. Valores iniciales de balance:
+De 3 a 4 espacios por jugador (**[POR DEFINIR]** capacidad base y si las armas usan espacios propios); acceso con `1`–`4`, soltar con `G` y equivalentes táctiles. La linterna no ocupa espacio (§3, Movimiento). Valores iniciales de balance:
 
 | Ítem | Efecto | Obtención |
 | :--- | :--- | :--- |
-| Pastillas estabilizadoras | Recuperan 50% de cordura y bloquean su pérdida durante 45 s. | Parada, cajas fuertes |
 | Botiquín | Recupera 60% de vida. Aplicación de 3 s con ruido leve. | Parada, cajas fuertes |
 | Batería de repuesto | Recarga la linterna o la Estación de Control. | Parada, estanterías |
-| Adrenalina | Recupera estamina al 100%. Da 8 s de sprint sin consumo y resta 15% de cordura al terminar. | Parada, puzzles de interruptores |
+| Adrenalina | Recupera estamina al 100% y da 8 s de sprint sin consumo. | Parada, puzzles de interruptores |
 | Señuelo sonoro | Dispositivo arrojadizo. Emite ruido durante 10 s. Su efecto sobre el nuevo bestiario queda por probar. | Parada, cajas fuertes |
 
 ### Enemigos y roles de combate
@@ -136,7 +139,7 @@ Para el primer prototipo se puede reutilizar un enemigo básico y unas pocas var
 
 ### Combate armado y cooperación
 
-El prototipo usará modelos propios para las armas.
+El prototipo usará modelos propios para las armas. La primera es `Pistola_LowPoly` (`assets_build/exports/weapons/`), animable en primera persona: sacar, disparar con retroceso, recargar e inactividad. La vista en primera persona se mejora a la vez para que brazos y arma se vean bien al apuntar y moverse.
 
 * El combate ocurre mientras se cumplen los objetivos del piso. En cooperativo, un jugador puede reparar mientras otros contienen la horda. Puede interrumpir la reparación para defenderse y retomarla con el progreso conservado según las reglas actuales.
 * La munición, la recarga y las herramientas de apoyo pueden abrir ventanas para cubrirse y coordinarse. La Estación de Control conserva inicialmente sus funciones de cámaras, radar y apoyo remoto. Se probará su utilidad con el nuevo ritmo.
@@ -145,6 +148,7 @@ El prototipo usará modelos propios para las armas.
 
 ### Oleadas y dificultad
 
+* **Primer prototipo:** oleadas solo con `Zombie_Clasico` (básico / corredor), con número, intervalo y límite de activos en `Config`. Las variantes y roles especiales llegan después.
 * Empezar con oleadas simples configurables. Alternar combinaciones de enemigos básicos y especiales con ventanas breves de menor presión. Escalar la dificultad por profundidad y tamaño del equipo.
 * Aprovechar los puntos de aparición variables y las rutas alternativas de los mapas fijos. Evitar apariciones repentinas delante del jugador y limitar los enemigos activos para impedir acumulaciones. La navegación trata las puertas cerradas como obstáculos y mantiene abiertas las rutas de vuelta al Ascensor.
 * El Ascensor es zona segura. Los enemigos no detectan ni atacan a jugadores dentro de la cabina. Si todo el equipo está dentro, los enemigos se alejan del acceso.
@@ -160,16 +164,16 @@ El prototipo usará modelos propios para las armas.
 * Reforzar el progreso de generadores y la evacuación con señales claras. La música dinámica y las alarmas pueden acompañar los cambios de intensidad. **[POR DEFINIR]** Si las bajas múltiples, las rachas o sus recompensas aportan valor sin saturar el HUD.
 
 ### Economía de partida y progreso permanente
-* **Monedas liminales:** recogida instantánea en zonas oscuras, rutas elevadas y cajas fuertes. Se suman al fondo común temporal, sin ocupar inventario ni condicionar el descenso.
+* **Monedas liminales:** las sueltan los enemigos al morir (decisión 2026-11-28; se retiran las monedas repartidas por el mapa). Recogida instantánea al pasar cerca. Se suman al fondo común temporal, sin ocupar inventario ni condicionar el descenso. Las cajas fuertes siguen dando recompensa. **[POR DEFINIR]** valor por tipo de enemigo y tiempo antes de que desaparezcan.
 * **Parada:** consumibles y mejoras temporales como mayor alcance de linterna, un espacio adicional o radar portátil. Los terminales de emergencia del mapa permiten gastar saldo en batería de cabina o una distracción remota. **[POR DEFINIR]** precios, recargas, autorización del gasto común y oferta de armas, munición y mejoras de combate.
 * **Archivos confidenciales:** cintas o disquetes opcionales en zonas peligrosas. Insertarlos en la consola del Ascensor concede moneda permanente y desbloquea historias de biomas o criaturas para consultar en el Lobby. **[POR DEFINIR]** si se pueden repetir recompensas y en qué momento se guardan.
 
 ## 4. Arquitectura de datos y eventos (Roblox)
-* **En memoria:** sala, miembros, piso, mutador y estado de la partida. La partida guarda fondo común, energía de cabina, sectores y cámaras habilitados, objetivos requeridos/completados y alerta. Cada jugador tiene vida, estamina, cordura, batería de linterna e inventario.
+* **En memoria:** sala, miembros, piso, mutador y estado de la partida. La partida guarda fondo común, energía de cabina, sectores y cámaras habilitados, objetivos requeridos/completados y alerta. Cada jugador tiene vida, estamina, batería de linterna, inventario y armas.
 * **DataStore:** moneda permanente, archivos desbloqueados y cosméticos. El dinero y equipo temporal se reinician con la partida.
-* **Servidor:** valida interacción, distancia, minijuegos, inventario, recogida, gasto, batería, ruido, guardado y cierre del piso. El cliente presenta controles, HUD, sonidos y alucinaciones locales. El ruido ficticio de las alucinaciones no alimenta la IA.
+* **Servidor:** valida interacción, distancia, minijuegos, inventario, recogida, gasto, batería, ruido, guardado y cierre del piso. El cliente presenta controles, HUD y sonidos.
 * **Combate y oleadas propuestos.** El servidor será responsable de validar disparos, recargas y daño, y de controlar las apariciones y el estado de las oleadas. El cliente presentará las animaciones, señales, sonido y HUD de combate. **[POR DEFINIR]** Contratos de eventos, datos de armas y oleadas, y replicación.
-* **Eventos del diseño:** `CreateRoom`, `JoinRoom`, `StartRun`, `RequestPurchase`, `RepairMachine`, `SubmitPuzzle`, `SubmitHack`, `ControlAction`, `UpdateHUD` y `RunEnded`. Al migrar, revisar los contratos reales y retirar los flujos antiguos de depósito, venta y cuota. El HUD muestra energía, objetivos, reloj, cordura, inventario y saldo. Límite documentado de 20 Hz por cliente (ver `Docs/CLAUDE.md`).
+* **Eventos del diseño:** `CreateRoom`, `JoinRoom`, `StartRun`, `RequestPurchase`, `RepairMachine`, `SubmitPuzzle`, `SubmitHack`, `ControlAction`, `UpdateHUD` y `RunEnded`. Al migrar, revisar los contratos reales y retirar los flujos antiguos de depósito, venta y cuota. El HUD muestra energía, objetivos, reloj, inventario, munición y saldo. Límite documentado de 20 Hz por cliente (ver `Docs/CLAUDE.md`).
 
 ## 5. Rejugabilidad (sin generación procedural)
 1. **Spawns variables:** varios puntos posibles para monedas, suministros, archivos, cajas fuertes, generadores y terminales; en cada partida se activa un subconjunto aleatorio.
@@ -194,15 +198,15 @@ Estación **integrada en la cabina** del Ascensor (decisión 2026-11-28), para q
 
 ## 7. Hoja de ruta sugerida (MVP)
 
-1. Reutilizar la fábrica, sus generadores y la iluminación por sectores. Elegir un enemigo básico del inventario disponible.
-2. Probar un arma funcional con daño, recarga y feedback sonoro. Añadir oleadas simples con límite de enemigos activos y probar unas pocas variantes cuando aporten decisiones distintas.
+1. Reutilizar la fábrica, sus generadores y la iluminación por sectores. Enemigo básico: `Zombie_Clasico`.
+2. Probar un arma funcional (`Pistola_LowPoly`, animada en primera persona) con daño, recarga y feedback sonoro. Los enemigos sueltan monedas. Añadir oleadas simples con límite de enemigos activos y probar unas pocas variantes cuando aporten decisiones distintas.
 3. Validar reparación bajo presión, evacuación y descenso en solitario y cooperativo. En una prueba de dos pisos incluir el rescate, la Parada y el rol del Operador.
-4. Ajustar navegación, rendimiento en móvil, munición, dificultad, tiempo de reparación, reloj y cordura. Ampliar el bestiario y las mejoras cuando esté validado el bucle de reparar, combatir, sobrevivir y descender.
+4. Ajustar navegación, rendimiento en móvil, munición, dificultad, tiempo de reparación y reloj. Ampliar el bestiario y las mejoras cuando esté validado el bucle de reparar, combatir, sobrevivir y descender.
 5. Ampliar mutadores, archivos, progreso permanente y cosméticos según el resultado de esas pruebas.
 
 ## 8. Alcance
 
-El diseño incorpora combate armado y oleadas a la estructura existente de lobby, mapas fijos, primera persona, linterna, generadores, iluminación por sectores, inventario, Ascensor, rescate y traslado entre pisos. Se probarán el temporizador, los escondites, la cordura y la Estación de Control con el nuevo ritmo. El quinto mapa es el último disponible para el prototipo. El alcance deja fuera los tesoros pesados y su cuota, el rescate de NPCs, la generación procedural de salas y los sistemas oceánicos del prototipo anterior.
+El diseño incorpora combate armado y oleadas a la estructura existente de lobby, mapas fijos, primera persona, linterna, generadores, iluminación por sectores, inventario, Ascensor, rescate y traslado entre pisos. Se probarán el temporizador, los escondites y la Estación de Control con el nuevo ritmo. El quinto mapa es el último disponible para el prototipo. El alcance deja fuera la cordura, los tesoros pesados y su cuota, el rescate de NPCs, la generación procedural de salas y los sistemas oceánicos del prototipo anterior.
 
 ## 9. Monetización
 * **Dirección:** el juego es cooperativo y admite compras que ayuden durante la partida. También habrá opciones cosméticas por moneda permanente o Robux, como modelos de linterna, colores de haz y marcos de perfil.
