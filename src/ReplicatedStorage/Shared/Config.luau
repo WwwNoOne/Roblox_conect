@@ -416,17 +416,21 @@ local Waves = table.freeze({
 -- Campos: Damage (por perdigón si Pellets > 1), FireInterval (s), Auto (mantener el clic), MagSize/ReserveStart/ReserveMax,
 -- ReloadSeconds (por cartucho si ReloadPerShell), Spread (grados de cono a la cadera; × AimSpread apuntando), Falloff (daño pleno
 -- hasta Start studs, baja hasta ×Min en End), Melee (sin munición: Range, Radius, MaxTargets, ContactTime = marcador Contact).
--- Vista: HipOffset/AimOffset desde la cámara, Scale del modelo, RecoilKick (studs) y RecoilPitch (grados), Pitch del sonido.
+-- Vista: HipOffset/AimOffset desde la cámara, Scale del modelo, RecoilKick (studs) y RecoilPitch (grados).
 -- Valores de prueba.
--- Sonidos de Shapeforms Audio (subidos como audio de la experiencia). Subfusil y escopeta los usan con otro tono (Pitch) hasta
--- tener los suyos.
-local GunSounds = table.freeze({
-	Fire = "rbxassetid://118929150684929", -- «Pistol Fire Longer Tail»
-	Empty = "rbxassetid://93457860586891", -- «Empty Clip Burst»
-	MagIn = "rbxassetid://71274913532421", -- «Insert Clip»
-	Slide = "rbxassetid://136377311832323", -- «Mechanical»
-	HitMarker = "rbxassetid://118149081773716", -- «Hit Marker»
-})
+-- Sonidos de las armas: Sound de Workspace.sonidos.Armas/<arma> buscados por prefijo del nombre (Sfx; con varias variantes
+-- _1, _2... se elige una al azar). Disparos y recargas: «Snake's Authentic Gun Sounds» (F8 Studios, uso comercial libre); cuerpo
+-- a cuerpo: sonidos del usuario. Claves: Fire, Empty, MagOut, MagIn, Slide (fin de recarga), Cycle (palanca), Shell (cartucho),
+-- Swing (golpe al aire), Hit (golpe que acierta).
+local function gunSounds(prefix: string)
+	return table.freeze({
+		Fire = prefix .. "_Disparo",
+		Empty = "Arma_Vacia",
+		MagOut = prefix .. "_CargadorFuera",
+		MagIn = prefix .. "_CargadorDentro",
+		Slide = prefix .. "_Corredera",
+	})
+end
 local Weapons = table.freeze({
 	Pistola = table.freeze({
 		Model = "Pistola_LowPoly", -- ServerStorage.GameAssets.Weapons (con ClipsEditables: Idle, Fire, Reload)
@@ -445,7 +449,7 @@ local Weapons = table.freeze({
 		Scale = 0.44, -- la plantilla mide 2,2 studs; en la vista se reduce (ajuste del usuario: -20 %)
 		RecoilKick = 0.09, -- studs hacia atrás por disparo
 		RecoilPitch = 4, -- grados hacia arriba por disparo
-		Sounds = GunSounds,
+		Sounds = gunSounds("Pistola"),
 	}),
 	Subfusil = table.freeze({
 		Model = "MP5_LowPoly", -- clips Idle, Fire, Reload (MagazineOut, MagazineIn)
@@ -466,8 +470,7 @@ local Weapons = table.freeze({
 		Scale = 0.3,
 		RecoilKick = 0.05,
 		RecoilPitch = 1.6,
-		Pitch = 1.25,
-		Sounds = GunSounds,
+		Sounds = gunSounds("Subfusil"),
 	}),
 	Escopeta = table.freeze({
 		Model = "Escopeta_LowPoly", -- clips Idle, Fire, Cycle (CycleBeat), Reload (ReloadBeat: entra un cartucho)
@@ -491,8 +494,12 @@ local Weapons = table.freeze({
 		Scale = 0.27,
 		RecoilKick = 0.22,
 		RecoilPitch = 8,
-		Pitch = 0.72,
-		Sounds = GunSounds,
+		Sounds = table.freeze({
+			Fire = "Escopeta_Disparo",
+			Empty = "Arma_Vacia",
+			Cycle = "Escopeta_Palanca",
+			Shell = "Escopeta_Cartucho",
+		}),
 	}),
 	Cuchillo = table.freeze({
 		Model = "Cuchillo_LowPoly", -- clips Idle, Slash (marcador Contact), Inspect
@@ -510,15 +517,15 @@ local Weapons = table.freeze({
 		Scale = 0.36,
 		RecoilKick = 0,
 		RecoilPitch = 0,
-		Sounds = GunSounds,
+		Sounds = table.freeze({ Swing = "Cuchillo_Aire", Hit = "Cuchillo_Golpe" }),
 	}),
 	-- Multiplicadores por zona (§5). La zona sale del atributo HitZone de la pieza o de su nombre (Head/Eye/Mouth, Arm/Hand, Leg/Foot).
 	Zones = table.freeze({ Head = 2, WeakPoint = 2.5, Torso = 1, Arm = 0.85, Leg = 0.75, Armor = 0.35 }),
 	AmmoIcon = "rbxassetid://95794518362848", -- bala blanca (bullet.png, generada con IA por el usuario)
-	-- Brazos de la vista en primera persona. UseAvatar: antebrazos y manos del avatar R15 del jugador a tamaño fijo (decisión del
-	-- usuario 28/11; la ropa no se copia). Si el avatar no es R15, bloques de respaldo: manga oscura de operario y guante.
+	-- Brazos de la vista en primera persona. Decisión del usuario (29/11): bloques color piel (mano y antebrazo), iguales para
+	-- todos. UseAvatar = true vuelve a las manos del avatar R15 a tamaño fijo (28/11).
 	Arms = table.freeze({
-		UseAvatar = true,
+		UseAvatar = false,
 		Scale = 0.8, -- tamaño de los brazos de la vista, igual para todas las armas (0,44 / 0,55 de la pistola)
 		Avatar = table.freeze({
 			HandWidth = 0.3, -- ancho de la mano (a la escala 0,55 del arma; se ajusta con Scale)
@@ -531,8 +538,9 @@ local Weapons = table.freeze({
 			RightTwist = 0,
 			LeftTwist = 45, -- la izquierda rodea la empuñadura
 		}),
-		Sleeve = Color3.fromRGB(52, 56, 62),
-		Glove = Color3.fromRGB(32, 30, 28),
+		Sleeve = Color3.fromRGB(224, 172, 135), -- antebrazo (piel)
+		Glove = Color3.fromRGB(214, 160, 122), -- mano (piel, un tono más oscuro)
+		Material = Enum.Material.SmoothPlastic,
 		HandSize = Vector3.new(0.22, 0.26, 0.3),
 		ForeSize = Vector3.new(0.26, 0.26, 1.6),
 	}),

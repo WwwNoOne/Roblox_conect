@@ -23,7 +23,6 @@ Valores en `Config.Weapons` y `Config.Inventory.Items`. Código: `WeaponService`
 
 Pendiente en el prototipo:
 * Sin modelo todavía: rifle de asalto equilibrado, bate y machete (pedir a Codex).
-* Sonidos propios del subfusil, la escopeta y el cuchillo. Ahora el subfusil y la escopeta usan el disparo de la pistola con otro tono, y el cuchillo no suena al golpear el aire.
 * Puños como último recurso, granada y botiquín en la mano.
 
 ## 1. Objetivo del sistema
@@ -324,3 +323,23 @@ El combate debe ser rápido, contundente y satisfactorio, y complementar el cicl
 * Vista en primera persona del subfusil, la escopeta y el cuchillo, y HUD correctos (el cuchillo muestra «— · [CLIC] ATACAR»).
 * **Corregido:** el zombi solo podía recibir disparos en la caja de la raíz, porque la plantilla trae todas las piezas con `CanQuery = false`, y nunca había habido disparos a la cabeza. Ahora `Enemies.Spawn` activa las piezas del cuerpo y desactiva la raíz.
 * Sin probar: el disparo automático manteniendo el ratón (las sondas no pueden pulsar), la compra en la Parada (la está modelando el usuario) y 2 clientes.
+
+## Sonidos y brazos (29/11/2026, tarde)
+
+Los sonidos de las armas están en el lugar, en `Workspace.sonidos.Armas`, con una carpeta por arma. `Config.Weapons.<arma>.Sounds` los busca por el principio del nombre (`Sfx`), así que se pueden cambiar desde Studio sin tocar código. Con varias variantes (`_1`, `_2`) se elige una al azar.
+
+| Carpeta | Sonidos | Origen |
+| --- | --- | --- |
+| Pistola | `Pistola_Disparo`, `_CargadorFuera`, `_CargadorDentro`, `_Corredera` | Snake (.22LR, Angel Mag, Semi 22LR Rack) |
+| Subfusil | `Subfusil_Disparo`, `_CargadorFuera`, `_CargadorDentro`, `_Corredera` | Snake (5.56 aislado, AR) |
+| Escopeta | `Escopeta_Disparo`, `_Palanca` (clip `Cycle`), `_Cartucho` (cada cartucho) | Snake (7.62x54R, Lever, Pump Shell) |
+| Rifle | `Rifle_Disparo`, `_CargadorFuera`, `_CargadorDentro`, `_Corredera` | Snake (7.62x39, AK). Preparado para el rifle. |
+| Cuchillo | `Cuchillo_Aire` (al atacar), `Cuchillo_Golpe_1/2` (al acertar) | Usuario |
+| Bate, Katana, Hacha, Martillo, Motosierra | `<Arma>_Aire`, `<Arma>_Golpe_n`, `Hacha_Suelo`, `Motosierra_Bucle` | Usuario (preparados para cuando haya modelos) |
+| Comun | `Arma_Vacia` (sin balas, Shapeforms), `bullet_hit` (acierto con arma de fuego) | Shapeforms / usuario |
+
+Los sonidos del usuario se renombraron; el nombre original queda en su atributo `Original`. Los MP3 de Snake subidos (assetIds) están en `assets_build/_privado/sonidos_armas/subir/ids.json`, fuera de git.
+
+**Brazos en primera persona:** vuelven a ser bloques (mano y antebrazo) color piel, iguales para todos (`Config.Weapons.Arms`: `UseAvatar = false`, `Sleeve`/`Glove`). Con `UseAvatar = true` se recuperan las manos del avatar.
+
+Verificado en Play: los 31 sonidos de `Armas` cargan, cada nombre de `Config` encuentra su sonido y los bloques se ven con la pistola y la escopeta. Falta oírlos disparando de verdad (con el ratón).

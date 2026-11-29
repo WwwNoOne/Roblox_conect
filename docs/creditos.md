@@ -9,4 +9,5 @@ Texto para la descripción de la experiencia y la pantalla de créditos del Lobb
 ## Opcionales (agradecimiento)
 * Military game icons by PIXARTS – https://pixarts.store
 * Sound effects by Shapeforms Audio
+* Gun sounds by SnakeF8 (F8 Studios) – https://f8studios.itch.io (Snake's Authentic Gun Sounds)
 * Weapon UI Interfaces by SkillerS

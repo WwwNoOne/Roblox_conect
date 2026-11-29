@@ -13,6 +13,8 @@ Paquetes que dejó el usuario en `assets_build/` del worktree `main` (sin versio
 | `Essentials-scifi-ui.zip` | Dos hojas de UI sci-fi | — | **Sin licencia publicada: no se usa** |
 | `FREE.zip` ([Minimal Game Icons Pack](https://sungraphica.itch.io/minimal-game-icons-pack), SunGraphica) | Dos sets de ~100 iconos PNG/SVG | Iconos generales del HUD y menús | **Comercial sí; crédito pedido «siempre que sea posible»** (se incluye). No revender ni redistribuir los originales. |
 | `bullet.png` | Icono de bala 512×512 | Contador de munición | **Libre**: generado con IA por el usuario. |
+| `sonidos_armas/Snake's Authentic Gun Sounds And More.zip` ([F8 Studios](https://f8studios.itch.io/snakes-authentic-gun-sounds), 29/11) | Disparos .22LR, 5.56, 7.62 (completos y aislados), recargas, palanca, corredera | **En uso**: disparos y recargas de pistola, subfusil, escopeta y rifle | **Comercial sí, sin crédito obligatorio** (página: «can be used commercially, and credit is not needed»; el autor lo llama dominio público en un comentario). |
+| `sonidos_armas/GunSoundPack1.zip` (29/11) | 8 disparos .ogg (pistola, semiautomática, subfusil, francotirador) | — | **Origen y licencia desconocidos: no se usa** hasta saber de dónde viene. |
 
 Licencias confirmadas con el usuario el 2026-11-28. El repositorio es público: ningún archivo de estos paquetes se sube a git; se suben a Roblox con Open Cloud y en git solo queda el `assetId`. Los créditos obligatorios están en [creditos.md](creditos.md).
 

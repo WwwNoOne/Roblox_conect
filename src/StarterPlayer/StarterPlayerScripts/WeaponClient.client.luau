@@ -38,20 +38,11 @@ local WCFG = Config.Weapons :: any
 local ARM_PARTS = { "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperArm", "LeftLowerArm", "LeftHand", "Right Arm", "Left Arm" }
 
 -- ===== Sonidos =====
-local function playSound(id: string, volume: number, parent: Instance?, pitch: number?)
-	local s = Instance.new("Sound")
-	s.SoundId = id
-	s.Volume = volume
-	s.PlaybackSpeed = pitch or 1
-	s.Parent = parent or SoundService
-	if s.Parent:IsA("BasePart") or s.Parent:IsA("Attachment") then
-		s.RollOffMaxDistance = 250
-		s.RollOffMinDistance = 12
+-- Sonido de arma por nombre (Workspace.sonidos.Armas, Config.Weapons.<arma>.Sounds). Con `parent` = BasePart es 3D.
+local function playSound(name: string?, volume: number, parent: Instance?)
+	if name then
+		Sfx.Play(name, parent, volume, if parent then 250 else nil)
 	end
-	s:Play()
-	s.Ended:Connect(function()
-		s:Destroy()
-	end)
 end
 
 -- ===== HUD de munición y marcador de impacto =====
@@ -131,7 +122,7 @@ local function makeArmPart(name: string, size: Vector3, color: Color3, parent: I
 	p.Name = name
 	p.Size = size
 	p.Color = color
-	p.Material = Enum.Material.Fabric
+	p.Material = WCFG.Arms.Material or Enum.Material.SmoothPlastic
 	p.Anchored = true
 	p.CanCollide = false
 	p.CanQuery = false
@@ -427,6 +418,7 @@ local function fire()
 		lastShotAt = now
 		weaponFire:FireServer(origin, dir)
 		playClip(v.def.AttackClip or "Slash")
+		playSound(v.def.Sounds.Swing, 0.7)
 		return
 	end
 	local mag = ammo(v.weapon)
@@ -439,7 +431,7 @@ local function fire()
 	lastShotAt = now
 	local aimingNow = aiming > 0.5
 	weaponFire:FireServer(origin, dir, aimingNow)
-	playSound(v.def.Sounds.Fire, 0.9, nil, v.def.Pitch)
+	playSound(v.def.Sounds.Fire, 0.9)
 	playClip("Fire")
 	recoilBack += v.def.RecoilKick
 	recoilPitch += v.def.RecoilPitch * (if aimingNow then 0.6 else 1)
@@ -458,10 +450,10 @@ end
 -- Confirmación del servidor: marca y sonido de acierto.
 weaponHit.OnClientEvent:Connect(function(kind: string)
 	showHit(kind)
-	-- Sonido de acierto del usuario (Workspace.sonidos.bullet_hit, Config.Sfx.Hit); si falta, el de Shapeforms.
-	if not Sfx.Play(Config.Sfx.Hit, nil, if kind == "Kill" then 1 else 0.8) then
-		playSound(WCFG.Pistola.Sounds.HitMarker, 0.7)
-	end
+	-- Cuerpo a cuerpo: el golpe del arma (Cuchillo_Golpe...); armas de fuego: el acierto del usuario (bullet_hit, Config.Sfx.Hit).
+	local v = view
+	local meleeHit = v and v.def.Melee and v.def.Sounds.Hit
+	playSound(meleeHit or Config.Sfx.Hit, if kind == "Kill" then 1 else 0.8)
 end)
 
 -- ===== Entrada =====
@@ -533,11 +525,11 @@ weaponShot.OnClientEvent:Connect(function(shooter: Player, weapon: string, from:
 	local held = character and character:FindFirstChild("HeldItem")
 	local at = if held and held:IsA("Model") and held.PrimaryPart then held.PrimaryPart else (character and character:FindFirstChild("Head"))
 	local def = WCFG[weapon]
-	if type(def) ~= "table" or not def.Sounds then
+	if type(def) ~= "table" or not def.Sounds or not def.Sounds.Fire then
 		def = WCFG.Pistola
 	end
 	if at and at:IsA("BasePart") then
-		playSound(def.Sounds.Fire, 0.9, at, def.Pitch)
+		playSound(def.Sounds.Fire, 0.9, at)
 		local light = Instance.new("PointLight")
 		light.Color = Color3.fromRGB(255, 200, 120)
 		light.Range = 14
@@ -662,6 +654,10 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 		end
 	end
 	if isReloading and clip ~= "Reload" and clip ~= "Fire" then
+		local rc0 = v.clips.Reload
+		if not v.def.ReloadPerShell and not (rc0 and rc0.markers.MagazineOut) then
+			playSound(v.def.Sounds.MagOut, 0.7) -- el clip no marca cuándo sale el cargador: al empezar
+		end
 		local rc = v.clips.Reload
 		playClip("Reload", if rc and rc.length > 0 then rc.length / v.def.ReloadSeconds else 1)
 	elseif not isReloading and clip == "Reload" then
@@ -692,10 +688,14 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 						v.flash.Enabled = false
 						v.flashPart.Transparency = 1
 					end)
-				elseif marker == "MagazineIn" or marker == "ReloadBeat" then
-					playSound(v.def.Sounds.MagIn, 0.7, nil, if marker == "ReloadBeat" then 0.85 else 1)
+				elseif marker == "MagazineOut" then
+					playSound(v.def.Sounds.MagOut, 0.7)
+				elseif marker == "MagazineIn" then
+					playSound(v.def.Sounds.MagIn, 0.7)
+				elseif marker == "ReloadBeat" then
+					playSound(v.def.Sounds.Shell or v.def.Sounds.MagIn, 0.7)
 				elseif marker == "CycleBeat" then
-					playSound(v.def.Sounds.Slide, 0.7, nil, 0.8)
+					playSound(v.def.Sounds.Cycle or v.def.Sounds.Slide, 0.7)
 				end
 			end
 		end
