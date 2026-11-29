@@ -81,7 +81,8 @@ Implementadas las 3 categorías 2.5D (ver [criaturas.md](docs/criaturas.md) e [i
 | Reutilizable | Submarino transitable A01 v2 → renombrar a **Ascensor** (ver tabla en el manifiesto) | Codex |
 | Reutilizable | Tesoros small/medium/large (A03) | Codex |
 | Por revisar | Kits de salas y pasillos industriales como base liminal | Codex |
-| Pendiente | `Level_1` liminal, `Parada`, `machine_comm`, `puzzle_door`, `puzzle_chest` | Codex |
+| Exportado | [`Parada`](assets_build/exports/Parada.rbxmx) | Codex |
+| Pendiente | `Level_1` liminal, `machine_comm`, `puzzle_door`, `puzzle_chest` | Codex |
 | Hecho (sin probar) | Retirar agua/oxígeno/presión/casco del código; correr | Claude |
 | Hecho | Puertas con panel de interruptores (`Puerta*`) | Claude |
 | Pendiente | Máquinas de comunicación | Claude |
@@ -110,3 +111,9 @@ Implementadas las 3 categorías 2.5D (ver [criaturas.md](docs/criaturas.md) e [i
 ## Retirada del prototipo 2.5D (28/11/2026)
 
 Se retiraron Agresivo, Acosador, Acechador, SujetoFeliz y Acosador del Tramo Final. Salieron del proyecto sus modelos, sprites, sonidos propios, la IA, el screamer, la música de persecución y la alucinación que reutilizaba al Acosador. Se conservaron los marcadores y el diagnóstico de navegación de los mapas, la música ambiental y los efectos de cordura independientes. El [GDD](game_designs/GDD.md) define el próximo prototipo de combate y oleadas.
+
+## Mapa de tienda Parada (29/11/2026)
+
+- [x] Exportado [Parada.rbxmx](assets_build/exports/Parada.rbxmx). Importar el modelo `Parada` dentro de `Workspace.Maps` y guardar el place. Incluye `ElevatorDock` como pivote, `Platform`, `Bounds` y la vendedora R6 con las secuencias editables `Idle` y `Saludo` en `Vendedora.ClipsEditables`.
+- [x] Comprobado en Studio con una copia temporal de la cabina y la puerta abierta. 273 muestras verificaron suelo y altura libre entre la cabina y el mostrador. Studio aceptó ambas secuencias.
+- [ ] Integración Luau. Habilitar salir y volver a la cabina durante `Stopover`. Conectar `Parada.ShopStation.PromptAttachment` con la tienda existente y adaptar la validación de ubicación para que el equipo pueda comprar desde el mostrador. Configurar la reproducción de los clips de la vendedora.
