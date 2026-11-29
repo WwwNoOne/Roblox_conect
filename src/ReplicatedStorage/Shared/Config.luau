@@ -61,6 +61,7 @@ local Run = table.freeze({
 		-- Generators fija cuántos hay y hacen falta todos; WaveScale reduce las oleadas (enemigos de los otros pisos, Waves.Pools).
 		table.freeze({
 			Kind = "Level", Map = "Level_6", Generators = 10, Boss = "Investigador_Corrupto", LevelSeconds = 900, WaveScale = 0.5,
+			GeneratorLoot = "MunicionG", -- una caja grande de munición junto a cada generador (decisión 29/11)
 		}), -- Unidad de Contención (final)
 	}),
 })

@@ -415,8 +415,11 @@ RunService.RenderStepped:Connect(function(dt)
 		while #powerCells < needed do
 			table.insert(powerCells, new("Frame", { Size = UDim2.fromOffset(40, 8), BackgroundColor3 = PAPER, BorderSizePixel = 0 }, powerRow))
 		end
+		-- Con muchos generadores (último piso: 10) las celdas se estrechan para caber en el panel.
+		local cellW = math.min(40, math.floor((powerRow.AbsoluteSize.X - 6 * (needed - 1)) / math.max(needed, 1)))
 		for i, c in powerCells do
 			c.Visible = i <= needed
+			c.Size = UDim2.fromOffset(math.max(cellW, 6), 8)
 			c.BackgroundColor3 = if i <= doneP then GREEN else PAPER
 			c.BackgroundTransparency = if i <= doneP then 0 else 0.85
 		end

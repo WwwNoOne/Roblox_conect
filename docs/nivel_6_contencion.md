@@ -76,6 +76,6 @@ python3 tools/levelgen/containment_plan.py
   - Derrota con las juntas intactas y la alerta al completar los objetivos.
   - La palanca da victoria y a los 8 s se vuelve al lobby.
 - **Pendiente:**
-  - El mapa no tiene `TreasureSpawn`, así que no aparecen cajas de munición ni botiquines.
+  - El mapa no tiene `TreasureSpawn`. En su lugar, cada generador tiene al lado una caja grande de munición (`Stages[].GeneratorLoot = "MunicionG"`, `LootService`). No hay botiquines en el piso.
   - Ajustar la vida y el daño del jefe jugando.
   - Probar con 2 jugadores.
