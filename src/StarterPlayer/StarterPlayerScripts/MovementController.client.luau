@@ -8,6 +8,8 @@
 --   * Agacharse (C / B / botón táctil, alterna): más lento, sin saltar, cámara baja (CameraMotion) y los enemigos te oyen a menos
 --     distancia (atributo Crouching del servidor). No te levantas si hay techo encima; Espacio también te levanta.
 --   * Aterrizajes: mide la velocidad de caída; un golpe fuerte frena un momento y reproduce la animación de aterrizaje.
+--   * Habilidades de enemigos (WaveService): ralentización (atributos SlowUntil = hora de servidor, SlowFactor) y empujón
+--     (PlayerHit con un vector: velocidad breve hacia fuera; la raíz es del cliente, así que lo aplica él).
 -- Publica todo en MotionState para la cámara, el sonido y el HUD, y el atributo local "Gait" en el personaje (lo lee Animate2).
 local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
@@ -22,6 +24,7 @@ local SP = Config.Sprint
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local setSprint = remotes:WaitForChild("SetSprint") :: RemoteEvent
 local setStance = remotes:WaitForChild("SetStance") :: RemoteEvent
+local playerHit = remotes:WaitForChild("PlayerHit") :: RemoteEvent
 
 local player = Players.LocalPlayer
 MotionState.walkSpeed = M.WalkSpeed
@@ -265,6 +268,10 @@ RunService.Heartbeat:Connect(function(dt)
 	if h.MaxHealth > 0 and h.Health / h.MaxHealth < M.LowHealthFraction then
 		target *= M.LowHealthFactor
 	end
+	local enemySlow = player:GetAttribute("SlowUntil")
+	if type(enemySlow) == "number" and workspace:GetServerTimeNow() < enemySlow then
+		target *= math.clamp(tonumber(player:GetAttribute("SlowFactor")) or 1, 0.1, 1)
+	end
 	if now < slowUntil then
 		local t = (now - slowStart) / math.max(slowUntil - slowStart, 0.01)
 		target *= M.HardLandSlowFactor + (1 - M.HardLandSlowFactor) * t
@@ -313,4 +320,27 @@ RunService.Heartbeat:Connect(function(dt)
 	if character and character:GetAttribute("Gait") ~= gait then
 		character:SetAttribute("Gait", gait)
 	end
+end)
+
+-- Empujón de un enemigo (Timbre, Bastión): velocidad hacia fuera durante un instante.
+playerHit.OnClientEvent:Connect(function(_damage: unknown, push: unknown)
+	local r = root
+	if typeof(push) ~= "Vector3" or not r or not r.Parent then
+		return
+	end
+	local att = Instance.new("Attachment")
+	att.Parent = r
+	local lv = Instance.new("LinearVelocity")
+	lv.Attachment0 = att
+	lv.RelativeTo = Enum.ActuatorRelativeTo.World
+	lv.VelocityConstraintMode = Enum.VelocityConstraintMode.Plane
+	lv.PrimaryTangentAxis = Vector3.xAxis
+	lv.SecondaryTangentAxis = Vector3.zAxis
+	lv.PlaneVelocity = Vector2.new(push.X, push.Z)
+	lv.MaxForce = 1e5
+	lv.Parent = r
+	task.delay(0.18, function()
+		lv:Destroy()
+		att:Destroy()
+	end)
 end)

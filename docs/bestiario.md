@@ -76,3 +76,23 @@ Los 39 IDs cargaron en el lugar de Studio de este proyecto con duración positiv
 ## Verificación de entrega
 
 Studio deserializó los 15 archivos con `SerializationService`. Se comprobó la raíz, seis `Motor6D` por rig, los enlaces de los adornos y la lectura de los 69 clips mediante el módulo `KeyframeClips` del juego. Se verificaron el cierre de los bucles y los tiempos de los marcadores de contacto, aviso y efecto. El combate, la reproducción de sonido en partida y las oleadas con estos modelos quedan pendientes de integración y prueba.
+
+## Integración en el juego (29/11, Claude)
+
+- **Plantillas:** los 15 modelos están en `ServerStorage.GameAssets.Creatures` del lugar (hay que guardar el lugar). Rojo pierde el `PrimaryPart` al importar; `Enemies` lo repone con la `HumanoidRootPart`.
+- **Estadísticas y pisos:** `Config.Waves.Enemies` guarda la vida, las velocidades, el daño y la habilidad de cada tipo. `Config.Waves.Pools` define qué sale en cada mapa, con peso, oleada mínima y tope de vivos por tipo. La vida sube un 10 % por nivel de profundidad (`HealthPerLevel`). El zombi clásico solo aparece en el nivel 1.
+- **Habilidades:** el enemigo se para y marca en el suelo el área de efecto, un círculo o una franja de neón en `Workspace.EnemyFx`. El efecto se resuelve en el marcador `Release` del clip `Special`.
+  - Daño en área: Bastión, Bomba y Timbre.
+  - Franja: Vigía, Celador, Topiario, Custodio y Retrato. La franja de la Vigía, el Celador y el Retrato se corta en la primera pared y necesita línea de visión.
+  - Ralentización: Celador y Topiario, con los atributos `SlowUntil` y `SlowFactor` del jugador, que lee `MovementController`.
+  - Empujón: Bastión y Timbre, mediante `PlayerHit` con un vector.
+  - Suelo ardiente: Custodio, durante 4 s.
+  - Refuerzos: el Megáfono invoca dos Mascotas. Si recibe 30 de daño mientras avisa, se interrumpe.
+  - La Bomba revienta y muere sin soltar monedas.
+- **A distancia (`Ranged`):** la Vigía, el Celador y el Retrato se quedan quietos apuntando si te ven dentro de su alcance.
+- **Acechador:** el Maniquí va a ×0,2 de velocidad mientras alguien lo mira.
+- **Zonas de daño:** los adornos de `Detalles` heredan la zona de la pieza del rig a la que van soldados (atributo `HitZone`). Las piezas invisibles del rig no reciben disparos.
+- **Sonido:** `EnemyAnimator` reproduce el `Sound` cuyo nombre es el `Value` de cada marcador. Los pasos solo suenan a menos de 45 studs y con un tope de 3 cada 0,25 s.
+- **Pruebas:** `ServerStorage.AdminWaves:Invoke("Spawn", {tipo, posición})` hace aparecer un tipo concreto. `AdminRun:Invoke("Money", n)` fija el fondo común.
+- **Verificado en Play con 1 jugador:** las 9 habilidades (daño, ralentización, empujón, suelo ardiente, refuerzos y autodestrucción sin botín), el acechador (17 → 3,4 de velocidad al mirarlo) y los sonidos de paso, golpe y especial.
+- **Pendiente:** ajustar las cifras jugando, probar con 2 jugadores y ver cómo pasan los tanques por las puertas estrechas.

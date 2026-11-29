@@ -28,3 +28,14 @@ La vista se genera a partir de la oferta vigente. Agregar un arma a `Config.Inve
 ## Prueba de la entrega
 
 Se abrió la interfaz en un Play de Studio y se revisaron las dos orientaciones con las mallas reales del rifle. En la variante móvil se clonaron 30 filas de prueba y se pudo desplazar el catálogo hasta la fila 36. El enlace de la plantilla al controlador de compras sigue pendiente.
+
+## Conexión hecha (29/11, Claude)
+
+- **Plantilla:** `ShopClient` clona `ReplicatedStorage.Shared.TiendaParada`, una copia de la exportación servida por Rojo. En la copia, la propiedad heredada `Font` (Builder Sans Bold, valor 48) está convertida a `FontFace`, porque Rojo 7.7 la rechazaba.
+- **Camera:** las `Camera` no se replican al cliente, así que la `SceneCamera` se crea desde el script.
+- **Vista 3D:** el `ViewportFrame` no se redibuja al terminar de cargar las mallas, por eso el modelo se vuelve a insertar a los 0,1 s y a los 0,6 s.
+- **Comprobado en Play:**
+  - Las composiciones `Wide` y `Compact`.
+  - Las filas generadas desde `ShopState`, con iconos, selección, estado «TUYA» y el panel `Equipped`.
+  - Las estadísticas, la vista 3D del arma de perfil y la compra real con dinero (Rifle: 1000 → 700 y luego `ALREADY_OWNED`).
+- **Sin probar:** pulsar el botón con el ratón, porque mis pruebas no pueden hacer clic.

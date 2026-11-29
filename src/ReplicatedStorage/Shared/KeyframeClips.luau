@@ -4,7 +4,9 @@
 local KeyframeClips = {}
 
 export type Key = { t: number, poses: { [string]: CFrame } }
-export type Clip = { length: number, loop: boolean, keys: { Key }, markers: { [string]: number } }
+-- markers: nombre -> tiempo (el último si se repite); cues: todos los marcadores en orden, con su Value (p. ej. el sonido).
+export type Cue = { t: number, name: string, value: string }
+export type Clip = { length: number, loop: boolean, keys: { Key }, markers: { [string]: number }, cues: { Cue } }
 export type Clips = { [string]: Clip }
 
 function KeyframeClips.Load(folder: Instance): Clips
@@ -13,6 +15,7 @@ function KeyframeClips.Load(folder: Instance): Clips
 		if ks:IsA("KeyframeSequence") then
 			local keys: { Key } = {}
 			local markers: { [string]: number } = {}
+			local cues: { Cue } = {}
 			for _, kf in ks:GetKeyframes() do
 				local k = kf :: Keyframe
 				local poses: { [string]: CFrame } = {}
@@ -23,13 +26,17 @@ function KeyframeClips.Load(folder: Instance): Clips
 				end
 				for _, m in k:GetMarkers() do
 					markers[m.Name] = k.Time
+					table.insert(cues, { t = k.Time, name = m.Name, value = (m :: KeyframeMarker).Value })
 				end
 				table.insert(keys, { t = k.Time, poses = poses })
 			end
 			table.sort(keys, function(a, b)
 				return a.t < b.t
 			end)
-			out[ks.Name] = { length = if #keys > 0 then keys[#keys].t else 0, loop = ks.Loop, keys = keys, markers = markers }
+			table.sort(cues, function(a, b)
+				return a.t < b.t
+			end)
+			out[ks.Name] = { length = if #keys > 0 then keys[#keys].t else 0, loop = ks.Loop, keys = keys, markers = markers, cues = cues }
 		end
 	end
 	return out

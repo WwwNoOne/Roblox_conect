@@ -83,6 +83,7 @@ Players.PlayerRemoving:Connect(clear)
 --   "Zone", n             -> la próxima llegada será a la etapa n (deja el viaje a punto de terminar)
 --   "Depart"              -> baja ya (quien esté fuera queda retenido)
 --   "Battery", n          -> fija la batería de la cabina (%)
+--   "Money", n            -> fija el fondo común (pruebas de la tienda)
 --   "Lever", userId?      -> tira de la palanca como ese jugador (o el primero): mismas reglas que el prompt
 do
 	local Runs = require(script.Parent:WaitForChild("Runs"))
@@ -111,6 +112,8 @@ do
 			Runs.CheckObjectives(run.code)
 		elseif action == "Battery" then
 			run.cabinBattery = arg
+		elseif action == "Money" then
+			run.money = arg
 		elseif action == "Depart" then
 			Runs.DebugDepart(run.code)
 		elseif action == "Lever" then
@@ -130,6 +133,7 @@ do
 			part = { run.partDone, run.partNeeded },
 			hack = { run.hackDone, run.hackNeeded },
 			battery = run.cabinBattery,
+			money = run.money,
 			jammed = run.jammed,
 			alert = run.alert,
 			retained = run.retained,

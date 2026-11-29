@@ -17,7 +17,7 @@ Remotes.List = table.freeze({
 	ShopOpen = "Event", -- servidor -> cliente: ShopState (abrir panel de la tienda)
 	DescentFx = "Event", -- servidor -> cliente: (phase: "Start" | "End") efecto de cabina sellada (ascensor)
 	RunEnded = "Event", -- servidor -> cliente: (result: "Won" | "Lost", reason: string)
-	PlayerHit = "Event", -- servidor -> cliente: (damage: number) un enemigo te golpeó (impacto y temblor de cámara)
+	PlayerHit = "Event", -- servidor -> cliente: (damage: number, push: Vector3?) un enemigo te golpeó (impacto, temblor; empujón opcional)
 	SetSprint = "Event", -- cliente -> servidor: (held: boolean) mantiene/suelta el sprint; la estamina es del servidor
 	SetStance = "Event", -- cliente -> servidor: (crouching: boolean) se agacha/levanta; el servidor lo publica en el atributo Crouching
 	-- Objetivos: generadores y cajas fuertes (ObjectiveService / PuzzleClient)

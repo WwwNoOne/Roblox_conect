@@ -389,9 +389,31 @@ local Loot = table.freeze({
 	SafeSupplyPool = { "Vendaje", "Botiquin", "Senuelo" }, -- una caja fuerte da monedas y uno de estos
 })
 
--- Oleadas (WaveService + Enemies + EnemyAnimator; GDD §3 «Oleadas y dificultad», T13). Primer prototipo: solo el zombi básico
--- Zombie_Clasico. Las oleadas empiezan poco después de llegar al piso y alternan presión con ventanas de respiro. Aparecen en los
+-- Oleadas (WaveService + Enemies + EnemyAnimator; GDD §3 «Oleadas y dificultad», T13). Cada mapa tiene su grupo de enemigos
+-- (Waves.Pools, bestiario de Codex: docs/bestiario.md). Las oleadas empiezan poco después de llegar al piso y alternan presión con ventanas de respiro. Aparecen en los
 -- marcadores CreatureSpawn/PatrolN del mapa lejos de los jugadores y fuera de su vista. Valores de prueba.
+-- Estadísticas base del enemigo de referencia (el zombi). Cada tipo de Waves.Enemies parte de aquí y cambia lo suyo.
+local ZombieBase = {
+	Template = "Zombie_Clasico", -- ServerStorage.GameAssets.Creatures
+	Health = 100, -- enemigo básico de referencia (docs/sistema_armas.md §6)
+	WalkSpeed = 9, -- sin ver a nadie
+	ChaseSpeed = 15, -- persiguiendo (el jugador anda a ~16 y corre más: hay que moverse)
+	Damage = 15,
+	AttackRange = 4.5, -- studs entre raíces para empezar el golpe
+	HitRange = 6, -- y para que el golpe conecte en el marcador Contact
+	AttackCooldown = 1.3,
+	ContactTime = 0.28, -- s desde el inicio del clip Attack hasta el impacto (marcador Contact)
+	RepathEvery = 0.8,
+	CorpseSeconds = 4, -- el cuerpo se deshace y desaparece
+}
+local function enemy(over: { [string]: any }): any
+	local t = table.clone(ZombieBase)
+	for k, v in over do
+		t[k] = v
+	end
+	return table.freeze(t)
+end
+
 local Waves = table.freeze({
 	Enabled = true,
 	FirstDelay = 12, -- s desde que empieza el nivel hasta la primera oleada
@@ -405,18 +427,76 @@ local Waves = table.freeze({
 	SpawnEvery = 0.7, -- s entre apariciones dentro de una oleada
 	MinSpawnDistance = 45, -- lejos de todos los jugadores…
 	MaxSpawnDistance = 160, -- …pero no al otro lado del mapa
-	Zombie = table.freeze({
-		Template = "Zombie_Clasico", -- ServerStorage.GameAssets.Creatures
-		Health = 100, -- enemigo básico de referencia (docs/sistema_armas.md §6)
-		WalkSpeed = 9, -- sin ver a nadie
-		ChaseSpeed = 15, -- persiguiendo (el jugador anda a ~16 y corre más: hay que moverse)
-		Damage = 15,
-		AttackRange = 4.5, -- studs entre raíces para empezar el golpe
-		HitRange = 6, -- y para que el golpe conecte en el marcador Contact
-		AttackCooldown = 1.3,
-		ContactTime = 0.28, -- s desde el inicio del clip Attack hasta el impacto (marcador Contact)
-		RepathEvery = 0.8,
-		CorpseSeconds = 4, -- el cuerpo se deshace y desaparece
+	Zombie = table.freeze(table.clone(ZombieBase)),
+	HealthPerLevel = 0.1, -- +10 % de vida por cada nivel de profundidad
+	-- Bestiario (docs/bestiario.md): plantilla de ServerStorage.GameAssets.Creatures -> estadísticas. Role es informativo.
+	-- Special (clip Special; el efecto sale en el marcador Release, el aviso en el suelo se ve desde el inicio):
+	--   Kind "Radius" (alrededor del enemigo) | "Strip" (franja delante, Length × Width) | "Summon" (pide Count refuerzos de Type).
+	--   Trigger {min, max}: distancia al objetivo para empezar. Damage, Push (studs/s hacia fuera), Slow {factor, s},
+	--   Sight (hace falta verle), StopAtCover (la franja se corta en la primera pared), SelfDestruct (muere al soltarlo, sin botín),
+	--   Linger {Seconds, Tick, Damage} (el suelo queda dañino), Interrupt (daño recibido durante el aviso que lo cancela).
+	-- Ranged: dentro de su franja y viendo al objetivo se queda quieto apuntando en vez de acercarse.
+	-- Stalker: con alguien mirándole (Angle grados, con línea de visión) va a ×WatchedFactor de velocidad.
+	Enemies = table.freeze({
+		Zombie_Clasico = enemy({ Role = "Horda" }),
+		-- 1 · Fábrica
+		Pinza_Ferro = enemy({ Role = "Duelista", Health = 130, WalkSpeed = 9, ChaseSpeed = 15, Damage = 18 }),
+		Vigia_Baliza = enemy({
+			Role = "Distancia", Ranged = true, Health = 80, WalkSpeed = 10, ChaseSpeed = 14, Damage = 10,
+			Special = table.freeze({ Kind = "Strip", Trigger = { 10, 34 }, Length = 38, Width = 5, Damage = 16, Sight = true, StopAtCover = true, Cooldown = 7, Color = Color3.fromRGB(90, 230, 255) }),
+		}),
+		Bastion_Alarma = enemy({
+			Role = "Tanque", Health = 280, WalkSpeed = 6, ChaseSpeed = 10, Damage = 26, AttackCooldown = 1.8, AttackRange = 5.5, HitRange = 7,
+			Special = table.freeze({ Kind = "Radius", Trigger = { 0, 8 }, Radius = 11, Damage = 22, Push = 40, Cooldown = 6, Color = Color3.fromRGB(255, 70, 50) }),
+		}),
+		-- 2 · Hospital
+		Paciente_Vendado = enemy({ Role = "Horda", Health = 90, WalkSpeed = 7, ChaseSpeed = 13, Damage = 13 }),
+		Celador_Valvula = enemy({
+			Role = "Distancia", Ranged = true, Health = 110, WalkSpeed = 7, ChaseSpeed = 11, Damage = 12,
+			Special = table.freeze({ Kind = "Strip", Trigger = { 4, 16 }, Length = 18, Width = 8, Damage = 6, Slow = { 0.45, 2.5 }, Sight = true, StopAtCover = true, Cooldown = 7, Color = Color3.fromRGB(220, 235, 230) }),
+		}),
+		Bomba_Suero = enemy({
+			Role = "Explosivo", Health = 60, WalkSpeed = 9, ChaseSpeed = 15, Damage = 8,
+			Special = table.freeze({ Kind = "Radius", Trigger = { 0, 6 }, Radius = 11, Damage = 38, SelfDestruct = true, Cooldown = 0, Color = Color3.fromRGB(190, 110, 255) }),
+		}),
+		-- 3 · Escuela
+		Titere_Tiza = enemy({ Role = "Horda", Health = 85, WalkSpeed = 9, ChaseSpeed = 14, Damage = 12 }),
+		Timbre_Averiado = enemy({
+			Role = "Área", Health = 120, WalkSpeed = 9, ChaseSpeed = 13, Damage = 10,
+			Special = table.freeze({ Kind = "Radius", Trigger = { 0, 11 }, Radius = 15, Damage = 8, Push = 70, Cooldown = 8, Color = Color3.fromRGB(255, 220, 80) }),
+		}),
+		Garabato = enemy({ Role = "Corredor", Health = 65, WalkSpeed = 12, ChaseSpeed = 20, Damage = 10, AttackCooldown = 0.9 }),
+		-- 4 · Mansión
+		Topiario_Rosado = enemy({
+			Role = "Control", Health = 120, WalkSpeed = 6, ChaseSpeed = 11, Damage = 12,
+			Special = table.freeze({ Kind = "Strip", Trigger = { 3, 14 }, Length = 16, Width = 6, Damage = 6, Slow = { 0.4, 2.5 }, Cooldown = 8, Color = Color3.fromRGB(255, 120, 190) }),
+		}),
+		Custodio_Brasas = enemy({
+			Role = "Élite", Health = 420, WalkSpeed = 6, ChaseSpeed = 9, Damage = 30, AttackCooldown = 2, AttackRange = 5.5, HitRange = 7,
+			Special = table.freeze({ Kind = "Strip", Trigger = { 0, 12 }, Length = 15, Width = 7, Damage = 18, Linger = { Seconds = 4, Tick = 0.5, Damage = 6 }, Cooldown = 9, Color = Color3.fromRGB(255, 120, 30) }),
+		}),
+		Retrato_Hueco = enemy({
+			Role = "Distancia", Ranged = true, Health = 100, WalkSpeed = 9, ChaseSpeed = 12, Damage = 12,
+			Special = table.freeze({ Kind = "Strip", Trigger = { 10, 44 }, Length = 48, Width = 4, Damage = 22, Sight = true, StopAtCover = true, Cooldown = 7, Color = Color3.fromRGB(170, 120, 255) }),
+		}),
+		-- 5 · Centro comercial
+		Maniqui_Escaparate = enemy({
+			Role = "Acechador", Health = 110, WalkSpeed = 8, ChaseSpeed = 17, Damage = 20,
+			Stalker = table.freeze({ Angle = 50, WatchedFactor = 0.2 }),
+		}),
+		Mascota_Promocional = enemy({ Role = "Corredor", Health = 80, WalkSpeed = 11, ChaseSpeed = 19, Damage = 12, AttackCooldown = 1 }),
+		Megafono_Liquidacion = enemy({
+			Role = "Invocador", Health = 140, WalkSpeed = 8, ChaseSpeed = 11, Damage = 10,
+			Special = table.freeze({ Kind = "Summon", Trigger = { 0, 60 }, Type = "Mascota_Promocional", Count = 2, Interrupt = 30, Sight = true, Cooldown = 15, Color = Color3.fromRGB(255, 200, 60) }),
+		}),
+	}),
+	-- Qué sale en cada mapa: Weight (probabilidad relativa), MinWave (desde qué oleada), MaxAlive (vivos a la vez de ese tipo).
+	Pools = table.freeze({
+		Level_1 = { { Type = "Zombie_Clasico", Weight = 3 }, { Type = "Pinza_Ferro", Weight = 4 }, { Type = "Vigia_Baliza", Weight = 1.5, MinWave = 2, MaxAlive = 2 }, { Type = "Bastion_Alarma", Weight = 1, MinWave = 3, MaxAlive = 1 } },
+		Level_2 = { { Type = "Paciente_Vendado", Weight = 6 }, { Type = "Celador_Valvula", Weight = 1.5, MinWave = 2, MaxAlive = 2 }, { Type = "Bomba_Suero", Weight = 1.5, MaxAlive = 2 } },
+		Level_3 = { { Type = "Titere_Tiza", Weight = 5 }, { Type = "Garabato", Weight = 2.5 }, { Type = "Timbre_Averiado", Weight = 1.5, MinWave = 2, MaxAlive = 2 } },
+		Level_4 = { { Type = "Topiario_Rosado", Weight = 5, MaxAlive = 5 }, { Type = "Retrato_Hueco", Weight = 2, MaxAlive = 2 }, { Type = "Custodio_Brasas", Weight = 1, MinWave = 2, MaxAlive = 1 } },
+		Level_5 = { { Type = "Mascota_Promocional", Weight = 4 }, { Type = "Maniqui_Escaparate", Weight = 3 }, { Type = "Megafono_Liquidacion", Weight = 1, MinWave = 2, MaxAlive = 1 } },
 	}),
 })
 

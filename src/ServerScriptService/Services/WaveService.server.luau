@@ -1,5 +1,6 @@
 --!strict
--- Oleadas (GDD §3 «Oleadas y dificultad», Config.Waves, T13). Primer prototipo con el zombi básico.
+-- Oleadas (GDD §3 «Oleadas y dificultad», Config.Waves, T13) con el bestiario de Codex (docs/bestiario.md): cada mapa tiene su
+-- grupo de enemigos (Waves.Pools) y cada tipo sus estadísticas y su habilidad (Waves.Enemies).
 --   * Director: al empezar un nivel espera FirstDelay; cada oleada tiene un tamaño según oleada, jugadores y profundidad. Los
 --     zombis aparecen de uno en uno (SpawnEvery) sin pasar de MaxActive vivos. Cuando no queda ninguno (o pasa MaxWaveSeconds)
 --     hay un respiro de Calm segundos y empieza la siguiente.
@@ -8,11 +9,14 @@
 --   * IA (10 Hz): persigue al jugador vivo más cercano que no esté en el ascensor ni escondido (PathfindingService si no lo ve,
 --     directo si lo ve); a AttackRange golpea (clip Attack, daño en el marcador Contact si sigue a HitRange). Sin objetivo
 --     (todos en la cabina) se alejan del ascensor.
+--   * Habilidades (Special): el enemigo se para, marca en el suelo el área (círculo o franja, Workspace.EnemyFx) y el efecto se
+--     resuelve en el marcador Release del clip con las posiciones del servidor. Morir o cambiar de piso lo cancela.
 -- Estado para el HUD en atributos de Workspace: WaveNumber, WaveLeft (zombis que faltan por eliminar), WaveCalmUntil.
 local PathfindingService = game:GetService("PathfindingService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Types = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Types"))
@@ -23,7 +27,12 @@ local SafeZone = require(script.Parent:WaitForChild("SafeZone"))
 local playerHit = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("PlayerHit") :: RemoteEvent
 local W = Config.Waves
 local Z = W.Zombie
+local Defs = W.Enemies :: any
 local rng = Random.new()
+
+local fxFolder = Instance.new("Folder")
+fxFolder.Name = "EnemyFx"
+fxFolder.Parent = workspace
 
 -- ===== Estado del nivel =====
 local activeRun: string? = nil
@@ -95,7 +104,7 @@ sightParams.FilterType = Enum.RaycastFilterType.Exclude
 sightParams.IgnoreWater = true
 
 local function refreshSightFilter()
-	local list: { Instance } = { Enemies.Folder }
+	local list: { Instance } = { Enemies.Folder, fxFolder }
 	for _, p in Players:GetPlayers() do
 		if p.Character then
 			table.insert(list, p.Character)
@@ -145,6 +154,10 @@ end
 
 -- ===== IA =====
 type Brain = {
+	name: string,
+	def: any,
+	timing: Enemies.Timing,
+	nextSpecial: number,
 	model: Model,
 	humanoid: Humanoid,
 	root: BasePart,
@@ -191,9 +204,22 @@ local function computePath(from: Vector3, to: Vector3): { Vector3 }?
 	return out
 end
 
+-- Daño a un jugador (golpe o habilidad). push: velocidad de empujón (la aplica su cliente).
+local function hurt(t: Target, damage: number, cause: string, push: Vector3?)
+	if damage <= 0 and not push then
+		return
+	end
+	t.player:SetAttribute("DeathCause", cause)
+	if damage > 0 then
+		t.humanoid:TakeDamage(damage)
+	end
+	playerHit:FireClient(t.player, damage, push)
+end
+
 local function attack(b: Brain, t: Target, mySession: number)
+	local def = b.def
 	b.attacking = true
-	b.nextAttack = os.clock() + Z.AttackCooldown
+	b.nextAttack = os.clock() + def.AttackCooldown
 	b.humanoid:MoveTo(b.root.Position)
 	b.model:SetAttribute("Anim", "Attack")
 	b.model:SetAttribute("AnimAt", workspace:GetServerTimeNow())
@@ -202,18 +228,201 @@ local function attack(b: Brain, t: Target, mySession: number)
 	if (flat - b.root.Position).Magnitude > 0.1 then
 		b.root.CFrame = CFrame.lookAt(b.root.Position, flat)
 	end
-	task.delay(Z.ContactTime, function()
+	task.delay(b.timing.contact, function()
 		if session ~= mySession or not Enemies.IsAlive(b.model) then
+			b.attacking = false
 			return
 		end
-		if t.humanoid.Health > 0 and (t.root.Position - b.root.Position).Magnitude <= Z.HitRange and huntable(t) then
-			t.player:SetAttribute("DeathCause", "Zombie")
-			t.humanoid:TakeDamage(Z.Damage)
-			playerHit:FireClient(t.player, Z.Damage)
+		if t.humanoid.Health > 0 and (t.root.Position - b.root.Position).Magnitude <= def.HitRange and huntable(t) then
+			hurt(t, def.Damage, b.name, nil)
 		end
-		task.wait(0.45)
+		task.wait(math.max(b.timing.attackLength - b.timing.contact, 0.3))
 		b.attacking = false
 	end)
+end
+
+-- ===== Habilidades =====
+local groundParams = RaycastParams.new()
+groundParams.FilterType = Enum.RaycastFilterType.Exclude
+groundParams.IgnoreWater = true
+
+local function groundY(pos: Vector3): number
+	groundParams.FilterDescendantsInstances = sightParams.FilterDescendantsInstances
+	local hit = workspace:Raycast(pos, Vector3.new(0, -12, 0), groundParams)
+	return if hit then hit.Position.Y else pos.Y - 3
+end
+
+-- Marca en el suelo (círculo de radio r o franja width × length delante de `cf`) que se intensifica hasta el efecto.
+local function telegraph(sp: any, cf: CFrame, length: number, windup: number): BasePart
+	local part = Instance.new("Part")
+	part.Name = "Aviso"
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.CastShadow = false
+	part.Material = Enum.Material.Neon
+	part.Color = sp.Color or Color3.fromRGB(255, 80, 60)
+	part.Transparency = 0.85
+	local y = groundY(cf.Position) + 0.06
+	local flat = CFrame.new(cf.Position.X, y, cf.Position.Z) * cf.Rotation
+	if sp.Kind == "Radius" then
+		part.Shape = Enum.PartType.Cylinder
+		part.Size = Vector3.new(0.1, sp.Radius * 2, sp.Radius * 2)
+		part.CFrame = CFrame.new(flat.Position) * CFrame.Angles(0, 0, math.rad(90))
+	else
+		part.Size = Vector3.new(sp.Width, 0.1, length)
+		part.CFrame = flat * CFrame.new(0, 0, -length / 2)
+	end
+	part.Parent = fxFolder
+	TweenService:Create(part, TweenInfo.new(math.max(windup, 0.05), Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Transparency = 0.45 }):Play()
+	return part
+end
+
+local function fadeOut(part: BasePart, seconds: number)
+	part.Transparency = 0.15
+	local tw = TweenService:Create(part, TweenInfo.new(seconds), { Transparency = 1 })
+	tw.Completed:Once(function()
+		part:Destroy()
+	end)
+	tw:Play()
+end
+
+-- ¿Está t dentro del área? (cf = enemigo mirando al frente al empezar; length = largo efectivo de la franja)
+local function inArea(sp: any, cf: CFrame, length: number, t: Target): boolean
+	local rel = cf:PointToObjectSpace(t.root.Position)
+	if math.abs(rel.Y) > 7 then
+		return false
+	end
+	if sp.Kind == "Radius" then
+		return Vector2.new(rel.X, rel.Z).Magnitude <= sp.Radius
+	end
+	return rel.Z <= 0 and -rel.Z <= length and math.abs(rel.X) <= sp.Width / 2 + 1
+end
+
+local spawnEnemy: (name: string, position: Vector3, run: Runs.Run) -> Model?
+local waveList: { Model }? = nil -- enemigos de la oleada en curso (los refuerzos se suman)
+
+local function summon(b: Brain, sp: any, run: Runs.Run)
+	local made = 0
+	for i = 1, sp.Count or 1 do
+		if #Enemies.Alive() >= W.MaxActive then
+			break
+		end
+		local a = (i / (sp.Count or 1)) * math.pi * 2
+		local p = b.root.Position + Vector3.new(math.cos(a) * 5, 0, math.sin(a) * 5)
+		if not SafeZone.BarsMonster(p) and clearLine(b.root.Position, p) then
+			local m = spawnEnemy(sp.Type, Vector3.new(p.X, groundY(p), p.Z), run)
+			if m then
+				made += 1
+				if waveList then
+					table.insert(waveList, m)
+				end
+			end
+		end
+	end
+	return made
+end
+
+local function special(b: Brain, t: Target, run: Runs.Run, mySession: number)
+	local sp = b.def.Special
+	local timing = b.timing
+	local release = timing.release or 0.8
+	b.attacking = true
+	b.nextSpecial = os.clock() + (sp.Cooldown or 8)
+	b.humanoid:MoveTo(b.root.Position)
+	local flat = Vector3.new(t.root.Position.X, b.root.Position.Y, t.root.Position.Z)
+	if (flat - b.root.Position).Magnitude > 0.1 then
+		b.root.CFrame = CFrame.lookAt(b.root.Position, flat)
+	end
+	setAnim(b, "Special")
+	b.model:SetAttribute("AnimAt", workspace:GetServerTimeNow())
+	local cf = b.root.CFrame
+	local length = sp.Length or 0
+	if sp.Kind == "Strip" and sp.StopAtCover then
+		local hit = workspace:Raycast(cf.Position, cf.LookVector * length, sightParams)
+		if hit then
+			length = hit.Distance
+		end
+	end
+	local marker = if sp.Kind ~= "Summon" then telegraph(sp, cf, length, release) else nil
+	local hpStart = b.humanoid.Health
+	task.delay(release, function()
+		local alive = session == mySession and Enemies.IsAlive(b.model)
+		local interrupted = sp.Interrupt and hpStart - b.humanoid.Health >= sp.Interrupt
+		if not alive or interrupted then
+			if marker then
+				marker:Destroy()
+			end
+			if alive then
+				setAnim(b, "Idle")
+				task.wait(0.4)
+			end
+			b.attacking = false
+			return
+		end
+		if sp.Kind == "Summon" then
+			summon(b, sp, run)
+		else
+			for _, target in targets(run) do
+				if huntable(target) and inArea(sp, cf, length, target) and (not sp.Sight or clearLine(cf.Position, target.root.Position)) then
+					local push: Vector3? = nil
+					if sp.Push then
+						local away = (target.root.Position - cf.Position) * Vector3.new(1, 0, 1)
+						push = (if away.Magnitude > 0.1 then away.Unit else cf.LookVector) * sp.Push
+					end
+					hurt(target, sp.Damage or 0, b.name, push)
+					if sp.Slow then
+						target.player:SetAttribute("SlowFactor", sp.Slow[1])
+						target.player:SetAttribute("SlowUntil", workspace:GetServerTimeNow() + sp.Slow[2])
+					end
+				end
+			end
+		end
+		if marker then
+			local linger = sp.Linger
+			if linger then
+				-- Suelo dañino: tic de daño mientras dura.
+				marker.Transparency = 0.35
+				local t0 = os.clock()
+				task.spawn(function()
+					while os.clock() - t0 < linger.Seconds and session == mySession do
+						for _, target in targets(run) do
+							if huntable(target) and inArea(sp, cf, length, target) then
+								hurt(target, linger.Damage, b.name, nil)
+							end
+						end
+						task.wait(linger.Tick)
+					end
+					fadeOut(marker, 0.5)
+				end)
+			else
+				fadeOut(marker, 0.45)
+			end
+		end
+		if sp.SelfDestruct then
+			b.model:SetAttribute("NoLoot", true)
+			b.humanoid.Health = 0
+			return
+		end
+		task.wait(math.max((timing.specialLength or release) - release, 0.2))
+		b.attacking = false
+	end)
+end
+
+-- ¿Le está mirando alguien? (acechador: se frena cuando le ven)
+local function watched(b: Brain, ts: { Target }, angle: number): boolean
+	local cosA = math.cos(math.rad(angle))
+	for _, t in ts do
+		local to = b.root.Position - t.root.Position
+		if to.Magnitude < 120 and to.Magnitude > 0.1 then
+			local look = t.root.CFrame.LookVector
+			if look:Dot(to.Unit) >= cosA and clearLine(t.root.Position + Vector3.new(0, 1.5, 0), b.root.Position + Vector3.new(0, 1, 0)) then
+				return true
+			end
+		end
+	end
+	return false
 end
 
 local function think(b: Brain, run: Runs.Run, ts: { Target }, mySession: number)
@@ -238,10 +447,32 @@ local function think(b: Brain, run: Runs.Run, ts: { Target }, mySession: number)
 		end
 	end
 	local now = os.clock()
+	local def = b.def
 	if best then
 		b.wanderTo = nil
-		b.humanoid.WalkSpeed = Z.ChaseSpeed
-		if bestD <= Z.AttackRange and now >= b.nextAttack and math.abs(best.root.Position.Y - pos.Y) < 4 then
+		local speed = def.ChaseSpeed
+		if def.Stalker and watched(b, ts, def.Stalker.Angle) then
+			speed *= def.Stalker.WatchedFactor
+		end
+		b.humanoid.WalkSpeed = speed
+		local sp = def.Special
+		if sp and now >= b.nextSpecial and bestD >= sp.Trigger[1] and bestD <= sp.Trigger[2] and math.abs(best.root.Position.Y - pos.Y) < 5
+			and (not sp.Sight or clearLine(pos + Vector3.new(0, 1, 0), best.root.Position)) then
+			special(b, best, run, mySession)
+			return
+		end
+		-- A distancia (Ranged): dentro de su franja y viéndote se queda quieto apuntando; solo pega si te le echas encima.
+		if sp and def.Ranged and bestD > sp.Trigger[1] and bestD <= sp.Trigger[2] * 0.85 and clearLine(pos + Vector3.new(0, 1, 0), best.root.Position) then
+			b.path = {}
+			b.humanoid:MoveTo(pos)
+			local flat = Vector3.new(best.root.Position.X, pos.Y, best.root.Position.Z)
+			if (flat - pos).Magnitude > 0.1 then
+				b.root.CFrame = CFrame.lookAt(pos, flat)
+			end
+			setAnim(b, "Idle")
+			return
+		end
+		if bestD <= def.AttackRange and now >= b.nextAttack and math.abs(best.root.Position.Y - pos.Y) < 4 then
 			attack(b, best, mySession)
 			return
 		end
@@ -268,7 +499,7 @@ local function think(b: Brain, run: Runs.Run, ts: { Target }, mySession: number)
 		end
 	else
 		-- Nadie a quien cazar: alejarse del ascensor y deambular.
-		b.humanoid.WalkSpeed = Z.WalkSpeed
+		b.humanoid.WalkSpeed = def.WalkSpeed
 		if not b.wanderTo or (b.wanderTo - pos).Magnitude < 4 or now >= b.nextRepath + 8 then
 			local far: Vector3? = nil
 			for _ = 1, 12 do
@@ -305,7 +536,12 @@ end
 
 local function register(model: Model)
 	local humanoid = model:FindFirstChildOfClass("Humanoid") :: Humanoid
+	local name = tostring(model:GetAttribute("Enemy"))
 	brains[model] = {
+		name = name,
+		def = Defs[name] or Z,
+		timing = Enemies.Timing(name),
+		nextSpecial = os.clock() + rng:NextNumber(0.5, 2),
 		model = model,
 		humanoid = humanoid,
 		root = model.PrimaryPart :: BasePart,
@@ -325,6 +561,51 @@ local function register(model: Model)
 	humanoid.Died:Connect(function()
 		brains[model] = nil
 	end)
+end
+
+spawnEnemy = function(name: string, position: Vector3, run: Runs.Run): Model?
+	local def = Defs[name] or Z
+	local health = math.floor(def.Health * (1 + (depthOf(run) - 1) * (W.HealthPerLevel or 0)) + 0.5)
+	local m = Enemies.Spawn(name, position, { Health = health, WalkSpeed = def.WalkSpeed })
+	if m then
+		register(m)
+	end
+	return m
+end
+
+-- Tipo para la siguiente aparición según el mapa (peso, oleada mínima y tope de vivos por tipo).
+local function pickType(run: Runs.Run, wave: number): string
+	local stage = Config.Run.Stages[run.zone]
+	local pool = stage and (W.Pools :: any)[stage.Map]
+	if not pool then
+		return Z.Template
+	end
+	local alive: { [string]: number } = {}
+	for _, m in Enemies.Alive() do
+		local n = m:GetAttribute("Enemy")
+		if type(n) == "string" then
+			alive[n] = (alive[n] or 0) + 1
+		end
+	end
+	local total = 0
+	local options: { { name: string, weight: number } } = {}
+	for _, e in pool do
+		if wave >= (e.MinWave or 1) and (alive[e.Type] or 0) < (e.MaxAlive or math.huge) then
+			table.insert(options, { name = e.Type, weight = e.Weight })
+			total += e.Weight
+		end
+	end
+	if total <= 0 then
+		return pool[1].Type
+	end
+	local r = rng:NextNumber() * total
+	for _, o in options do
+		r -= o.weight
+		if r <= 0 then
+			return o.name
+		end
+	end
+	return options[#options].name
 end
 
 -- ===== Director =====
@@ -360,10 +641,11 @@ local function runDirector(code: string, mySession: number)
 		local spawned, failed = 0, 0
 		local started = os.clock()
 		local waveEnemies: { Model } = {}
+		waveList = waveEnemies
 		for _, p in targets(run) do
 			p.player:SetAttribute("HudNotice", string.format("OLEADA %d|%f", wave, os.clock()))
 		end
-		print(string.format("[Waves] oleada %d: %d zombis (nivel %d)", wave, total, depthOf(run)))
+		print(string.format("[Waves] oleada %d: %d enemigos (nivel %d)", wave, total, depthOf(run)))
 		local function remaining(): number
 			local alive = 0
 			for _, m in waveEnemies do
@@ -371,7 +653,7 @@ local function runDirector(code: string, mySession: number)
 					alive += 1
 				end
 			end
-			return alive + (total - spawned)
+			return alive + math.max(total - spawned, 0)
 		end
 		while live() do
 			local left = remaining()
@@ -382,11 +664,10 @@ local function runDirector(code: string, mySession: number)
 			if spawned < total and #Enemies.Alive() < W.MaxActive then
 				local p = pickSpawn(live() :: Runs.Run)
 				if p then
-					local m = Enemies.Spawn(Z.Template, p, { Health = Z.Health, WalkSpeed = Z.WalkSpeed })
+					local m = spawnEnemy(pickType(live() :: Runs.Run, wave), p, live() :: Runs.Run)
 					if m then
 						spawned += 1
 						table.insert(waveEnemies, m)
-						register(m)
 					else
 						break -- sin plantilla
 					end
@@ -419,7 +700,9 @@ end
 local function stop()
 	session += 1
 	activeRun = nil
+	waveList = nil
 	Enemies.Clear()
+	fxFolder:ClearAllChildren()
 	table.clear(brains)
 	setHud(nil, nil, nil)
 end
@@ -486,6 +769,12 @@ if RunService:IsStudio() then
 			for _, m in Enemies.Alive() do
 				Enemies.Damage(m, 1e6, nil)
 			end
+		elseif action == "Spawn" then
+			-- arg = { type, position }: aparece ese enemigo allí (pruebas del bestiario)
+			local run = activeRun and Runs.Get(activeRun)
+			if run and type(arg) == "table" then
+				spawnEnemy(arg[1], arg[2], run)
+			end
 		elseif action == "Damage" then
 			for _, m in Enemies.Alive() do
 				Enemies.Damage(m, arg or 30, nil)
@@ -496,7 +785,7 @@ if RunService:IsStudio() then
 		local info = {}
 		for _, m in alive do
 			local h = m:FindFirstChildOfClass("Humanoid") :: Humanoid
-			table.insert(info, string.format("%s hp=%d anim=%s", tostring(m.PrimaryPart and m.PrimaryPart.Position), h.Health, tostring(m:GetAttribute("Anim"))))
+			table.insert(info, string.format("%s %s hp=%d anim=%s", tostring(m:GetAttribute("Enemy")), tostring(m.PrimaryPart and m.PrimaryPart.Position), h.Health, tostring(m:GetAttribute("Anim"))))
 		end
 		return { wave = workspace:GetAttribute("WaveNumber"), left = workspace:GetAttribute("WaveLeft"), alive = #alive, list = info }
 	end

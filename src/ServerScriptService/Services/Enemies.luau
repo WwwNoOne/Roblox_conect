@@ -3,13 +3,17 @@
 -- (Enemies.Damage). Cada enemigo es un clon de ServerStorage.GameAssets.Creatures.<Template> con un Humanoid R6 añadido.
 -- Las animaciones NO van por Animator: el cliente (EnemyAnimator) reproduce los clips de ReplicatedStorage.EnemyClips.<Template>
 -- según los atributos del modelo:
---   * Anim: "Idle" | "Walk" | "Run" | "Attack";  AnimAt: hora de servidor en que empezó (para el golpe, que no se repite).
--- Al morir suelta Config.Loot.CoinsPerKill monedas (una moneda con ese valor) y se deshace.
+--   * Anim: "Idle" | "Walk" | "Run" | "Attack" | "Special";  AnimAt: hora de servidor en que empezó (golpe y especial no se repiten).
+-- Al morir suelta Config.Loot.CoinsPerKill monedas (una moneda con ese valor) y se deshace; con el atributo NoLoot (la Bomba que
+-- revienta sola) no suelta nada.
+-- Bestiario de Codex: los adornos (carpeta Detalles, soldados a una pieza del rig) heredan la zona de daño de esa pieza (atributo
+-- HitZone) y las piezas invisibles del rig no reciben disparos.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Pickups = require(script.Parent:WaitForChild("Pickups"))
+local KeyframeClips = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("KeyframeClips"))
 
 local Enemies = {}
 
@@ -27,6 +31,18 @@ clipsRoot.Parent = ReplicatedStorage
 
 local templates: { [string]: Model } = {}
 
+-- Zona de daño de una pieza del rig por su nombre (las mismas reglas que WeaponService).
+local function rigZone(name: string): string
+	if name == "Head" then
+		return "Head"
+	elseif name:find("Arm") then
+		return "Arm"
+	elseif name:find("Leg") then
+		return "Leg"
+	end
+	return "Torso"
+end
+
 -- Plantilla preparada una vez: sin clips (van a ReplicatedStorage), sin AnimationController, con Humanoid R6.
 local function template(name: string): Model?
 	local cached = templates[name]
@@ -36,6 +52,10 @@ local function template(name: string): Model?
 	local assets = ServerStorage:FindFirstChild("GameAssets")
 	local creatures = assets and assets:FindFirstChild("Creatures")
 	local source = creatures and creatures:FindFirstChild(name)
+	if source and source:IsA("Model") and not source.PrimaryPart then
+		local r = source:FindFirstChild("HumanoidRootPart")
+		source.PrimaryPart = if r and r:IsA("BasePart") then r else nil
+	end
 	if not source or not source:IsA("Model") or not source.PrimaryPart then
 		warn("[Enemies] falta la plantilla GameAssets/Creatures/" .. name)
 		return nil
@@ -57,6 +77,20 @@ local function template(name: string): Model?
 			-- Solo el torso y la raíz chocan: las extremidades no se enganchan en puertas y esquinas.
 			d.CanCollide = d.Name == "HumanoidRootPart" or d.Name == "Torso"
 			d.Massless = d.Name ~= "HumanoidRootPart"
+		end
+	end
+	local detalles = m:FindFirstChild("Detalles")
+	if detalles then
+		for _, w in detalles:GetDescendants() do
+			if w:IsA("WeldConstraint") and w.Part0 and w.Part1 then
+				local rig, deco = w.Part0, w.Part1
+				if rig:IsDescendantOf(detalles) then
+					rig, deco = deco, rig
+				end
+				if not rig:IsDescendantOf(detalles) and deco:GetAttribute("HitZone") == nil then
+					deco:SetAttribute("HitZone", rigZone(rig.Name))
+				end
+			end
 		end
 	end
 	local root = m.PrimaryPart :: BasePart
@@ -89,7 +123,7 @@ function Enemies.Spawn(name: string, position: Vector3, stats: { Health: number,
 	-- con CanQuery = false. Los rayos de la IA excluyen Workspace.Enemies, así que no les afecta.
 	for _, d in m:GetDescendants() do
 		if d:IsA("BasePart") then
-			d.CanQuery = d ~= m.PrimaryPart and d.Name ~= "HumanoidRootPart"
+			d.CanQuery = d ~= m.PrimaryPart and d.Name ~= "HumanoidRootPart" and d.Transparency < 1
 		end
 	end
 	-- Pivote en el suelo: se coloca de pie sobre `position`, mirando a un lado al azar.
@@ -104,13 +138,38 @@ function Enemies.Spawn(name: string, position: Vector3, stats: { Health: number,
 		if type(tag) == "number" then
 			killer = game:GetService("Players"):GetPlayerByUserId(tag)
 		end
-		Pickups.SpawnCoin(root.Position - Vector3.new(0, 2.5, 0), Config.Loot.CoinsPerKill)
+		if m:GetAttribute("NoLoot") ~= true then
+			Pickups.SpawnCoin(root.Position - Vector3.new(0, 2.5, 0), Config.Loot.CoinsPerKill)
+		end
 		killed:Fire(m, killer)
 		task.delay(Config.Waves.Zombie.CorpseSeconds, function()
 			m:Destroy()
 		end)
 	end)
 	return m
+end
+
+-- Tiempos de los clips de una plantilla (s desde el inicio): Contact del golpe y Cue / Release / duración del especial.
+export type Timing = { contact: number, attackLength: number, cue: number?, release: number?, specialLength: number? }
+local timings: { [string]: Timing } = {}
+function Enemies.Timing(name: string): Timing
+	local cached = timings[name]
+	if cached then
+		return cached
+	end
+	template(name)
+	local folder = clipsRoot:FindFirstChild(name)
+	local clips = if folder then KeyframeClips.Load(folder) else {}
+	local attack, special = clips.Attack, clips.Special
+	local t: Timing = {
+		contact = if attack and attack.markers.Contact then attack.markers.Contact else Config.Waves.Zombie.ContactTime,
+		attackLength = if attack then attack.length else 0.8,
+		cue = special and special.markers.Cue,
+		release = special and special.markers.Release,
+		specialLength = special and special.length,
+	}
+	timings[name] = t
+	return t
 end
 
 -- Daño a un enemigo (armas, T14). Devuelve true si lo mató.

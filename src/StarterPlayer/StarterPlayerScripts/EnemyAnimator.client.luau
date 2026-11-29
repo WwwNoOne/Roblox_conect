@@ -3,12 +3,18 @@
 -- ReplicatedStorage.EnemyClips.<Enemy> escribiendo Motor6D.Transform cada fotograma. El servidor (WaveService) elige el clip
 -- con los atributos Anim ("Idle" | "Walk" | "Run" | "Attack" | "Dead") y AnimAt (hora de servidor del inicio). Cambiar de clip
 -- funde durante FADE. HitAt (Enemies.Damage) da un destello rojo corto.
+-- Sonidos (bestiario): al pasar por un marcador del clip suena el Sound de HumanoidRootPart.AudioEmitter cuyo nombre es el Value
+-- del marcador (StepLeft/StepRight -> Move, Contact -> Attack, Cue/Release -> el suyo). Los pasos solo a STEP_DISTANCE y con
+-- un tope por instante, para que en la horda se distinga el aviso de un especial.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local FADE = 0.15
 local MAX_DISTANCE = 220 -- más lejos no se anima
 local HIT_FLASH = 0.12
+local STEP_DISTANCE = 45
+local MAX_STEPS = 3 -- pasos que pueden empezar en STEP_WINDOW
+local STEP_WINDOW = 0.25
 
 local KeyframeClips = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("KeyframeClips"))
 type Clips = KeyframeClips.Clips
@@ -41,6 +47,8 @@ type State = {
 	fadeAt: number,
 	highlight: Highlight?,
 	lastHit: number,
+	prevT: number, -- tiempo del clip en el fotograma anterior (para los marcadores)
+	emitter: Instance?,
 }
 local states: { [Model]: State } = {}
 
@@ -64,6 +72,8 @@ local function track(model: Model)
 		fadeAt = -1,
 		highlight = nil,
 		lastHit = 0,
+		prevT = -1,
+		emitter = model:FindFirstChild("AudioEmitter", true),
 	}
 	model.AncestryChanged:Connect(function()
 		if not model:IsDescendantOf(workspace) then
@@ -86,6 +96,62 @@ end
 folder.ChildAdded:Connect(watchChild)
 for _, c in folder:GetChildren() do
 	watchChild(c)
+end
+
+local stepTimes: { number } = {}
+
+local function playCue(st: State, value: string, distance: number)
+	local emitter = st.emitter
+	local sound = emitter and emitter:FindFirstChild(value)
+	if not sound or not sound:IsA("Sound") then
+		return
+	end
+	if value == "Move" then
+		if distance > STEP_DISTANCE then
+			return
+		end
+		local clock = os.clock()
+		local n = 0
+		for _, t in stepTimes do
+			if clock - t < STEP_WINDOW then
+				n += 1
+			end
+		end
+		if n >= MAX_STEPS then
+			return
+		end
+		table.insert(stepTimes, clock)
+		if #stepTimes > 16 then
+			table.remove(stepTimes, 1)
+		end
+	end
+	sound:Play()
+end
+
+-- Marcadores entre a (exclusivo) y b (inclusivo) del clip; en bucle se envuelve.
+local function fireCues(st: State, clip: KeyframeClips.Clip, a: number, b: number, distance: number)
+	local cues = clip.cues
+	if not cues or #cues == 0 or b <= a then
+		return
+	end
+	if clip.loop and clip.length > 0 then
+		if b - a >= clip.length then
+			a = b - clip.length
+		end
+		local la, lb = a % clip.length, b % clip.length
+		for _, c in cues do
+			local inside = if lb >= la then (c.t > la and c.t <= lb) else (c.t > la or c.t <= lb)
+			if inside then
+				playCue(st, c.value, distance)
+			end
+		end
+	else
+		for _, c in cues do
+			if c.t > a and c.t <= b then
+				playCue(st, c.value, distance)
+			end
+		end
+	end
 end
 
 local camera = workspace.CurrentCamera
@@ -121,7 +187,8 @@ RunService.RenderStepped:Connect(function()
 			end)
 		end
 		local anim = model:GetAttribute("Anim")
-		if anim == "Dead" or (root.Position - eye).Magnitude > MAX_DISTANCE then
+		local distance = (root.Position - eye).Magnitude
+		if anim == "Dead" or distance > MAX_DISTANCE then
 			continue
 		end
 		local animAt = model:GetAttribute("AnimAt")
@@ -134,12 +201,17 @@ RunService.RenderStepped:Connect(function()
 			st.anim = if type(anim) == "string" then anim else "Idle"
 			st.startAt = startAt
 			st.fadeAt = clock
+			st.prevT = -1
 		end
 		local clip = st.clips[st.anim] or st.clips.Idle
 		if not clip then
 			continue
 		end
 		local t = math.max(now - st.startAt, 0)
+		if clip == st.clips[st.anim] then
+			fireCues(st, clip, st.prevT, t, distance)
+		end
+		st.prevT = t
 		local fade = math.clamp((clock - st.fadeAt) / FADE, 0, 1)
 		for name, motor in st.motors do
 			local target = sample(clip, t, name)
