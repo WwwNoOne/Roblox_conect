@@ -85,6 +85,12 @@ Los scripts buscan por **nombre exacto** (sensible a mayúsculas) con `FindFirst
 
 Opcional: `Bounds`. El ascensor debe quedar oculto en un nicho/cuarto de acople; `Gate.ExitPoint` da al área explorable.
 
+### Interfaz de la tienda de La Parada
+
+La [interfaz editable](assets_build/exports/tienda/TiendaParada.rbxmx) incluye vistas horizontal y
+vertical, catálogo desplazable y ficha 3D del arma. La [guía de integración](docs/tienda_ui.md)
+documenta la conexión con el controlador de la tienda y la incorporación de armas nuevas.
+
 ### Enemigos del próximo prototipo
 La [guía de estilo de enemigos](docs/enemy_style_guide.md) fija las proporciones, el rig, los biseles y el presupuesto de cada arquetipo. El prototipo de oleadas usa el zombi clásico.
 

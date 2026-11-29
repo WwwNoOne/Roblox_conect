@@ -142,3 +142,10 @@ En `Overlay.Status`, cambiar `Track.Fill.Size.X.Scale` y el texto de `Percent` a
   y verificó que cargaran los sonidos. Ver [bestiario e integración](docs/bestiario.md).
 - [ ] Integrar modelos en `ServerStorage.GameAssets.Creatures`, asignar los grupos de oleadas
   y conectar los marcadores de sonido y habilidad en una prueba de combate cooperativa.
+
+## Interfaz de la tienda de La Parada (2026-11-29)
+
+- [x] Entregada [TiendaParada.rbxmx](assets_build/exports/tienda/TiendaParada.rbxmx), con las
+  vistas de escritorio y móvil probadas en Studio. La lista admite más filas a partir de la plantilla.
+- [ ] Conectar la interfaz con `ShopClient`, el catálogo del servidor y la compra existente.
+  Ver [guía de integración](docs/tienda_ui.md).
