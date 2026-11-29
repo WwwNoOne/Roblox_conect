@@ -1,6 +1,8 @@
 # Armas en primera persona: pistola (T14, 2026-11-28)
 
-Valores de prueba en `Config.Weapons` (la pistola) y `Config.Inventory.Items.Pistola` / `Municion`.
+> **29/11/2026:** el sistema completo (subfusil, escopeta, cuchillo, munición universal, zonas de daño, zombi de 100 HP) está en [sistema_armas.md](sistema_armas.md). Los valores de daño y munición de abajo son los del 28/11 y ya no rigen.
+
+Valores de prueba en `Config.Weapons` (la pistola) y `Config.Inventory.Items.Pistola`.
 
 ## Juego
 * Se empieza con la **pistola** en la ranura 2 (secundaria) y en la mano: 12 balas en el cargador y 48 en reserva (máx. 120).

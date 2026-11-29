@@ -33,7 +33,7 @@ function Pickups.MakeModel(id: string): Model
 		model = Instance.new("Model")
 		local part = Instance.new("Part")
 		part.Name = "Handle"
-		part.Size = Vector3.new(0.5, 0.8, 0.35)
+		part.Size = if d and d.PickupSize then d.PickupSize else Vector3.new(0.5, 0.8, 0.35)
 		part.Color = if d and d.Color then d.Color else Color3.fromRGB(200, 200, 200)
 		part.Material = Enum.Material.SmoothPlastic
 		part.Parent = model
@@ -120,12 +120,12 @@ function Pickups.SpawnItem(id: string, position: Vector3): Model?
 		if not humanoid or humanoid.Health <= 0 or player:GetAttribute("InRun") ~= true then
 			return
 		end
-		-- Munición: no ocupa ranura, va a la reserva del arma.
+		-- Munición universal: no ocupa ranura, abastece una sola arma (Weapons.AmmoTarget).
 		if d.Category == "Ammo" then
-			local added = Weapons.AddReserve(player, d.Weapon, d.Amount)
-			if added > 0 then
+			local weapon, added = Weapons.ApplyAmmo(player, d.Fill or 0)
+			if weapon and added > 0 then
 				model:Destroy()
-				notice(player, string.format("+%d balas", added))
+				notice(player, string.format("+%d balas (%s)", added, string.lower((Config.Weapons :: any)[weapon].Label)))
 			else
 				notice(player, "Munición al máximo")
 			end

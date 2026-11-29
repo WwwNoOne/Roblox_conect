@@ -11,6 +11,7 @@ local Types = require(Shared:WaitForChild("Types"))
 local Runs = require(script.Parent:WaitForChild("Runs"))
 local Inventory = require(script.Parent:WaitForChild("Inventory"))
 local Weapons = require(script.Parent:WaitForChild("Weapons"))
+local Pickups = require(script.Parent:WaitForChild("Pickups"))
 
 export type Result = { ok: boolean, err: string?, state: Types.ShopState? }
 
@@ -79,8 +80,23 @@ function Economy.Buy(player: Player, itemId: unknown): Result
 			return { ok = false, err = "NOT_ENOUGH_MONEY" }
 		end
 		if consumable.Category == "Ammo" then
-			if Weapons.AddReserve(player, consumable.Weapon, consumable.Amount) <= 0 then
+			local _, added = Weapons.ApplyAmmo(player, consumable.Fill or 0)
+			if added <= 0 then
 				return { ok = false, err = "AMMO_FULL" }
+			end
+		elseif consumable.Weapon then
+			-- Arma: nueva, con cargador lleno. Si su ranura está ocupada, la anterior cae a los pies.
+			if table.find(Inventory.Get(player), itemId) then
+				return { ok = false, err = "ALREADY_OWNED" }
+			end
+			local slot, old = Inventory.AddOrSwap(player, itemId)
+			if not slot then
+				return { ok = false, err = "INVENTORY_FULL" }
+			end
+			Weapons.Fresh(player, consumable.Weapon)
+			local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+			if old and root then
+				Pickups.SpawnItem(old, root.Position - Vector3.new(0, 2.5, 0) + root.CFrame.LookVector * 2)
 			end
 		elseif not Inventory.Add(player, itemId) then
 			return { ok = false, err = "INVENTORY_FULL" }

@@ -20,6 +20,8 @@ local MESSAGES: { [string]: string } = {
 	NOT_INSIDE = "Debes estar dentro del ascensor",
 	MAX_LEVEL = "Nivel máximo",
 	INVENTORY_FULL = "Inventario lleno",
+	AMMO_FULL = "Munición al máximo (o sin armas de fuego)",
+	ALREADY_OWNED = "Ya llevas esa arma",
 }
 
 local function notice(player: Player, text: string)

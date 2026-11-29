@@ -85,6 +85,13 @@ function Enemies.Spawn(name: string, position: Vector3, stats: { Health: number,
 	m:SetAttribute("Enemy", name)
 	m:SetAttribute("Anim", "Idle")
 	m:SetAttribute("AnimAt", workspace:GetServerTimeNow())
+	-- Los disparos deben tocar el cuerpo (zonas de daño: cabeza, brazos, piernas), no la caja de la raíz. La plantilla trae todo
+	-- con CanQuery = false. Los rayos de la IA excluyen Workspace.Enemies, así que no les afecta.
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.CanQuery = d ~= m.PrimaryPart and d.Name ~= "HumanoidRootPart"
+		end
+	end
 	-- Pivote en el suelo: se coloca de pie sobre `position`, mirando a un lado al azar.
 	m:PivotTo(CFrame.new(position + Vector3.new(0, 0.1, 0)) * CFrame.Angles(0, math.random() * math.pi * 2, 0))
 	m.Parent = folder

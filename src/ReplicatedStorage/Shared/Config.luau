@@ -309,10 +309,37 @@ local Inventory = table.freeze({
 			Name = "Pistola", Code = "PIS", Category = "Secondary", Model = "Pistola_LowPoly", Weapon = "Pistola", Droppable = false,
 			Color = Color3.fromRGB(60, 60, 64),
 		}),
-		-- Munición: no ocupa ranura; al recogerla o comprarla va a la reserva del arma (WeaponService).
-		Municion = table.freeze({
-			Name = "Munición de pistola", Code = "MUN", Category = "Ammo", Weapon = "Pistola", Amount = 24, Price = 30,
-			Color = Color3.fromRGB(200, 170, 90),
+		-- Armas compradas en la Parada (docs/sistema_armas.md §0): cargador lleno y reserva inicial; si la ranura está ocupada, la
+		-- anterior cae al suelo.
+		Subfusil = table.freeze({
+			Name = "Subfusil MP5", Code = "SMG", Category = "Primary", Model = "MP5_LowPoly", Weapon = "Subfusil", Price = 220,
+			Color = Color3.fromRGB(50, 52, 56),
+		}),
+		Escopeta = table.freeze({
+			Name = "Escopeta de corredera", Code = "ESC", Category = "Primary", Model = "Escopeta_LowPoly", Weapon = "Escopeta", Price = 260,
+			Color = Color3.fromRGB(110, 70, 40),
+		}),
+		Cuchillo = table.freeze({
+			Name = "Cuchillo", Code = "CUC", Category = "Secondary", Model = "Cuchillo_LowPoly", Weapon = "Cuchillo", Price = 60,
+			Color = Color3.fromRGB(170, 175, 180),
+		}),
+		-- Munición universal (§7): no ocupa ranura; recupera Fill de la reserva máxima de UNA arma: la de la mano si es de fuego y no
+		-- está llena, si no la del inventario con menos reserva (Weapons.AmmoTarget). Las cajas salen en el mapa; la recarga completa,
+		-- solo en la tienda.
+		MunicionP = table.freeze({
+			Name = "Munición (caja pequeña)", Code = "M15", Category = "Ammo", Fill = 0.15, Color = Color3.fromRGB(200, 170, 90),
+			PickupSize = Vector3.new(0.7, 0.45, 0.5),
+		}),
+		MunicionM = table.freeze({
+			Name = "Munición (caja mediana)", Code = "M30", Category = "Ammo", Fill = 0.30, Color = Color3.fromRGB(215, 150, 50),
+			PickupSize = Vector3.new(1, 0.6, 0.7),
+		}),
+		MunicionG = table.freeze({
+			Name = "Munición (caja grande)", Code = "M50", Category = "Ammo", Fill = 0.50, Color = Color3.fromRGB(230, 120, 30),
+			PickupSize = Vector3.new(1.4, 0.8, 0.9),
+		}),
+		MunicionTienda = table.freeze({
+			Name = "Recarga completa de munición", Code = "MUN", Category = "Ammo", Fill = 1, Price = 40, Color = Color3.fromRGB(200, 170, 90),
 		}),
 		Botiquin = table.freeze({
 			Name = "Botiquín", Code = "MED", Category = "Health", Price = 80, Color = Color3.fromRGB(220, 60, 50),
@@ -348,8 +375,8 @@ local LampBattery = table.freeze({
 local Loot = table.freeze({
 	CoinsPerKill = 12, -- monedas que suelta un zombi básico (GDD §3, valor inicial)
 	CoinRadius = 4.5, -- distancia de recogida automática
-	SupplyCount = 5,
-	SupplyPool = { "Bateria", "Municion", "Municion", "Vendaje", "Botiquin" },
+	SupplyCount = 6,
+	SupplyPool = { "Bateria", "MunicionP", "MunicionP", "MunicionP", "MunicionM", "MunicionM", "MunicionG", "Vendaje", "Botiquin" },
 	SafeSupplyPool = { "Vendaje", "Botiquin", "Senuelo" }, -- una caja fuerte da monedas y uno de estos
 })
 
@@ -371,7 +398,7 @@ local Waves = table.freeze({
 	MaxSpawnDistance = 160, -- …pero no al otro lado del mapa
 	Zombie = table.freeze({
 		Template = "Zombie_Clasico", -- ServerStorage.GameAssets.Creatures
-		Health = 60,
+		Health = 100, -- enemigo básico de referencia (docs/sistema_armas.md §6)
 		WalkSpeed = 9, -- sin ver a nadie
 		ChaseSpeed = 15, -- persiguiendo (el jugador anda a ~16 y corre más: hay que moverse)
 		Damage = 15,
@@ -384,17 +411,31 @@ local Waves = table.freeze({
 	}),
 })
 
--- Armas (WeaponService + WeaponClient; GDD §3 «Combate armado», T14). El cliente apunta con la cámara y dispara; el servidor
--- valida cadencia, munición y distancia y hace su propio rayo desde la cabeza para el daño (Enemies.Damage). Valores de prueba.
+-- Armas (WeaponService + WeaponClient; GDD §3 «Combate armado», docs/sistema_armas.md). El cliente apunta con la cámara y dispara; el
+-- servidor valida cadencia, munición y distancia y hace sus propios rayos desde la cabeza para el daño (Enemies.Damage).
+-- Campos: Damage (por perdigón si Pellets > 1), FireInterval (s), Auto (mantener el clic), MagSize/ReserveStart/ReserveMax,
+-- ReloadSeconds (por cartucho si ReloadPerShell), Spread (grados de cono a la cadera; × AimSpread apuntando), Falloff (daño pleno
+-- hasta Start studs, baja hasta ×Min en End), Melee (sin munición: Range, Radius, MaxTargets, ContactTime = marcador Contact).
+-- Vista: HipOffset/AimOffset desde la cámara, Scale del modelo, RecoilKick (studs) y RecoilPitch (grados), Pitch del sonido.
+-- Valores de prueba.
+-- Sonidos de Shapeforms Audio (subidos como audio de la experiencia). Subfusil y escopeta los usan con otro tono (Pitch) hasta
+-- tener los suyos.
+local GunSounds = table.freeze({
+	Fire = "rbxassetid://118929150684929", -- «Pistol Fire Longer Tail»
+	Empty = "rbxassetid://93457860586891", -- «Empty Clip Burst»
+	MagIn = "rbxassetid://71274913532421", -- «Insert Clip»
+	Slide = "rbxassetid://136377311832323", -- «Mechanical»
+	HitMarker = "rbxassetid://118149081773716", -- «Hit Marker»
+})
 local Weapons = table.freeze({
 	Pistola = table.freeze({
 		Model = "Pistola_LowPoly", -- ServerStorage.GameAssets.Weapons (con ClipsEditables: Idle, Fire, Reload)
-		Damage = 20, -- el zombi básico tiene 60: 3 al cuerpo
-		HeadMultiplier = 2, -- 2 a la cabeza
-		FireInterval = 0.2, -- s entre disparos (semiautomática: un clic, un disparo)
+		Label = "PISTOLA",
+		Damage = 34, -- zombi de 100: 3 al cuerpo, 2 a la cabeza
+		FireInterval = 0.2, -- semiautomática: un clic, un disparo
 		MagSize = 12,
 		ReserveStart = 48,
-		ReserveMax = 120,
+		ReserveMax = 96,
 		ReloadSeconds = 1.5, -- dura lo que el clip Reload
 		Range = 300,
 		NoiseRadius = 80,
@@ -404,19 +445,81 @@ local Weapons = table.freeze({
 		Scale = 0.44, -- la plantilla mide 2,2 studs; en la vista se reduce (ajuste del usuario: -20 %)
 		RecoilKick = 0.09, -- studs hacia atrás por disparo
 		RecoilPitch = 4, -- grados hacia arriba por disparo
-		Sounds = table.freeze({
-			Fire = "rbxassetid://118929150684929", -- Shapeforms «Pistol Fire Longer Tail»
-			Empty = "rbxassetid://93457860586891", -- «Empty Clip Burst»
-			MagIn = "rbxassetid://71274913532421", -- «Insert Clip»
-			Slide = "rbxassetid://136377311832323", -- «Mechanical»
-			HitMarker = "rbxassetid://118149081773716", -- «Hit Marker»
-		}),
+		Sounds = GunSounds,
 	}),
+	Subfusil = table.freeze({
+		Model = "MP5_LowPoly", -- clips Idle, Fire, Reload (MagazineOut, MagazineIn)
+		Label = "SUBFUSIL",
+		Damage = 22,
+		FireInterval = 0.085, -- ~700 RPM
+		Auto = true,
+		MagSize = 30,
+		ReserveStart = 90,
+		ReserveMax = 240,
+		ReloadSeconds = 1.9,
+		Spread = 1.2,
+		AimSpread = 0.35,
+		Range = 220,
+		NoiseRadius = 90,
+		HipOffset = Vector3.new(0.58, -0.6, -1.4),
+		AimOffset = Vector3.new(0, 0, -1.1),
+		Scale = 0.3,
+		RecoilKick = 0.05,
+		RecoilPitch = 1.6,
+		Pitch = 1.25,
+		Sounds = GunSounds,
+	}),
+	Escopeta = table.freeze({
+		Model = "Escopeta_LowPoly", -- clips Idle, Fire, Cycle (CycleBeat), Reload (ReloadBeat: entra un cartucho)
+		Label = "ESCOPETA",
+		Damage = 20, -- por perdigón: 8 × 20 = 160 si entran todos
+		Pellets = 8,
+		Spread = 4.5,
+		AimSpread = 0.8,
+		Falloff = table.freeze({ Start = 15, End = 45, Min = 0.35 }),
+		FireInterval = 0.85,
+		CycleClip = "Cycle", -- tras Fire, la corredera
+		MagSize = 8,
+		ReserveStart = 24,
+		ReserveMax = 48,
+		ReloadSeconds = 0.6, -- por cartucho; disparar interrumpe la recarga
+		ReloadPerShell = true,
+		Range = 90,
+		NoiseRadius = 110,
+		HipOffset = Vector3.new(0.6, -0.66, -1.25),
+		AimOffset = Vector3.new(0, 0, -0.95),
+		Scale = 0.27,
+		RecoilKick = 0.22,
+		RecoilPitch = 8,
+		Pitch = 0.72,
+		Sounds = GunSounds,
+	}),
+	Cuchillo = table.freeze({
+		Model = "Cuchillo_LowPoly", -- clips Idle, Slash (marcador Contact), Inspect
+		Label = "CUCHILLO",
+		Melee = true,
+		Damage = 35,
+		FireInterval = 0.45,
+		Range = 6, -- studs desde la cabeza
+		Radius = 2.5, -- tolerancia si el rayo no toca: enemigos a esta distancia del punto de golpe
+		MaxTargets = 1,
+		ContactTime = 0.25, -- s del clip Slash hasta el marcador Contact
+		AttackClip = "Slash",
+		NoiseRadius = 12,
+		HipOffset = Vector3.new(0.55, -0.6, -1.2),
+		Scale = 0.36,
+		RecoilKick = 0,
+		RecoilPitch = 0,
+		Sounds = GunSounds,
+	}),
+	-- Multiplicadores por zona (§5). La zona sale del atributo HitZone de la pieza o de su nombre (Head/Eye/Mouth, Arm/Hand, Leg/Foot).
+	Zones = table.freeze({ Head = 2, WeakPoint = 2.5, Torso = 1, Arm = 0.85, Leg = 0.75, Armor = 0.35 }),
 	AmmoIcon = "rbxassetid://95794518362848", -- bala blanca (bullet.png, generada con IA por el usuario)
 	-- Brazos de la vista en primera persona. UseAvatar: antebrazos y manos del avatar R15 del jugador a tamaño fijo (decisión del
 	-- usuario 28/11; la ropa no se copia). Si el avatar no es R15, bloques de respaldo: manga oscura de operario y guante.
 	Arms = table.freeze({
 		UseAvatar = true,
+		Scale = 0.8, -- tamaño de los brazos de la vista, igual para todas las armas (0,44 / 0,55 de la pistola)
 		Avatar = table.freeze({
 			HandWidth = 0.3, -- ancho de la mano (a la escala 0,55 del arma; se ajusta con Scale)
 			ForeWidth = 0.3,

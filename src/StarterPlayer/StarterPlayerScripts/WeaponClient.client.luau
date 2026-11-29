@@ -6,7 +6,8 @@
 --     brazos de bloques de respaldo (manga oscura y guante).
 --     Los brazos reales y el arma soldada a la mano (la ven los demás) se ocultan solo para el jugador local.
 --   * Clips de Codex (Idle, Fire, Reload) con KeyframeClips; marcadores MuzzleFX y MagazineIn para el fogonazo y el sonido.
---   * Clic izquierdo dispara (semiautomática), botón derecho apunta (vista centrada), R recarga; sin balas recarga sola.
+--   * Clic izquierdo dispara (mantenido en las automáticas; ataca con el cuerpo a cuerpo), botón derecho apunta (vista centrada),
+--     R recarga; sin balas recarga sola. La escopeta recarga cartucho a cartucho y disparar lo interrumpe.
 --     En móvil, botones «Disparar» y «Recargar». Solo con el ratón bloqueado (fuera de menús).
 --   * Efectos locales inmediatos (sonido, fogonazo, retroceso, chispa, marcador de impacto). El daño lo decide el servidor.
 --   * HUD: munición abajo a la derecha (icono de bala, cargador / reserva, RECARGANDO).
@@ -26,6 +27,7 @@ local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local weaponFire = remotes:WaitForChild("WeaponFire") :: RemoteEvent
 local weaponReload = remotes:WaitForChild("WeaponReload") :: RemoteEvent
 local weaponShot = remotes:WaitForChild("WeaponShot") :: RemoteEvent
+local weaponHit = remotes:WaitForChild("WeaponHit") :: RemoteEvent
 local modelsFolder = ReplicatedStorage:WaitForChild("WeaponModels")
 
 local player = Players.LocalPlayer
@@ -36,10 +38,11 @@ local WCFG = Config.Weapons :: any
 local ARM_PARTS = { "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperArm", "LeftLowerArm", "LeftHand", "Right Arm", "Left Arm" }
 
 -- ===== Sonidos =====
-local function playSound(id: string, volume: number, parent: Instance?)
+local function playSound(id: string, volume: number, parent: Instance?, pitch: number?)
 	local s = Instance.new("Sound")
 	s.SoundId = id
 	s.Volume = volume
+	s.PlaybackSpeed = pitch or 1
 	s.Parent = parent or SoundService
 	if s.Parent:IsA("BasePart") or s.Parent:IsA("Attachment") then
 		s.RollOffMaxDistance = 250
@@ -62,12 +65,38 @@ local weaponLabel = S.text({ Text = "PISTOLA · [R] RECARGAR", TextSize = 10, Te
 
 local hitGui = S.new("ScreenGui", { Name = "HitMarker", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 7 }, playerGui)
 local hitMarker = S.new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(22, 22), BackgroundTransparency = 1, Visible = false }, hitGui)
+local hitArms: { Frame } = {}
 for i = 0, 3 do
 	local arm = S.new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(2, 7), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, Rotation = 45 + i * 90 }, hitMarker)
 	local a = math.rad(45 + i * 90)
 	arm.Position = UDim2.new(0.5, math.sin(a) * 8, 0.5, -math.cos(a) * 8)
+	table.insert(hitArms, arm)
 end
 local hitUntil = 0
+-- Marca de impacto: blanca (acierto), ámbar (cabeza o punto débil), roja y más grande (baja). Confirmada por el servidor.
+local HIT_STYLE = {
+	Hit = { color = Color3.new(1, 1, 1), size = 22, time = 0.12 },
+	Weak = { color = Color3.fromRGB(255, 190, 60), size = 26, time = 0.16 },
+	Kill = { color = Color3.fromRGB(235, 50, 40), size = 32, time = 0.3 },
+}
+local hitRank = { Hit = 1, Weak = 2, Kill = 3 }
+local shownKind = "Hit"
+local function showHit(kind: string)
+	local st = HIT_STYLE[kind]
+	if not st then
+		return
+	end
+	-- Una marca más importante no se pisa con una menor mientras se ve.
+	if os.clock() < hitUntil and hitRank[shownKind] > hitRank[kind] then
+		return
+	end
+	shownKind = kind
+	hitUntil = os.clock() + st.time
+	hitMarker.Size = UDim2.fromOffset(st.size, st.size)
+	for _, a in hitArms do
+		a.BackgroundColor3 = st.color
+	end
+end
 
 -- ===== Vista en primera persona =====
 type View = {
@@ -214,11 +243,13 @@ local function buildView(weapon: string, def: any): View?
 	end
 	local root = m.PrimaryPart :: BasePart
 	root.Anchored = true
-	local frame = m:FindFirstChild("Frame", true) :: BasePart
+	-- Pieza que lleva los marcadores (Frame en las armas de fuego, Handle en el cuchillo).
+	local gripAtt = m:FindFirstChild("RightGripAttachment", true)
+	local frame = (if gripAtt and gripAtt.Parent and gripAtt.Parent:IsA("BasePart") then gripAtt.Parent else m:FindFirstChild("Frame", true)) :: BasePart
 	-- Brazos de bloques en los marcadores de mano.
 	local arms: { [string]: BasePart } = {}
 	local A = WCFG.Arms
-	local k = def.Scale / 0.55 -- los brazos se pensaron para esta escala
+	local k = A.Scale -- mismo tamaño de brazos con todas las armas
 	local avatar: AvatarArms? = nil
 	local character = player.Character
 	if A.UseAvatar and character then
@@ -318,7 +349,7 @@ end
 
 local function requestReload()
 	local v = view
-	if not v or reloading() or os.clock() - reloadRequested < 0.5 then
+	if not v or v.def.Melee or reloading() or os.clock() - reloadRequested < 0.5 then
 		return
 	end
 	local mag, reserve = ammo(v.weapon)
@@ -350,32 +381,7 @@ local function impactSpark(at: Vector3, normal: Vector3, enemy: boolean)
 	end)
 end
 
-local function fire()
-	local v = view
-	if not v or not canAct() or reloading() then
-		return
-	end
-	local now = os.clock()
-	if now - lastShotAt < v.def.FireInterval then
-		return
-	end
-	local mag = ammo(v.weapon)
-	if mag <= 0 then
-		lastShotAt = now
-		playSound(v.def.Sounds.Empty, 0.6)
-		requestReload()
-		return
-	end
-	lastShotAt = now
-	local camera = workspace.CurrentCamera
-	local origin = camera.CFrame.Position
-	local dir = camera.CFrame.LookVector
-	weaponFire:FireServer(origin, dir)
-	playSound(v.def.Sounds.Fire, 0.9)
-	playClip("Fire")
-	recoilBack += v.def.RecoilKick
-	recoilPitch += v.def.RecoilPitch
-	-- Impacto local inmediato (el daño lo decide el servidor).
+local function shotExclude(camera: Camera)
 	local exclude: { Instance } = { camera }
 	for _, p in Players:GetPlayers() do
 		if p.Character then
@@ -389,25 +395,83 @@ local function fire()
 		end
 	end
 	rayParams.FilterDescendantsInstances = exclude
-	local result = workspace:Raycast(origin, dir * v.def.Range, rayParams)
-	if result then
-		local enemies = workspace:FindFirstChild("Enemies")
-		local enemy = enemies ~= nil and result.Instance:IsDescendantOf(enemies)
-		impactSpark(result.Position, result.Normal, enemy)
-		if enemy then
-			hitUntil = os.clock() + 0.12
-			-- Sonido de acierto del usuario (Workspace.sonidos.bullet_hit, Config.Sfx.Hit); si falta, el de Shapeforms.
-			if not Sfx.Play(Config.Sfx.Hit, nil, 0.8) then
-				playSound(v.def.Sounds.HitMarker, 0.7)
-			end
+end
+
+-- Dirección aleatoria dentro de un cono (solo para las chispas locales; el servidor tira sus propios perdigones).
+local function coneDir(dir: Vector3, degrees: number): Vector3
+	if degrees <= 0 then
+		return dir
+	end
+	local angle = math.rad(degrees) * math.sqrt(math.random())
+	return (CFrame.lookAt(Vector3.zero, dir) * CFrame.Angles(0, 0, math.random() * math.pi * 2) * CFrame.Angles(angle, 0, 0)).LookVector
+end
+
+local function fire()
+	local v = view
+	if not v or not canAct() then
+		return
+	end
+	local isReloading = reloading()
+	if isReloading and not v.def.ReloadPerShell then
+		return
+	end
+	local now = os.clock()
+	if now - lastShotAt < v.def.FireInterval then
+		return
+	end
+	local camera = workspace.CurrentCamera
+	local origin = camera.CFrame.Position
+	local dir = camera.CFrame.LookVector
+	-- Cuerpo a cuerpo: clip de ataque; el golpe lo resuelve el servidor en el marcador Contact (marca con WeaponHit).
+	if v.def.Melee then
+		lastShotAt = now
+		weaponFire:FireServer(origin, dir)
+		playClip(v.def.AttackClip or "Slash")
+		return
+	end
+	local mag = ammo(v.weapon)
+	if mag <= 0 then
+		lastShotAt = now
+		playSound(v.def.Sounds.Empty, 0.6)
+		requestReload()
+		return
+	end
+	lastShotAt = now
+	local aimingNow = aiming > 0.5
+	weaponFire:FireServer(origin, dir, aimingNow)
+	playSound(v.def.Sounds.Fire, 0.9, nil, v.def.Pitch)
+	playClip("Fire")
+	recoilBack += v.def.RecoilKick
+	recoilPitch += v.def.RecoilPitch * (if aimingNow then 0.6 else 1)
+	-- Impactos locales inmediatos (el daño y la marca los decide el servidor).
+	shotExclude(camera)
+	local cone = (v.def.Spread or 0) * (if aimingNow then v.def.AimSpread or 1 else 1)
+	local enemies = workspace:FindFirstChild("Enemies")
+	for _ = 1, v.def.Pellets or 1 do
+		local result = workspace:Raycast(origin, coneDir(dir, cone) * v.def.Range, rayParams)
+		if result then
+			impactSpark(result.Position, result.Normal, enemies ~= nil and result.Instance:IsDescendantOf(enemies))
 		end
 	end
 end
 
+-- Confirmación del servidor: marca y sonido de acierto.
+weaponHit.OnClientEvent:Connect(function(kind: string)
+	showHit(kind)
+	-- Sonido de acierto del usuario (Workspace.sonidos.bullet_hit, Config.Sfx.Hit); si falta, el de Shapeforms.
+	if not Sfx.Play(Config.Sfx.Hit, nil, if kind == "Kill" then 1 else 0.8) then
+		playSound(WCFG.Pistola.Sounds.HitMarker, 0.7)
+	end
+end)
+
 -- ===== Entrada =====
+local touchTrigger = false -- botón «Disparar» mantenido (móvil)
 local function onFireAction(_name: string, state: Enum.UserInputState)
 	if state == Enum.UserInputState.Begin then
+		touchTrigger = true
 		fire()
+	elseif state == Enum.UserInputState.End or state == Enum.UserInputState.Cancel then
+		touchTrigger = false
 	end
 	return Enum.ContextActionResult.Pass
 end
@@ -419,11 +483,13 @@ local function onReloadAction(_name: string, state: Enum.UserInputState)
 end
 
 local aimHeld = false
+local triggerHeld = false -- clic mantenido: las automáticas siguen disparando
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or not view then
 		return
 	end
 	if input.UserInputType == Enum.UserInputType.MouseButton1 and UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter then
+		triggerHeld = true
 		fire()
 	elseif input.UserInputType == Enum.UserInputType.MouseButton2 then
 		aimHeld = true
@@ -434,6 +500,8 @@ end)
 UserInputService.InputEnded:Connect(function(input)
 	if input.UserInputType == Enum.UserInputType.MouseButton2 then
 		aimHeld = false
+	elseif input.UserInputType == Enum.UserInputType.MouseButton1 then
+		triggerHeld = false
 	end
 end)
 
@@ -457,17 +525,19 @@ local function setTouchButtons(on: boolean)
 end
 
 -- ===== Disparos de los demás =====
-weaponShot.OnClientEvent:Connect(function(shooter: Player, from: Vector3, hit: Vector3?)
+weaponShot.OnClientEvent:Connect(function(shooter: Player, weapon: string, from: Vector3, hits: { Vector3 })
 	if shooter == player then
 		return
 	end
 	local character = shooter.Character
 	local held = character and character:FindFirstChild("HeldItem")
 	local at = if held and held:IsA("Model") and held.PrimaryPart then held.PrimaryPart else (character and character:FindFirstChild("Head"))
-	local weapon = "Pistola"
 	local def = WCFG[weapon]
+	if type(def) ~= "table" or not def.Sounds then
+		def = WCFG.Pistola
+	end
 	if at and at:IsA("BasePart") then
-		playSound(def.Sounds.Fire, 0.9, at)
+		playSound(def.Sounds.Fire, 0.9, at, def.Pitch)
 		local light = Instance.new("PointLight")
 		light.Color = Color3.fromRGB(255, 200, 120)
 		light.Range = 14
@@ -477,8 +547,15 @@ weaponShot.OnClientEvent:Connect(function(shooter: Player, from: Vector3, hit: V
 			light:Destroy()
 		end)
 	end
-	if hit then
-		impactSpark(hit, (from - hit).Unit, false)
+	if type(hits) == "table" then
+		for i, hit in hits do
+			if i > 16 then
+				break
+			end
+			if typeof(hit) == "Vector3" then
+				impactSpark(hit, (from - hit).Unit, false)
+			end
+		end
 	end
 end)
 
@@ -559,15 +636,32 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 	hideOwnArms(true)
 	gui.Enabled = true
 
-	-- Munición y recarga.
-	local mag, reserve = ammo(v.weapon)
-	magLabel.Text = tostring(mag)
-	magLabel.TextColor3 = if mag == 0 then S.RED elseif mag <= v.def.MagSize * 0.25 then S.AMBER else S.PAPER
-	reserveLabel.Text = "/ " .. reserve
+	-- Munición y recarga (el cuerpo a cuerpo no tiene).
 	local isReloading = reloading()
-	weaponLabel.Text = if isReloading then "RECARGANDO…" elseif mag == 0 and reserve == 0 then "SIN MUNICIÓN" else "PISTOLA · [R] RECARGAR"
-	weaponLabel.TextColor3 = if isReloading then S.AMBER elseif mag == 0 and reserve == 0 then S.RED else S.DIM
-	if isReloading and clip ~= "Reload" then
+	local label = v.def.Label or string.upper(v.weapon)
+	if v.def.Melee then
+		magLabel.Text = "—"
+		magLabel.TextColor3 = S.PAPER
+		reserveLabel.Text = ""
+		weaponLabel.Text = label .. " · [CLIC] ATACAR"
+		weaponLabel.TextColor3 = S.DIM
+	else
+		local mag, reserve = ammo(v.weapon)
+		magLabel.Text = tostring(mag)
+		magLabel.TextColor3 = if mag == 0 then S.RED elseif mag <= v.def.MagSize * 0.25 then S.AMBER else S.PAPER
+		reserveLabel.Text = "/ " .. reserve
+		weaponLabel.Text = if isReloading then "RECARGANDO…" elseif mag == 0 and reserve == 0 then "SIN MUNICIÓN" else label .. " · [R] RECARGAR"
+		weaponLabel.TextColor3 = if isReloading then S.AMBER elseif mag == 0 and reserve == 0 then S.RED else S.DIM
+	end
+	-- Automáticas: mantener el clic (o el botón táctil) sigue disparando.
+	if v.def.Auto and (triggerHeld or touchTrigger) then
+		if UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) or touchTrigger then
+			fire()
+		else
+			triggerHeld = false
+		end
+	end
+	if isReloading and clip ~= "Reload" and clip ~= "Fire" then
 		local rc = v.clips.Reload
 		playClip("Reload", if rc and rc.length > 0 then rc.length / v.def.ReloadSeconds else 1)
 	elseif not isReloading and clip == "Reload" then
@@ -578,8 +672,10 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 	local current = v.clips[clip]
 	local t = (os.clock() - clipStart) * clipSpeed
 	if current and not current.loop and t >= current.length then
-		playClip("Idle")
-		current = v.clips.Idle
+		-- Escopeta: tras el disparo, la corredera (Cycle); luego reposo.
+		local nextClip = if clip == "Fire" and v.def.CycleClip and v.clips[v.def.CycleClip] then v.def.CycleClip else "Idle"
+		playClip(nextClip)
+		current = v.clips[nextClip]
 		t = 0
 	end
 	if current then
@@ -596,12 +692,14 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 						v.flash.Enabled = false
 						v.flashPart.Transparency = 1
 					end)
-				elseif marker == "MagazineIn" then
-					playSound(v.def.Sounds.MagIn, 0.7)
+				elseif marker == "MagazineIn" or marker == "ReloadBeat" then
+					playSound(v.def.Sounds.MagIn, 0.7, nil, if marker == "ReloadBeat" then 0.85 else 1)
+				elseif marker == "CycleBeat" then
+					playSound(v.def.Sounds.Slide, 0.7, nil, 0.8)
 				end
 			end
 		end
-		if clip == "Reload" and not firedMarkers.SlideBack and t >= current.length * 0.9 then
+		if clip == "Reload" and not v.def.ReloadPerShell and not firedMarkers.SlideBack and t >= current.length * 0.9 then
 			firedMarkers.SlideBack = true
 			playSound(v.def.Sounds.Slide, 0.6)
 		end
@@ -610,7 +708,8 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 	-- Posición: cadera o apuntando, sacar, balanceo por giro de cámara y retroceso.
 	local camera = workspace.CurrentCamera
 	local camCF = camera.CFrame
-	aiming += ((if aimHeld and canAct() and not isReloading then 1 else 0) - aiming) * (1 - math.exp(-14 * dt))
+	local canAim = aimHeld and not v.def.Melee and canAct() and not isReloading
+	aiming += ((if canAim then 1 else 0) - aiming) * (1 - math.exp(-14 * dt))
 	drawT = math.min(drawT + dt / 0.3, 1)
 	local look = camCF.LookVector
 	if lastCamLook then
@@ -624,7 +723,7 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 	swayY -= swayY * decay
 	recoilBack -= recoilBack * (1 - math.exp(-16 * dt))
 	recoilPitch -= recoilPitch * (1 - math.exp(-12 * dt))
-	local aimOffset = Vector3.new(0, -v.aimHeight, v.def.AimOffset.Z)
+	local aimOffset = if v.def.AimOffset then Vector3.new(0, -v.aimHeight, v.def.AimOffset.Z) else v.def.HipOffset -- sin mira (cuerpo a cuerpo)
 	local offset = v.def.HipOffset:Lerp(aimOffset, aiming)
 	local sway = (1 - aiming * 0.7)
 	local drawDrop = (1 - drawT) ^ 2 * 0.8
@@ -651,6 +750,9 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 		if rg then
 			placeAvatarSide(av.right, rg.WorldCFrame, rElbow, rTwist)
 		end
+		-- Sin apoyo (cuchillo): la mano izquierda no se ve.
+		av.left.hand.LocalTransparencyModifier = if sg then 0 else 1
+		av.left.fore.LocalTransparencyModifier = if sg then 0 else 1
 		if sg then
 			placeAvatarSide(av.left, sg.WorldCFrame, lElbow, lTwist)
 		end
@@ -658,6 +760,8 @@ RunService:BindToRenderStep("WeaponView", Enum.RenderPriority.Camera.Value + 2, 
 		if rg then
 			placeArm(v.arms.RightHand, v.arms.RightFore, rg.WorldCFrame, camCF, Vector3.new(0.35, -0.75, 1))
 		end
+		v.arms.LeftHand.Transparency = if sg then 0 else 1
+		v.arms.LeftFore.Transparency = if sg then 0 else 1
 		if sg then
 			placeArm(v.arms.LeftHand, v.arms.LeftFore, sg.WorldCFrame, camCF, Vector3.new(-0.55, -0.8, 0.9))
 		end

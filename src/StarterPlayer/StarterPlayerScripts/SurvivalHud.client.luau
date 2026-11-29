@@ -280,7 +280,8 @@ local function refreshSlots()
 	end
 	carryLabel.Text = if heldName ~= "" then string.format("EN LA MANO · %s", string.upper(heldName)) else string.format("INVENTARIO %d/%d", used, cap)
 	local heldDef = if held > 0 and list[held] and list[held] ~= "" then (Config.Inventory.Items :: any)[list[held]] else nil
-	weightLabel.Text = if heldDef and heldDef.Weapon then "[CLIC] DISPARAR  [CLIC DER.] APUNTAR" elseif heldDef then "[CLIC] USAR  [G] SOLTAR" else ""
+	weightLabel.Text = if heldDef and heldDef.Weapon and (Config.Weapons :: any)[heldDef.Weapon].Melee then "[CLIC] ATACAR  [G] SOLTAR"
+		elseif heldDef and heldDef.Weapon then "[CLIC] DISPARAR  [CLIC DER.] APUNTAR" elseif heldDef then "[CLIC] USAR  [G] SOLTAR" else ""
 end
 refreshSlots()
 for _, attr in { "Inventory", "CarryCapacity", "HeldSlot", "UsingItem" } do

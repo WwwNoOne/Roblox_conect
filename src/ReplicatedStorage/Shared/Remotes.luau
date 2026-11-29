@@ -35,9 +35,10 @@ Remotes.List = table.freeze({
 	RescueAction = "Function", -- (action: "Open" | "Press" | "Signal", arg: any) -> resultado
 	AimLamp = "Event",
 	-- Armas (WeaponService / WeaponClient)
-	WeaponFire = "Event", -- cliente -> servidor: (origin: Vector3, dir: Vector3) disparo del arma en la mano
+	WeaponFire = "Event", -- cliente -> servidor: (origin: Vector3, dir: Vector3, aiming: boolean?) disparo o golpe del arma en la mano
 	WeaponReload = "Event", -- cliente -> servidor: () recargar
-	WeaponShot = "Event", -- servidor -> clientes: (shooter: Player, from: Vector3, hit: Vector3?) sonido y fogonazo para los demás
+	WeaponShot = "Event", -- servidor -> clientes: (shooter: Player, weapon: string, from: Vector3, hits: { Vector3 }) sonido y fogonazo para los demás
+	WeaponHit = "Event", -- servidor -> tirador: (kind: "Hit" | "Weak" | "Kill") confirmación de impacto (marca y sonido)
 } :: { [string]: Kind })
 
 return table.freeze(Remotes)
