@@ -126,6 +126,7 @@ local floorsY: { number } = {}
 local cutLevel = 0 -- 0 = todas las plantas
 local yaw, pitch, dist = 0.7, 0.95, 400
 local holoReady = false
+local holoId = 0 -- maqueta cargada; si el servidor anuncia otra (nuevo piso) se recarga
 local holoLoading = false
 local alarmMode = false
 local hasPower = true
@@ -262,6 +263,7 @@ local function loadHolo()
 	cutLevel = 0
 	renderFloorButtons()
 	applyCut()
+	holoId = tonumber(r.id) or 0
 	holoReady = true
 	holoLoading = false
 	loading.Visible = false
@@ -380,6 +382,10 @@ local function updateRadar()
 			table.clear(lastBlips)
 		end
 		return
+	end
+	if r.holoId ~= holoId then
+		holoReady = false -- otro piso: la maqueta se pide de nuevo en el siguiente refresco
+		loading.Text = "Cargando holograma…"
 	end
 	lastBlips = r.blips
 	table.clear(lastMarks)

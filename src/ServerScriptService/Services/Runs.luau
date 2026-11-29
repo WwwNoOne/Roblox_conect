@@ -164,7 +164,7 @@ local function moveElevatorTo(run: Run, zone: number)
 		return
 	end
 	local old = sub:GetPivot()
-	local new = dock.CFrame
+	local new = dock.CFrame * CFrame.new(0, Config.Run.DockLift, 0)
 	local delta = new * old:Inverse()
 	local riders: { BasePart } = {}
 	for _, userId in run.members do

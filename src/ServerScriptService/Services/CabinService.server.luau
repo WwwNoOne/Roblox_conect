@@ -357,8 +357,9 @@ end
 -- Maqueta del piso para el ViewportFrame del cliente (que con StreamingEnabled no tiene el mapa entero): paredes y suelos del mapa
 -- cargado, empaquetados en un buffer. Por caja, 19 bytes: tipo (u8: 1 suelo, 2 pared), posición (3 x i16, medio stud),
 -- tamaño (3 x u16, cuarto de stud) y giro XYZ (3 x i16, décimas de grado).
-type Holo = { data: buffer, count: number, min: Vector3, max: Vector3 }
+type Holo = { data: buffer, count: number, min: Vector3, max: Vector3, id: number }
 local holo: Holo? = nil
+local holoSerial = 0 -- sube con cada maqueta: el cliente la recarga al cambiar de piso
 local BOX_BYTES = 19
 
 local function buildHolo()
@@ -416,7 +417,8 @@ local function buildHolo()
 		buffer.writei16(buf, o + 15, i16(math.deg(ry) * 10))
 		buffer.writei16(buf, o + 17, i16(math.deg(rz) * 10))
 	end
-	holo = { data = buf, count = #boxes, min = minV, max = maxV }
+	holoSerial += 1
+	holo = { data = buf, count = #boxes, min = minV, max = maxV, id = holoSerial }
 	print(string.format("[Cabin] Holograma: %d piezas (%d KB)", #boxes, math.ceil(buffer.len(buf) / 1024)))
 end
 
@@ -517,7 +519,7 @@ controlAction.OnServerInvoke = function(player: Player, action: unknown, a: unkn
 		if not h then
 			return { ok = false, err = "NOT_READY" }
 		end
-		return { ok = true, data = h.data, count = h.count, min = h.min, max = h.max }
+		return { ok = true, data = h.data, count = h.count, min = h.min, max = h.max, id = h.id }
 	elseif action == "Radar" then
 		if not hasBattery(run) then
 			return { ok = false, err = "NO_BATTERY", battery = run.cabinBattery }
@@ -542,7 +544,8 @@ controlAction.OnServerInvoke = function(player: Player, action: unknown, a: unkn
 		for _, mk in ObjectiveApi.Markers() do
 			table.insert(markers, { kind = mk.kind, position = mk.position, done = mk.done })
 		end
-		return { ok = true, blips = blips, markers = markers, elevator = zone.Position, battery = run.cabinBattery }
+		local h = holo
+		return { ok = true, blips = blips, markers = markers, elevator = zone.Position, battery = run.cabinBattery, holoId = if h then h.id else 0 }
 	elseif action == "ViewCamera" then
 		local v = if type(a) == "string" then camFolder:FindFirstChild(a) else nil
 		if not v or not v:IsA("CFrameValue") then

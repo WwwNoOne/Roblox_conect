@@ -39,6 +39,7 @@ local Run = table.freeze({
 	DoorOpenSeconds = 1.6,
 	DoorCloseSeconds = 4, -- cierre lento tras la palanca
 	DoorJamSeconds = 0.5, -- cortocircuito: la puerta se cierra de golpe
+	DockLift = 0.05, -- studs que el ascensor queda sobre el acople: su suelo y el del mapa coinciden y parpadeaban (z-fighting)
 	DepartPause = 0.8, -- s entre la puerta cerrada (mueren los zombis de dentro) y la partida
 	Stages = table.freeze({
 		-- 2026-11-28: el pantano (antiguo Level_2) se retiró por problemas de diseño y los niveles se renumeraron en orden. Su export
