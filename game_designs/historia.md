@@ -10,7 +10,8 @@ Texto del usuario (29/11/2026), guardado tal cual:
 - **Cierre de esta versión:** la partida termina con un último piso y un jefe. Si al juego le va bien se seguirá actualizando y puliendo.
 - **Assets:** el usuario pedirá a Codex el modelo del jefe y el mapa del último piso.
 
-## Pendiente de definir
+## Decisiones del 29/11 (respuesta del usuario)
 
-- Si el investigador corrupto es el jefe del último piso o aparece antes, en un piso intermedio.
-- Cómo se cuenta la historia en el juego: lobby, pantallas de carga, archivos u otro medio.
+- **El investigador corrupto en esta versión:** es el jefe del último piso. En el futuro será el primero de muchos jefes.
+- **La historia en esta versión:** no se cuenta dentro del juego. Como mucho irá en la descripción del juego o en algún diálogo con la vendedora de la tienda, sin invertir mucho trabajo.
+- **Más adelante:** contar más historia solo si la gente muestra interés y el juego consigue una base sólida.

@@ -23,7 +23,7 @@ Survival horror de acción para **1 a 5 jugadores**, en solitario o cooperativo.
 
 * **Ritmo y cooperación.** *Left 4 Dead* orienta la alternancia entre presión y respiros y la necesidad de apoyarse. *DOOM* es la referencia de intensidad y respuesta del combate.
 * **Identidad de terror.** La luz, el sonido, los diseños de enemigos y la sensación de quedar rodeado sostienen el terror. La historia puede desarrollarse después de validar la jugabilidad.
-* **Historia.** Un robloxiano se infiltra como investigador en el ascensor de un hotel aparecido de la nada para encontrar un artefacto capaz de dar vida y salvar a su hermanita enferma. Texto completo y decisiones sobre los jefes en [historia.md](historia.md). Esta versión cierra con un último piso y un jefe; el primer jefe es un investigador corrupto.
+* **Historia.** Un robloxiano se infiltra como investigador en el ascensor de un hotel aparecido de la nada para encontrar un artefacto capaz de dar vida y salvar a su hermanita enferma. Texto completo y decisiones sobre los jefes en [historia.md](historia.md). Esta versión cierra con un último piso cuyo jefe es un investigador corrupto, el primero de muchos jefes futuros. En esta versión la historia no se cuenta en el juego; como mucho, en la descripción o en algún diálogo de la vendedora.
 * **Objetivos bajo presión.** El equipo se reparte entre combatir, reparar y mantener una ruta de regreso a la cabina.
 
 ## 2. Game Loop
