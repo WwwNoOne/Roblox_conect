@@ -1,6 +1,7 @@
 --!strict
 -- Suministros del mapa y recogida de monedas (GDD §3 «Economía de partida», Config.Loot). Al empezar un nivel reparte
--- SupplyCount suministros (se recogen con E) en los TreasureSpawn del mapa que no tapan un objetivo. Las monedas ya no salen en
+-- SupplyCount suministros (se recogen con E) en los TreasureSpawn del mapa que no tapan un objetivo, y la munición junto a algunos
+-- generadores (Loot.GeneratorAmmo). Las monedas ya no salen en
 -- el mapa (decisión 2026-11-28): las sueltan los enemigos (Pickups.SpawnCoin) y aquí se recogen al pasar cerca, al fondo común.
 -- Todo se limpia al dejar el nivel.
 local Players = game:GetService("Players")
@@ -74,38 +75,63 @@ local function spawnLoot()
 	print(string.format("[Loot] %d huecos: %d suministros", #slots, math.min(L.SupplyCount, #slots)))
 end
 
--- Suministro junto a cada generador (Config.Run.Stages[].GeneratorLoot; último piso: una caja grande de munición en cada uno).
--- Va a un lado del generador, a ras del suelo que tiene debajo.
+-- Suministros junto a los generadores. Etapas con GeneratorLoot (último piso): ese objeto junto a cada generador. El resto:
+-- L.GeneratorAmmo.Count cajas de munición repartidas entre generadores al azar (una por generador hasta dar la vuelta).
+-- Cada caja va a un lado del generador (derecha, izquierda, detrás), a ras del suelo que tiene debajo.
+local SIDES = { Vector3.new(1, 0, 0), Vector3.new(-1, 0, 0), Vector3.new(0, 0, 1) }
+
 local function spawnGeneratorLoot(run: Runs.Run)
-	local stage = (Config.Run.Stages :: any)[run.zone]
-	local id = stage and stage.GeneratorLoot
-	if type(id) ~= "string" then
+	local generators: { Model } = {}
+	local objectives = workspace:FindFirstChild("RunObjectives")
+	for _, m in if objectives then objectives:GetChildren() else {} do
+		if m:IsA("Model") and m.Name:match("^Generator_%d+$") and m:GetAttribute("Variant") ~= nil then
+			table.insert(generators, m)
+		end
+	end
+	if #generators == 0 then
 		return
+	end
+	local stage = (Config.Run.Stages :: any)[run.zone]
+	local fixed = stage and stage.GeneratorLoot
+	local items: { string } = {}
+	if type(fixed) == "string" then
+		for _ = 1, #generators do
+			table.insert(items, fixed)
+		end
+	else
+		for _ = 1, L.GeneratorAmmo.Count do
+			table.insert(items, L.GeneratorAmmo.Pool[rng:NextInteger(1, #L.GeneratorAmmo.Pool)])
+		end
+		for i = #generators, 2, -1 do
+			local j = rng:NextInteger(1, i)
+			generators[i], generators[j] = generators[j], generators[i]
+		end
 	end
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	local exclude: { Instance } = { Pickups.Folder }
-	for _, p in game:GetService("Players"):GetPlayers() do
+	for _, p in Players:GetPlayers() do
 		if p.Character then
 			table.insert(exclude, p.Character)
 		end
 	end
 	local n = 0
-	for _, m in workspace:GetDescendants() do
-		if m:IsA("Model") and m.Name:match("^Generator_%d+$") and m:GetAttribute("Variant") ~= nil then
-			local cf, size = m:GetBoundingBox()
-			local side = cf.Position + cf.RightVector * (size.X / 2 + 2.5)
-			local list = table.clone(exclude)
-			table.insert(list, m)
-			params.FilterDescendantsInstances = list
-			local hit = workspace:Raycast(side + Vector3.new(0, 4, 0), Vector3.new(0, -14, 0), params)
-			local floor = if hit then hit.Position else Vector3.new(side.X, cf.Position.Y - size.Y / 2, side.Z)
-			if Pickups.SpawnItem(id, floor) then
-				n += 1
-			end
+	for i, id in items do
+		local m = generators[(i - 1) % #generators + 1]
+		local sideDir = SIDES[math.floor((i - 1) / #generators) % #SIDES + 1]
+		local cf, size = m:GetBoundingBox()
+		local offset = cf:VectorToWorldSpace(sideDir * (size / 2 + Vector3.new(2.5, 0, 2.5)))
+		local side = cf.Position + Vector3.new(offset.X, 0, offset.Z)
+		local list = table.clone(exclude)
+		table.insert(list, m)
+		params.FilterDescendantsInstances = list
+		local hit = workspace:Raycast(side + Vector3.new(0, 4, 0), Vector3.new(0, -14, 0), params)
+		local floor = if hit then hit.Position else Vector3.new(side.X, cf.Position.Y - size.Y / 2, side.Z)
+		if Pickups.SpawnItem(id, floor) then
+			n += 1
 		end
 	end
-	print(string.format("[Loot] %d × %s junto a los generadores", n, id))
+	print(string.format("[Loot] %d suministros junto a %d generadores", n, #generators))
 end
 
 Runs.StateChanged:Connect(function(code: string, state: Types.RunState)

@@ -416,9 +416,15 @@ local LampBattery = table.freeze({
 local Loot = table.freeze({
 	CoinsPerKill = 12, -- monedas que suelta un zombi básico (GDD §3, valor inicial)
 	CoinRadius = 4.5, -- distancia de recogida automática
-	SupplyCount = 6,
+	SupplyCount = 2,
 	-- Decisión 29/11 (usuario): la vida solo se recupera con el botiquín (sin regeneración ni vendajes).
-	SupplyPool = { "Bateria", "MunicionP", "MunicionP", "MunicionP", "MunicionM", "MunicionM", "MunicionG", "Botiquin" },
+	SupplyPool = { "Bateria", "Botiquin" },
+	-- Decisión 2026-12-02: la munición del mapa ya no sale al azar; aparece junto a algunos generadores (uno por generador hasta
+	-- repartirlas todas). No se aplica en las etapas con GeneratorLoot (último piso: caja grande junto a cada uno).
+	GeneratorAmmo = table.freeze({
+		Count = 4,
+		Pool = { "MunicionP", "MunicionP", "MunicionM", "MunicionM", "MunicionG" },
+	}),
 	SafeSupplyPool = { "Botiquin", "Senuelo" }, -- una caja fuerte da monedas y uno de estos
 })
 
@@ -759,30 +765,19 @@ local Weapons = table.freeze({
 	}),
 })
 
--- Cabina del ascensor (CabinService + ControlStationClient; GDD §6). La batería alimenta la Estación de Control: radar, cámaras y
--- soporte remoto. Cada generador reparado la llena y enciende las cámaras de su sector. Valores de prueba.
+-- Cabina del ascensor (CabinService + ControlStationClient; GDD §6). La batería alimenta la Estación de Control, que tiene un solo
+-- botón (decisión 2026-12-02): marcar al equipo el generador sin reparar más cercano al ascensor (GeneratorReveal.client). Uno a la
+-- vez; el marcado dura RevealSeconds o hasta repararlo. Reparar un generador rellena la batería. Valores de prueba.
 local Cabin = table.freeze({
 	BatteryStart = 50, -- % al llegar a cada piso
 	BatteryOnGenerator = 100, -- reparar un generador recarga la cabina hasta este % (decisión 2026-11-28: se llena)
-	MinBattery = 1, -- por debajo, la estación está sin batería: nada funciona
-	RadarDrain = 0.25, -- %/s mientras alguien mira el radar
-	CameraDrain = 0.6, -- %/s mientras alguien mira una cámara
-	DoorCost = 10, -- abrir o cerrar una persiana a distancia
-	AlarmCost = 8, -- alarma en un punto del radar (distrae: ruido real)
-	AlarmNoiseRadius = 110,
-	AlarmSeconds = 6,
-	HintCost = 12, -- enviar código: resuelve un paso del hackeo de la terminal
-	RadarHz = 4,
-	-- Holograma del radar: maqueta 3D del piso (paredes y suelos del mapa) en un ViewportFrame. Filtros de piezas:
-	HoloWallHeight = 5, -- altura mínima para contar como pared
-	HoloWallLength = 4, -- largo mínimo de pared
-	HoloFloorArea = 36, -- área mínima de un suelo (studs²)
-	HoloMaxParts = 6000,
+	MinBattery = 1, -- por debajo, la estación está sin batería
+	RevealCost = 25, -- % de batería por marcar un generador
+	RevealSeconds = 30, -- duración del marcado (se quita antes si se repara)
+	RevealColor = Color3.fromRGB(255, 190, 60),
 	LeverHold = 1, -- segundos manteniendo E en la palanca de descenso
 	RepairHold = 2, -- instalar la bobina
 	UnjamHold = 3, -- destrabar las puertas (RepairStation o la puerta)
-	CameraHeight = 9, -- altura de las cámaras de sector sobre el suelo
-	CameraDistance = 14, -- distancia al generador
 })
 
 -- Rescate (RescueService; GDD §3 «Rescate de compañeros»). Quien queda fuera al bajar aparece encerrado en una celda del siguiente

@@ -17,7 +17,6 @@ local Runs = require(script.Parent:WaitForChild("Runs"))
 local Props = require(script.Parent:WaitForChild("Props"))
 local Noise = require(script.Parent:WaitForChild("Noise"))
 local Pickups = require(script.Parent:WaitForChild("Pickups"))
-local ObjectiveApi = require(script.Parent:WaitForChild("ObjectiveApi"))
 
 local O = Config.Objectives
 local G = O.Generator
@@ -93,7 +92,6 @@ type Door = {
 type Objective = Generator | Safe | Door
 
 local objectives: { [string]: Objective } = {}
-local partSpot: Vector3? = nil -- dónde apareció la bobina (radar)
 local activeRun: string? = nil -- código de la partida dueña del nivel cargado
 local rng = Random.new()
 
@@ -834,7 +832,6 @@ local function clearAll()
 	table.clear(objectives)
 	folder:ClearAllChildren()
 	grid:ClearAllChildren()
-	partSpot = nil
 	workspace:SetAttribute("PowerRestored", nil)
 end
 
@@ -1082,7 +1079,6 @@ local function spawnObjectives(run: Runs.Run)
 			att = spare[1]
 		end
 		if att then
-			partSpot = att.WorldPosition
 			Pickups.SpawnItem("Bobina", att.WorldPosition)
 			run.partNeeded = 1
 		else
@@ -1162,121 +1158,6 @@ Runs.AlertStarted:Connect(function(code: string)
 		noticeRun(Config.Power.AlertNotice)
 	end
 end)
-
--- ===== API para la Estación de Control (CabinService) =====
--- Conjunto de palancas que resuelve el panel (fuerza bruta, 2^Levers).
-local function solution(lights: { boolean }): { number }
-	local n = #lights
-	local best: { number }? = nil
-	for mask = 0, 2 ^ n - 1 do
-		local test = table.clone(lights)
-		local presses = {}
-		for i = 1, n do
-			if bit32.extract(mask, i - 1) == 1 then
-				toggle(test, i)
-				table.insert(presses, i)
-			end
-		end
-		if allOn(test) and (not best or #presses < #best) then
-			best = presses
-		end
-	end
-	return best or {}
-end
-
-ObjectiveApi.ListDoors = function()
-	local list = {}
-	for _, o in objectives do
-		if o.kind == "Door" and not (o :: Door).terminal then
-			table.insert(list, { id = o.id, label = o.label, position = o.model:GetPivot().Position, opened = (o :: Door).opened })
-		end
-	end
-	table.sort(list, function(a, b)
-		return a.id < b.id
-	end)
-	return list
-end
-
--- Abre (como si se resolviera) o cierra una persiana a distancia. Cerrarla vuelve a mezclar su panel.
-ObjectiveApi.SetDoorOpen = function(id: string, open: boolean): boolean
-	local o = objectives[id]
-	if not o or o.kind ~= "Door" or (o :: Door).terminal then
-		return false
-	end
-	local d = o :: Door
-	if open == d.opened then
-		return false
-	end
-	release(d, "Remote")
-	if open then
-		d.lights = table.create(D.Levers, true)
-		local by = Players:GetPlayers()[1]
-		completeDoor(d, by)
-	else
-		d.opened = false
-		d.lights = scramble()
-		d.presses = 0
-		for _, p in d.prompts do
-			p.Enabled = true
-		end
-		setDoorLight(d, RED)
-		refreshDoor(d)
-		playSound(d.model, "Shutter")
-		local alpha = Instance.new("NumberValue")
-		alpha.Value = 1
-		local conn = alpha.Changed:Connect(function(a: number)
-			Props.SetDoorOpen(d.model, d.height, a)
-		end)
-		local tween = TweenService:Create(alpha, TweenInfo.new(D.OpenSeconds, Enum.EasingStyle.Quad), { Value = 0 })
-		tween.Completed:Once(function()
-			Props.SetDoorOpen(d.model, d.height, 0)
-			conn:Disconnect()
-			alpha:Destroy()
-		end)
-		tween:Play()
-		Noise.Emit(d.model:GetPivot().Position, D.ShortNoiseRadius, "Door")
-	end
-	return true
-end
-
--- Enviar código: resuelve un paso del hackeo de la terminal (pulsa por el jugador una palanca correcta).
-ObjectiveApi.TerminalHint = function(): boolean
-	for _, o in objectives do
-		if o.kind == "Door" and (o :: Door).terminal and not (o :: Door).opened then
-			local d = o :: Door
-			local sol = solution(d.lights)
-			if #sol == 0 then
-				return false
-			end
-			toggle(d.lights, sol[1])
-			playAll(d.model, "Lever")
-			refreshDoor(d) -- el panel 3D se actualiza ya; el minijuego abierto, con la siguiente pulsación
-			if allOn(d.lights) then
-				completeDoor(d, d.operator or Players:GetPlayers()[1])
-				release(d, "Done")
-			end
-			return true
-		end
-	end
-	return false
-end
-
--- Marcadores para el radar.
-ObjectiveApi.Markers = function()
-	local list = {}
-	for _, o in objectives do
-		if o.kind == "Generator" then
-			table.insert(list, { kind = "Generator", position = o.model:GetPivot().Position, done = (o :: Generator).repaired })
-		elseif o.kind == "Door" and (o :: Door).terminal then
-			table.insert(list, { kind = "Terminal", position = o.model:GetPivot().Position, done = (o :: Door).opened })
-		end
-	end
-	if partSpot then
-		local run = activeRun and Runs.Get(activeRun)
-		table.insert(list, { kind = "Part", position = partSpot :: Vector3, done = run ~= nil and run.partDone > 0 })
-	end
-	return list
-end
 
 Runs.StateChanged:Connect(function(code: string, state)
 	local run = Runs.Get(code)

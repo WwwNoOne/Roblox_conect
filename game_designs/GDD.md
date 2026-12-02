@@ -6,7 +6,7 @@
 >
 > **Rediseño (2026-11-28):** el avance depende de la energía y la evacuación. Esta revisión define el diseño objetivo; el prototipo puede conservar sistemas anteriores hasta su migración.
 >
-> **Ajustes tras las pruebas (2026-11-28):** reloj a 0 = derrota; se baja con una palanca en la cabina (sin botón Avanzar); la Estación de Control va integrada en la cabina; la batería de la cabina empieza al 50 % y cada generador reparado la llena; el radar es un holograma 3D con filtro por plantas. El pantano (antiguo `Level_2`) se retiró y los niveles se renumeraron en orden (§3).
+> **Ajustes tras las pruebas (2026-11-28):** reloj a 0 = derrota; se baja con una palanca en la cabina (sin botón Avanzar); la Estación de Control va integrada en la cabina; la batería de la cabina empieza al 50 % y cada generador reparado la llena; el radar es un holograma 3D con filtro por plantas (retirado el 2026-12-02, ver §6). El pantano (antiguo `Level_2`) se retiró y los niveles se renumeraron en orden (§3).
 >
 > **Nueva dirección de enemigos (2026-11-28).** Se aprueba como objetivo de diseño un survival horror cooperativo de acción con combate y oleadas. El combate, las oleadas y su balance están pendientes de prototipo. Se retiraron del proyecto las cinco criaturas 2.5D del prototipo y su lógica. La versión actual permite recorrer los mapas sin esas criaturas. Los mapas, los generadores y los sistemas existentes siguen disponibles para esas pruebas.
 >
@@ -30,7 +30,7 @@ Survival horror de acción para **1 a 5 jugadores**, en solitario o cooperativo.
 1. **Lobby.** Un jugador crea una sala por código o invitación (1–5). El host inicia.
 2. **Traslado y preparación.** La puerta se cierra con crujidos, vibración y fundido a negro. El servidor lleva el Ascensor al `ElevatorDock` del piso. Con batería limitada, el equipo dispone de un intervalo breve para revisar objetivos, mutadores y cámaras.
 3. **Primera oleada.** La presión comienza en los primeros momentos del piso.
-4. **Combate y energía.** El equipo localiza los generadores por sus indicadores y chispas y los repara mientras contiene a las criaturas. Cada reparación ilumina un sector, recarga la cabina y habilita cámaras. Las siguientes oleadas dejan ventanas cortas para recargar, reparar, recoger recursos o reagruparse. Las monedas y los archivos confidenciales siguen siendo desvíos opcionales.
+4. **Combate y energía.** El equipo localiza los generadores por sus indicadores y chispas y los repara mientras contiene a las criaturas. Cada reparación ilumina un sector y recarga la cabina, que permite marcar el siguiente generador (§6). Las siguientes oleadas dejan ventanas cortas para recargar, reparar, recoger recursos o reagruparse. Las monedas y los archivos confidenciales siguen siendo desvíos opcionales.
 5. **Alerta y evacuación.** Al completar los objetivos obligatorios empieza la alerta roja. En ciertos pisos, un cortocircuito exige destrabar las puertas desde `RepairStation`. Con la puerta operativa y al menos un jugador vivo dentro, se acciona la **palanca de descenso**. Los objetivos obligatorios siguen siendo la condición de avance. Según el piso, incluyen instalar una pieza del Ascensor o hackear una terminal. **[POR DEFINIR]** Si un encuentro especial puede exigir eliminar una oleada completa.
 6. **Parada y descenso.** El equipo puede gastar el fondo común antes del siguiente piso. **[POR DEFINIR]** La oferta de armas, munición, consumibles y mejoras. Aumenta la dificultad con la profundidad. Los compañeros que quedaron vivos atrás pueden ser rescatados en el siguiente piso jugable. Si todos mueren, se pierde la partida.
 
@@ -202,14 +202,11 @@ El prototipo usará modelos propios para las armas. La primera es `Pistola_LowPo
 5. **Clímax de evacuación.** Al completar los objetivos obligatorios, las luces pasan a estado de alerta hasta que el Ascensor se cierra. **[POR DEFINIR]** Cómo cambia la presión enemiga durante esa fase.
 6. **Escalado por jugadores.** Los objetivos siguen ajustándose al tamaño del equipo. El escalado de las oleadas para 1 a 5 jugadores se ajustará en pruebas.
 
-## 6. Estación de Control (cooperativo y solitario)
-Estación **integrada en la cabina** del Ascensor (decisión 2026-11-28), para que un jugador asuma el rol de **Operador** mientras el resto explora, repara y combate. Su utilidad durante las oleadas queda por probar.
+## 6. Estación de Control
+Estación **integrada en la cabina** del Ascensor (decisión 2026-11-28). **Rediseño 2026-12-02:** se retiran el radar, las cámaras, las persianas a distancia, la alarma y el envío de códigos; queda un solo botón.
 
-* **Mapa radar táctico (holograma 3D):** maqueta del piso que se puede girar y acercar, con filtro por plantas para los mapas de varios pisos. Muestra puntos en movimiento sin distinguir claramente aliados de enemigos (tensión en la comunicación), los objetivos y el Ascensor.
-* **Cámaras de seguridad (CCTV):** vigilar intersecciones clave y detectar amenazas silenciosas. Cada generador habilita las cámaras de su sector.
-* **Batería de la cabina:** empieza al 50 % en cada piso y cada generador reparado la llena al 100 %. El radar y las cámaras gastan mientras se usan; las acciones remotas tienen un coste fijo. Sin batería no funciona ningún servicio de la estación.
-* **Soporte remoto (con enfriamiento/energía):** abrir o cerrar puertas de seguridad a distancia, activar alarmas o luces en salas lejanas para distraer, enviar códigos de desbloqueo para acelerar hackeos.
-* **Modo solitario:** antes de salir se pueden revisar cámaras y radar para trazar una ruta. La tableta comprable extiende el radar fuera del Ascensor. **[POR DEFINIR]** autonomía de la tableta.
+* **Marcar generador:** muestra a todo el equipo el generador sin reparar más cercano al Ascensor, con su silueta a través de las paredes y la distancia, durante 30 s o hasta repararlo. Solo uno a la vez.
+* **Batería de la cabina:** empieza al 50 % en cada piso y cada generador reparado la llena al 100 %. Cada marcado cuesta 25 %.
 
 ## 7. Hoja de ruta sugerida (MVP)
 

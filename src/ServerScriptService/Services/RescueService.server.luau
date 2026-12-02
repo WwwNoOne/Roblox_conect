@@ -107,7 +107,7 @@ local function rayParams(): RaycastParams
 			table.insert(ignore, p.Character)
 		end
 	end
-	for _, name in { "RunLoot", "RunObjectives", "RunCameras" } do
+	for _, name in { "RunLoot", "RunObjectives" } do
 		local f = workspace:FindFirstChild(name)
 		if f then
 			table.insert(ignore, f)
