@@ -21,7 +21,6 @@ type State = {
 	sprinting: boolean,
 	exhausted: boolean,
 	lastSprintAt: number,
-	lastRequest: number,
 }
 
 local states: { [Player]: State } = {}
@@ -29,7 +28,7 @@ local states: { [Player]: State } = {}
 local function stateOf(player: Player): State
 	local s = states[player]
 	if not s then
-		s = { stamina = P.StaminaMax, wants = false, sprinting = false, exhausted = false, lastSprintAt = 0, lastRequest = 0 }
+		s = { stamina = P.StaminaMax, wants = false, sprinting = false, exhausted = false, lastSprintAt = 0 }
 		states[player] = s
 	end
 	return s
@@ -46,13 +45,10 @@ setSprint.OnServerEvent:Connect(function(player: Player, held: unknown)
 	if type(held) ~= "boolean" then
 		return
 	end
-	local s = stateOf(player)
-	local now = os.clock()
-	if now - s.lastRequest < 0.05 then
-		return -- como mucho 20 cambios por segundo
-	end
-	s.lastRequest = now
-	s.wants = held
+	-- Siempre se aplica el último aviso. Antes se descartaban los que llegaban a menos de 50 ms del anterior, y si el descartado
+	-- era «ya no corro» el servidor seguía gastando estamina al caminar sin Shift (bug 2026-12-02). Guardar un booleano no cuesta
+	-- nada, así que no hace falta limitar la frecuencia.
+	stateOf(player).wants = held
 end)
 
 -- Agacharse publica Crouching para el movimiento y el volumen de los pasos.

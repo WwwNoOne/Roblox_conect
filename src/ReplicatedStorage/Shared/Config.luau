@@ -767,13 +767,12 @@ local Weapons = table.freeze({
 
 -- Cabina del ascensor (CabinService + ControlStationClient; GDD §6). La batería alimenta la Estación de Control, que tiene un solo
 -- botón (decisión 2026-12-02): marcar al equipo el generador sin reparar más cercano al ascensor (GeneratorReveal.client). Uno a la
--- vez; el marcado dura RevealSeconds o hasta repararlo. Reparar un generador rellena la batería. Valores de prueba.
+-- vez; el marcado dura hasta repararlo. Reparar un generador rellena la batería. Valores de prueba.
 local Cabin = table.freeze({
 	BatteryStart = 50, -- % al llegar a cada piso
 	BatteryOnGenerator = 100, -- reparar un generador recarga la cabina hasta este % (decisión 2026-11-28: se llena)
 	MinBattery = 1, -- por debajo, la estación está sin batería
 	RevealCost = 25, -- % de batería por marcar un generador
-	RevealSeconds = 30, -- duración del marcado (se quita antes si se repara)
 	RevealColor = Color3.fromRGB(255, 190, 60),
 	LeverHold = 1, -- segundos manteniendo E en la palanca de descenso
 	RepairHold = 2, -- instalar la bobina

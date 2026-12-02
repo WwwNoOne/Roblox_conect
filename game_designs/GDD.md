@@ -205,7 +205,7 @@ El prototipo usará modelos propios para las armas. La primera es `Pistola_LowPo
 ## 6. Estación de Control
 Estación **integrada en la cabina** del Ascensor (decisión 2026-11-28). **Rediseño 2026-12-02:** se retiran el radar, las cámaras, las persianas a distancia, la alarma y el envío de códigos; queda un solo botón.
 
-* **Marcar generador:** muestra a todo el equipo el generador sin reparar más cercano al Ascensor, con su silueta a través de las paredes y la distancia, durante 30 s o hasta repararlo. Solo uno a la vez.
+* **Marcar generador:** muestra a todo el equipo el generador sin reparar más cercano al Ascensor, con su silueta a través de las paredes y la distancia, hasta repararlo. Solo uno a la vez.
 * **Batería de la cabina:** empieza al 50 % en cada piso y cada generador reparado la llena al 100 %. Cada marcado cuesta 25 %.
 
 ## 7. Hoja de ruta sugerida (MVP)

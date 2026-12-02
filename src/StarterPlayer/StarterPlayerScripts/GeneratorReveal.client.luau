@@ -1,8 +1,8 @@
 --!strict
 -- Generador marcado desde la Estación de Control (CabinService «Reveal», decisión 2026-12-02). El servidor pone el atributo
--- RevealedUntil (hora del servidor) en el Vector3Value del generador en ReplicatedStorage.PowerGrid; mientras no haya pasado y el
--- generador siga sin reparar (Powered), aquí se dibuja para todo el equipo:
---   * un rombo con «GENERADOR G-03  42 m · 25 s» sobre él, o pegado al borde de la pantalla apuntando hacia él si no se ve;
+-- Revealed en el Vector3Value del generador en ReplicatedStorage.PowerGrid; mientras siga sin reparar (Powered), aquí se dibuja
+-- para todo el equipo:
+--   * un rombo con «GENERADOR G-03  42 m» sobre él, o pegado al borde de la pantalla apuntando hacia él si no se ve;
 --   * su silueta a través de las paredes (Highlight) cuando el modelo ha llegado al cliente (StreamingEnabled).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -11,6 +11,7 @@ local RunService = game:GetService("RunService")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local COLOR = Config.Cabin.RevealColor
 local MARGIN = 40
+local BOTTOM = 150 -- margen inferior al pegarlo al borde: no se mete bajo las ranuras ni la munición del HUD
 local DARK = Color3.fromRGB(40, 25, 5)
 
 local player = Players.LocalPlayer
@@ -64,19 +65,14 @@ highlight.OutlineTransparency = 0
 highlight.Enabled = false
 highlight.Parent = gui
 
-local function revealed(): (Vector3Value?, number)
+local function revealed(): Vector3Value?
 	local grid = ReplicatedStorage:FindFirstChild("PowerGrid")
-	if not grid then
-		return nil, 0
-	end
-	local now = workspace:GetServerTimeNow()
-	for _, v in grid:GetChildren() do
-		local t = v:GetAttribute("RevealedUntil")
-		if v:IsA("Vector3Value") and type(t) == "number" and t > now and v:GetAttribute("Powered") ~= true then
-			return v, t - now
+	for _, v in if grid then grid:GetChildren() else {} do
+		if v:IsA("Vector3Value") and v:GetAttribute("Revealed") == true and v:GetAttribute("Powered") ~= true then
+			return v
 		end
 	end
-	return nil, 0
+	return nil
 end
 
 local function hide()
@@ -87,7 +83,7 @@ end
 
 RunService.RenderStepped:Connect(function()
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
-	local v, left = revealed()
+	local v = revealed()
 	if not (v and root and player:GetAttribute("InRun") == true) then
 		hide()
 		return
@@ -99,7 +95,7 @@ RunService.RenderStepped:Connect(function()
 
 	local target = v.Value
 	local n = tonumber(string.match(v.Name, "%d+"))
-	local label = string.format("GENERADOR %s  %d m · %d s", if n then string.format("G-%02d", n) else "", (target - root.Position).Magnitude, math.ceil(left))
+	local label = string.format("GENERADOR %s  %d m", if n then string.format("G-%02d", n) else "", (target - root.Position).Magnitude)
 	local view = camera.ViewportSize
 	local screen, onScreen = camera:WorldToViewportPoint(target + Vector3.new(0, 6, 0))
 	local pos = Vector2.new(screen.X, screen.Y)
@@ -107,13 +103,16 @@ RunService.RenderStepped:Connect(function()
 		pos = Vector2.new(view.X - pos.X, view.Y - pos.Y)
 		onScreen = false
 	end
-	if not (onScreen and pos.X > MARGIN and pos.X < view.X - MARGIN and pos.Y > MARGIN and pos.Y < view.Y - MARGIN) then
-		local center = view / 2
+	if not (onScreen and pos.X > MARGIN and pos.X < view.X - MARGIN and pos.Y > MARGIN and pos.Y < view.Y - BOTTOM) then
+		-- Fuera de pantalla: lo pega al borde del rectángulo seguro en la dirección del generador.
+		local minP, maxP = Vector2.new(MARGIN, MARGIN), Vector2.new(view.X - MARGIN, view.Y - BOTTOM)
+		local center = (minP + maxP) / 2
+		local half = (maxP - minP) / 2
 		local dir = pos - center
 		if dir.Magnitude < 1 then
 			dir = Vector2.new(0, 1)
 		end
-		local scale = math.min((center.X - MARGIN) / math.max(math.abs(dir.X), 1e-3), (center.Y - MARGIN) / math.max(math.abs(dir.Y), 1e-3))
+		local scale = math.min(half.X / math.max(math.abs(dir.X), 1e-3), half.Y / math.max(math.abs(dir.Y), 1e-3))
 		pos = center + dir * scale
 		local arrow = if math.abs(dir.X) > math.abs(dir.Y) then (if dir.X < 0 then "< " else " >") elseif dir.Y < 0 then "^ " else "v "
 		label = if arrow == " >" then label .. arrow else arrow .. label

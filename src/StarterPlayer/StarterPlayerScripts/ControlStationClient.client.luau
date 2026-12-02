@@ -79,11 +79,10 @@ function refresh()
 	batteryFill.Size = UDim2.fromScale(math.clamp(b / 100, 0, 1), 1)
 	batteryFill.BackgroundColor3 = if low then S.RED else S.AMBER
 	local lines = {
-		string.format("Marca el generador sin reparar más cercano durante %d s o hasta repararlo. Cuesta %d%%.", C.RevealSeconds, cost),
+		string.format("Marca el generador sin reparar más cercano hasta que lo reparéis. Cuesta %d%%.", cost),
 	}
 	if r.active then
-		local left = math.max(0, math.ceil((r.activeUntil or 0) - workspace:GetServerTimeNow()))
-		table.insert(lines, string.format("Marcado: %s (%d s)", r.active, left))
+		table.insert(lines, string.format("Marcado: %s (repáralo para marcar el siguiente)", r.active))
 	else
 		table.insert(lines, string.format("Generadores sin reparar: %d", r.pending or 0))
 	end

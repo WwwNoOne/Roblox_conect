@@ -245,9 +245,9 @@ local function refreshPrompts()
 end
 
 -- ===== Revelar generador =====
--- La Estación de Control tiene un solo botón: marca a todo el equipo el generador sin reparar más cercano al ascensor durante
--- RevealSeconds o hasta que se repare. Solo uno a la vez. Gasta RevealCost de batería; reparar un generador la rellena.
--- El marcador viaja como atributo RevealedUntil (hora del servidor) en el Vector3Value del generador de ReplicatedStorage.PowerGrid,
+-- La Estación de Control tiene un solo botón: marca a todo el equipo el generador sin reparar más cercano al ascensor hasta que se
+-- repare (decisión 2026-12-02: sin límite de tiempo). Solo uno a la vez. Gasta RevealCost de batería; reparar la rellena.
+-- El marcador viaja como atributo Revealed en el Vector3Value del generador de ReplicatedStorage.PowerGrid,
 -- porque con StreamingEnabled el cliente no tiene los generadores lejanos. Lo dibuja GeneratorReveal.client.
 local function gridValues(): { Vector3Value }
 	local grid = ReplicatedStorage:FindFirstChild("PowerGrid")
@@ -261,10 +261,8 @@ local function gridValues(): { Vector3Value }
 end
 
 local function activeReveal(): Vector3Value?
-	local now = workspace:GetServerTimeNow()
 	for _, v in gridValues() do
-		local t = v:GetAttribute("RevealedUntil")
-		if type(t) == "number" and t > now then
+		if v:GetAttribute("Revealed") == true then
 			return v
 		end
 	end
@@ -299,7 +297,7 @@ local function revealNext(run: Runs.Run): (boolean, string?)
 		return false, "NO_BATTERY"
 	end
 	run.cabinBattery = math.max(0, run.cabinBattery - C.RevealCost)
-	best:SetAttribute("RevealedUntil", workspace:GetServerTimeNow() + C.RevealSeconds)
+	best:SetAttribute("Revealed", true)
 	noticeRun(run, string.format("Generador %s marcado en el mapa", generatorLabel(best)))
 	return true, nil
 end
@@ -329,7 +327,6 @@ controlAction.OnServerInvoke = function(player: Player, action: unknown)
 			cost = C.RevealCost,
 			pending = #gridValues(),
 			active = if active then generatorLabel(active) else nil,
-			activeUntil = if active then active:GetAttribute("RevealedUntil") else nil,
 		}
 	elseif action == "Reveal" then
 		local ok, err = revealNext(run)
