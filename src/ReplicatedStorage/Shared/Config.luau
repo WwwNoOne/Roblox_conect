@@ -452,6 +452,20 @@ local Bosses = table.freeze({
 	}),
 })
 
+-- Objetivos del piso en grande al llegar (ObjectiveBriefing.client; decisión 2026-12-02).
+local Briefing = table.freeze({
+	Delay = 10, -- segundos tras llegar al nivel
+	Seconds = 7, -- en pantalla antes de desvanecerse
+})
+
+-- Daño que reciben los jugadores de enemigos y jefes (WaveService/BossService.hurt). Decisión 2026-12-02 (usuario): cada golpe hace
+-- menos del 2 % de la vida. Scale reduce todos los valores de daño de Waves/Bosses manteniendo sus diferencias (el golpe más fuerte,
+-- 45, queda en 1,8) y MaxFraction es el tope por golpe, por si algún valor se sube más adelante.
+local PlayerDamage = table.freeze({
+	Scale = 0.04,
+	MaxFraction = 0.019, -- de la vida máxima
+})
+
 -- Estadísticas base del enemigo de referencia (el zombi). Cada tipo de Waves.Enemies parte de aquí y cambia lo suyo.
 local ZombieBase = {
 	Template = "Pinza_Ferro", -- respaldo si un mapa no tiene grupo (el zombi prototipo se retiró el 29/11)
@@ -1036,11 +1050,23 @@ local Audio = table.freeze({
 })
 
 -- Armería de la Parada (Codex, Shared.Arsenal): 30 armas de fuego más en Config.Weapons y en el inventario (se compran en la tienda).
+-- Decisión 2026-12-02 (usuario): la munición se acababa muy rápido; la reserva inicial y la máxima de todas las armas se multiplican
+-- por AMMO_RESERVE_SCALE (+150 %). Los cargadores no cambian. Las cajas de munición llenan una fracción de ReserveMax, así que
+-- también dan más.
+local AMMO_RESERVE_SCALE = 2.5
 do
 	local Arsenal = require(script.Parent:WaitForChild("Arsenal")) :: any
 	local w = table.clone(Weapons) :: any
 	for id, def in Arsenal.Weapons do
 		w[id] = def
+	end
+	for id, def in w do
+		if type(def.ReserveMax) == "number" then
+			local d = table.clone(def)
+			d.ReserveStart = math.floor((d.ReserveStart or 0) * AMMO_RESERVE_SCALE + 0.5)
+			d.ReserveMax = math.floor(d.ReserveMax * AMMO_RESERVE_SCALE + 0.5)
+			w[id] = table.freeze(d)
+		end
 	end
 	Weapons = table.freeze(w)
 	local inv = table.clone(Inventory) :: any
@@ -1060,6 +1086,8 @@ return table.freeze({
 	Waves = Waves,
 	Bosses = Bosses,
 	Weapons = Weapons,
+	PlayerDamage = PlayerDamage,
+	Briefing = Briefing,
 	FirstPerson = FirstPerson,
 	Avatar = Avatar,
 	Movement = Movement,

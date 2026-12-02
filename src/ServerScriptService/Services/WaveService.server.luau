@@ -209,6 +209,8 @@ local function hurt(t: Target, damage: number, cause: string, push: Vector3?)
 	end
 	t.player:SetAttribute("DeathCause", cause)
 	if damage > 0 then
+		-- Config.PlayerDamage: escala y tope por golpe (menos del 2 % de la vida).
+		damage = math.min(damage * Config.PlayerDamage.Scale, t.humanoid.MaxHealth * Config.PlayerDamage.MaxFraction)
 		t.humanoid:TakeDamage(damage)
 	end
 	playerHit:FireClient(t.player, damage, push)
