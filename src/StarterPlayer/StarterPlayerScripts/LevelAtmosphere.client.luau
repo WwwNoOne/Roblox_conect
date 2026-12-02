@@ -1,6 +1,7 @@
 --!strict
--- Ambiente por nivel (Config.LevelAtmosphere): cuando Runs carga un mapa en Workspace.Maps se pasa a su perfil (noche, niebla con
+-- Ambiente por nivel (Config.LevelAtmosphere): cuando Runs carga un mapa en Workspace.Maps se pasa a su perfil (luz, niebla con
 -- Atmosphere, corrección de color y bloom) con una transición; al volver al lobby se restaura lo que había al arrancar.
+-- Config.LevelAtmosphere.Daylight (siempre de día, 2026-12-02) se aplica encima de cada perfil y del lobby.
 -- Solo cliente: no toca el servidor ni otros jugadores. La ColorCorrection propia se llama LevelGrade (SurvivalHud usa la suya).
 local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -35,6 +36,19 @@ if not grade then
 end
 local levelGrade = grade :: ColorCorrectionEffect
 
+-- Perfil con el día encima (Daylight gana a lo del perfil).
+local function withDay(profile: any): any
+	local day = A.Daylight
+	if not day then
+		return profile
+	end
+	local out = table.clone(profile)
+	for k, v in day do
+		out[k] = v
+	end
+	return out
+end
+
 -- Estado del lobby (lo que trae el lugar), para volver a él.
 local lobby = {
 	lighting = {
@@ -57,6 +71,21 @@ local lobby = {
 	bloom = { Intensity = bloom.Intensity, Size = bloom.Size, Threshold = bloom.Threshold },
 	grade = { TintColor = Color3.new(1, 1, 1), Contrast = 0, Saturation = 0 },
 }
+-- Con Daylight el lobby también es de día.
+if A.Daylight then
+	local d = A.Daylight
+	lobby.lighting = {
+		ClockTime = d.ClockTime,
+		Brightness = d.Brightness,
+		Ambient = rgb(d.Ambient),
+		OutdoorAmbient = rgb(d.OutdoorAmbient),
+		EnvironmentDiffuseScale = d.EnvironmentDiffuseScale,
+		EnvironmentSpecularScale = d.EnvironmentSpecularScale,
+		ExposureCompensation = d.ExposureCompensation,
+	}
+	lobby.atmosphere = { Density = d.Density, Offset = d.Offset, Haze = d.Haze, Glare = d.Glare, Color = rgb(d.Color), Decay = rgb(d.Decay) }
+	lobby.bloom = { Intensity = d.BloomIntensity, Size = d.BloomSize, Threshold = d.BloomThreshold }
+end
 
 local tweens: { Tween } = {}
 local function tweenTo(inst: Instance, props: { [string]: any }, seconds: number)
@@ -103,7 +132,7 @@ local function apply(profile: any?)
 	tweenTo(levelGrade, { TintColor = rgb(profile.Tint), Contrast = profile.Contrast, Saturation = profile.Saturation }, s)
 end
 
-local current: string? = nil
+local current: string? = "\0" -- distinto de cualquier mapa y de nil: el primer refresco siempre aplica (lobby de día)
 local function refresh(maps: Instance)
 	local found: string? = nil
 	for _, m in maps:GetChildren() do
@@ -114,7 +143,7 @@ local function refresh(maps: Instance)
 	end
 	if found ~= current then
 		current = found
-		apply(if found then A.Profiles[found] else nil)
+		apply(if found then withDay(A.Profiles[found]) else nil)
 	end
 end
 
@@ -127,4 +156,6 @@ if maps then
 		refresh(maps)
 	end)
 	refresh(maps)
+else
+	apply(nil)
 end

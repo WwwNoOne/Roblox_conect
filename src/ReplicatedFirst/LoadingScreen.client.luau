@@ -99,9 +99,6 @@ local function waitReady()
 	end
 	collect(SoundService)
 	collect(ReplicatedStorage)
-	local hotspot = Instance.new("ImageLabel")
-	hotspot.Image = Config.LampHotspotImage
-	table.insert(assets, hotspot)
 	ContentProvider:PreloadAsync(assets, function(id: string, status: Enum.AssetFetchStatus)
 		if status ~= Enum.AssetFetchStatus.Success then
 			warn(string.format("[Carga] No se pudo cargar %s (%s)", id, status.Name)) -- así se ve en Output qué audio/malla falla

@@ -1,7 +1,7 @@
 --!strict
 -- Brazo derecho levantado mientras el personaje lleva un objeto en la mano (modelo HeldItem que pone InventoryService), para que
--- la linterna y las utilidades se vean en primera persona. Se aplica en cada cliente a todos los personajes (no se replica):
--- el propio sigue la inclinación de la cámara; los demás, la de LampDir. Config.Inventory.HeldPose.
+-- las utilidades se vean en primera persona. Se aplica en cada cliente a todos los personajes (no se replica): el propio sigue la
+-- inclinación de la cámara; los demás, horizontal. Config.Inventory.HeldPose.
 -- Se escribe Transform del hombro (Motor6D o AnimationConstraint) después del animador, en PreSimulation y PreRender. Con
 -- AnimationConstraint, girar su Attachment0 no sirve: el animador lo compensa.
 local Players = game:GetService("Players")
@@ -32,10 +32,6 @@ local function pitchOf(player: Player): number
 	if player == localPlayer then
 		local camera = workspace.CurrentCamera
 		return if camera then math.asin(math.clamp(camera.CFrame.LookVector.Y, -1, 1)) else 0
-	end
-	local dir = player:GetAttribute("LampDir")
-	if player:GetAttribute("LampOn") == true and typeof(dir) == "Vector3" then
-		return math.asin(math.clamp(dir.Unit.Y, -1, 1))
 	end
 	return 0
 end

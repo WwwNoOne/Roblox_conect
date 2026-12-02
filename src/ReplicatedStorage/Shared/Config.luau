@@ -1,18 +1,8 @@
 --!strict
 -- Constantes compartidas (ver game_designs/GDD.md).
 -- Mejoras de la tienda (precios por nivel). Valores de prueba aprobados, no están en el GDD.
-local Upgrades = table.freeze({
-	Lamp = table.freeze({
-		Name = "Luz potente",
-		Order = 1,
-		Prices = { 150 },
-		-- Por nivel. No sube el alcance: SpotLight.Range tiene tope real de 120, así que sería invisible.
-		BrightnessBonus = 1.5, -- sumado a LampBrightness
-		AngleBonus = 5, -- grados sumados al cono
-		HotspotScaleBonus = 0.2, -- fracción extra del radio del círculo
-		HotspotBrightnessBonus = 0.5, -- sumado a LampHotspotBrightness
-	}),
-})
+-- Mejoras de la tienda (precios por nivel; Economy.applyUpgrade). Sin mejoras desde 2026-12-02: la única era la linterna, retirada.
+local Upgrades = table.freeze({})
 
 -- Partida (T03). TODOS son valores de prueba a calibrar en T08.
 -- Etapas en orden: Fábrica -> Hospital -> Escuela -> Mansión -> Centro comercial (final), con una Parada entre cada
@@ -74,9 +64,31 @@ local MapNavigation = table.freeze({
 })
 
 -- Ambiente de cada nivel (LevelAtmosphere, cliente): se aplica mientras el mapa está cargado en Workspace.Maps y se restaura el del
--- lobby al salir. Siempre de noche y con niebla (Atmosphere). Los colores van en RGB 0-255.
+-- lobby al salir. Desde 2026-12-02 siempre de día (Daylight, abajo). Los colores van en RGB 0-255.
 local LevelAtmosphere = table.freeze({
 	FadeSeconds = 2.5,
+	-- Decisión 2026-12-02 (usuario): siempre de día y bien iluminado, sin linterna. Estos valores se aplican encima de cada perfil
+	-- y también en el lobby; de cada perfil solo queda su tono (Tint). Quitar Daylight devuelve la noche de los perfiles.
+	Daylight = table.freeze({
+		ClockTime = 13,
+		Brightness = 3,
+		Ambient = { 150, 148, 142 },
+		OutdoorAmbient = { 170, 170, 168 },
+		EnvironmentDiffuseScale = 1,
+		EnvironmentSpecularScale = 1,
+		ExposureCompensation = 0.2,
+		Density = 0.2,
+		Offset = 0,
+		Haze = 0.3,
+		Glare = 0,
+		Color = { 199, 199, 199 },
+		Decay = { 140, 150, 165 },
+		Contrast = 0.05,
+		Saturation = 0,
+		BloomIntensity = 0.3,
+		BloomSize = 24,
+		BloomThreshold = 2,
+	}),
 	Profiles = table.freeze({
 		Level_1 = table.freeze({ -- fábrica subterránea: penumbra cálida, niebla de polvo
 			ClockTime = 0,
@@ -319,7 +331,7 @@ local Power = table.freeze({
 -- fijas por categoría: 1 arma principal, 2 secundaria (pistola o cuerpo a cuerpo), 3 salud, 4-5 utilidades. Las teclas 1..5
 -- SELECCIONAN la ranura (el objeto pasa a la mano: GameAssets/Items/<Model> o una pieza de color). Clic izquierdo (o tocar la ranura
 -- ya elegida en móvil) USA el objeto; G lo suelta. Recoger un objeto con su categoría llena lo cambia por el que se lleva (cae al
--- suelo). La linterna NO ocupa ranura: es la tecla F (LampService).
+-- suelo). La linterna se retiró el 2026-12-02 (los niveles son de día).
 local Inventory = table.freeze({
 	Slots = table.freeze({
 		table.freeze({ Category = "Primary", Label = "PRINCIPAL" }),
@@ -390,7 +402,6 @@ local Inventory = table.freeze({
 			Name = "Vendaje", Code = "VND", Category = "Health", Color = Color3.fromRGB(235, 225, 200), -- retirado (29/11): sin precio ni botín
 			HealFraction = 0.25, UseSeconds = 1.2, NoiseRadius = 10, -- curación menor y rápida (valores de prueba)
 		}),
-		Bateria = table.freeze({ Name = "Batería de repuesto", Code = "BAT", Category = "Utility", Price = 40, Color = Color3.fromRGB(230, 200, 60) }),
 		Adrenalina = table.freeze({
 			Name = "Adrenalina", Code = "ADR", Category = "Utility", Price = 70, Color = Color3.fromRGB(240, 140, 40),
 			FreeSprintSeconds = 8, -- estamina al 100 % y 8 s sin consumo
@@ -404,12 +415,6 @@ local Inventory = table.freeze({
 	HeldPose = table.freeze({ Raise = 80, PitchFollow = 0.6, Inward = 12 }), -- grados del brazo derecho con un objeto en la mano
 })
 
--- Batería de la linterna (LampService): se gasta con la luz encendida; a 0 se apaga sola. La Batería de repuesto la llena.
-local LampBattery = table.freeze({
-	Seconds = 240, -- segundos de luz con la batería llena
-	LowFraction = 0.2, -- por debajo, la ranura avisa en rojo
-})
-
 -- Monedas y suministros (LootService). Decisión 2026-11-28: el mapa ya no reparte monedas; las sueltan los enemigos al morir
 -- (CoinsPerKill, oleadas T13) y se recogen al pasar cerca. Los suministros del mapa aparecen en los TreasureSpawn libres y se
 -- recogen con E (ocupan su ranura).
@@ -418,7 +423,7 @@ local Loot = table.freeze({
 	CoinRadius = 4.5, -- distancia de recogida automática
 	SupplyCount = 2,
 	-- Decisión 29/11 (usuario): la vida solo se recupera con el botiquín (sin regeneración ni vendajes).
-	SupplyPool = { "Bateria", "Botiquin" },
+	SupplyPool = { "Botiquin", "Adrenalina" }, -- la batería de repuesto se retiró con la linterna (2026-12-02)
 	-- Decisión 2026-12-02: la munición del mapa ya no sale al azar; aparece junto a algunos generadores (uno por generador hasta
 	-- repartirlas todas). No se aplica en las etapas con GeneratorLoot (último piso: caja grande junto a cada uno).
 	GeneratorAmmo = table.freeze({
@@ -814,7 +819,7 @@ local Economy = table.freeze({
 	DefaultGlyph = "gauge",
 	StationUseDistance = 14, -- studs máx. a la estación (validación de remotos)
 	-- Mejoras del equipo (toda la tripulación). Los consumibles se venden según Inventory.Items[*].Price.
-	Shop = table.freeze({ Lamp = Upgrades.Lamp }),
+	Shop = Upgrades,
 })
 
 -- Sprint (SprintClient + StaminaService + MovementClient): mantener Shift (botón "Correr" en táctil) para correr gastando estamina.
@@ -1108,41 +1113,10 @@ return table.freeze({
 	MaxPlayers = 4,
 	RoomCodeLength = 4,
 
-	LampRange = 110, -- alcance del cono; SpotLight.Range tiene tope real de 120
-	LampAngle = 32, -- grados del cono; más cerrado que el círculo para que su borde duro quede tapado por el hotspot
-	LampBrightness = 4,
-	-- Hotspot: círculo de luz proyectado en la superficie iluminada (solo el jugador local, D3 simplificada).
-	LampHotspotImage = "rbxassetid://114691884914775", -- gradiente radial; "" = respaldo de discos Neon
-	LampHotspotHalfAngle = 17, -- grados; radio = distancia * tan(ángulo)
-	LampHotspotMinRadius = 1.5,
-	LampHotspotMaxRadius = 28,
-	LampHotspotFlatTolerance = 0.6, -- studs de desvío tolerado en el borde del círculo antes de reducir su radio
-	LampHotspotFlatToleranceScale = 0.18, -- la tolerancia crece con el radio (radio * esto)
-	LampHotspotFitMinScale = 0.55, -- el ajuste nunca baja del 55 % del radio ideal
-	LampHotspotFitSteps = 5, -- reducciones máximas (x0.8 cada una)
-	LampHotspotOffset = 0.08, -- studs a lo largo de la normal del impacto
-	LampHotspotBrightness = 2,
-	LampHotspotColor = Color3.fromRGB(235, 245, 255),
-	LampHotspotSmoothing = 18, -- mayor = sigue más rápido
-	-- Solo calidad media/alta (QualityTier.Tier >= 2): rebote de luz en el impacto y haz volumétrico con motas.
-	LampBounceRangeScale = 1.4, -- alcance del rebote = radio del círculo * esto
-	LampBounceBrightness = 0.8,
-	-- El haz (Beam) se veía como un rectángulo/trapecio plano al mirar a lo largo del cono: desactivado. Las motas se quedan.
-	LampShaftEnabled = false,
-	LampShaftTransparency = 0.9,
-	LampShaftStartWidth = 0.4,
-	LampMoteRate = 18, -- motas/s en el cono (0 = sin motas)
-	LampHotspotSnapDistance = 25, -- salto mayor que esto = teletransporte, sin suavizar
-	LampFillAngle = 120, -- luz de relleno corta y suave para iluminar el suelo cercano (ponla en 0 brillo para quitarla)
-	LampFillRange = 14,
-	LampFillBrightness = 1.6,
 	-- Calidad baja (QualityTier.IsLow): se apagan las luces locales a más de esta distancia de la cámara.
 	LightCullDistance = 170, -- calidad media/alta: luces locales más lejos que esto se apagan (el Nivel 2 tiene ~160 luces)
 	LowQualityLightCullDistance = 100,
 	LowQualityLightCullInterval = 0.5,
-	LampOriginOffset = 0.4, -- studs por delante de la cabeza donde nace la luz (antes 1.2)
-	LampToggleCooldown = 0.25,
-	-- Aura tenue alrededor del jugador (solo la ve su cliente), para no quedar en negro total. Brillo 0 = desactivada.
 
 	-- Nivel de calidad de efectos visuales (QualityTier, solo cliente). Niveles de Roblox 1-10 -> Tier 1 baja, 2 media, 3 alta.
 	Quality = table.freeze({
@@ -1173,7 +1147,6 @@ return table.freeze({
 	Objectives = Objectives,
 	Power = Power,
 	Inventory = Inventory,
-	LampBattery = LampBattery,
 	Loot = Loot,
 	Cabin = Cabin,
 	Rescue = Rescue,

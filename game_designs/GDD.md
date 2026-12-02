@@ -6,6 +6,8 @@
 >
 > **Rediseño (2026-11-28):** el avance depende de la energía y la evacuación. Esta revisión define el diseño objetivo; el prototipo puede conservar sistemas anteriores hasta su migración.
 >
+> **Ajustes del 2026-12-02:** sin linterna (ni batería de repuesto ni mejora de luz); todos los niveles y el lobby son de día y bien iluminados (`Config.LevelAtmosphere.Daylight`). La Estación de Control solo marca generadores (§6).
+
 > **Ajustes tras las pruebas (2026-11-28):** reloj a 0 = derrota; se baja con una palanca en la cabina (sin botón Avanzar); la Estación de Control va integrada en la cabina; la batería de la cabina empieza al 50 % y cada generador reparado la llena; el radar es un holograma 3D con filtro por plantas (retirado el 2026-12-02, ver §6). El pantano (antiguo `Level_2`) se retiró y los niveles se renumeraron en orden (§3).
 >
 > **Nueva dirección de enemigos (2026-11-28).** Se aprueba como objetivo de diseño un survival horror cooperativo de acción con combate y oleadas. El combate, las oleadas y su balance están pendientes de prototipo. Se retiraron del proyecto las cinco criaturas 2.5D del prototipo y su lógica. La versión actual permite recorrer los mapas sin esas criaturas. Los mapas, los generadores y los sistemas existentes siguen disponibles para esas pruebas.

@@ -24,8 +24,6 @@ Remotes.List = table.freeze({
 	PuzzleOpen = "Event", -- servidor -> cliente: (kind: "Generator" | "Safe", id: string, data) abre el minijuego
 	PuzzleClose = "Event", -- servidor -> cliente: (id: string, reason: string) lo cierra (lejos, muerto, fin del nivel...)
 	PuzzleAction = "Function", -- (id: string, action: string, arg: any) -> resultado; el servidor valida todo
-	-- Equipo (reutilizado del prototipo)
-	ToggleLamp = "Event",
 	-- Inventario rápido: (action: "Select" | "Use" | "Drop", arg: number | Vector3?) -> { ok, err? }
 	InventoryAction = "Function",
 	-- Estación de Control de la cabina (CabinService / ControlStationClient)
@@ -33,7 +31,6 @@ Remotes.List = table.freeze({
 	ControlAction = "Function", -- (action: string, arg: any) -> resultado; ver CabinService
 	-- Rescate (RescueService / RescueClient)
 	RescueAction = "Function", -- (action: "Open" | "Press" | "Signal", arg: any) -> resultado
-	AimLamp = "Event",
 	-- Armas (WeaponService / WeaponClient)
 	WeaponFire = "Event", -- cliente -> servidor: (origin: Vector3, dir: Vector3, aiming: boolean?) disparo o golpe del arma en la mano
 	WeaponReload = "Event", -- cliente -> servidor: () recargar

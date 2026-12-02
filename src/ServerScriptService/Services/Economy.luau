@@ -55,14 +55,12 @@ function Economy.ShopState(player: Player): Types.ShopState?
 	return { money = run.money, items = items }
 end
 
--- Aplica una mejora a toda la tripulación.
+-- Aplica una mejora a toda la tripulación: publica Up_<id> = nivel en cada miembro. Hoy no hay mejoras (Config.Upgrades vacío).
 local function applyUpgrade(run: Runs.Run, id: string, level: number)
 	for _, userId in run.members do
 		local p = Players:GetPlayerByUserId(userId)
 		if p then
-			if id == "Lamp" then
-				p:SetAttribute("Up_Lamp", level) -- LampClient
-			end
+			p:SetAttribute("Up_" .. id, level)
 		end
 	end
 end

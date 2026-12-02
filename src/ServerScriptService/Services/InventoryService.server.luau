@@ -9,7 +9,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Inventory = require(script.Parent:WaitForChild("Inventory"))
-local Lamp = require(script.Parent:WaitForChild("Lamp"))
 local Pickups = require(script.Parent:WaitForChild("Pickups"))
 local Weapons = require(script.Parent:WaitForChild("Weapons"))
 local Noise = require(script.Parent:WaitForChild("Noise"))
@@ -159,13 +158,6 @@ local function useHeld(player: Player, slot: number, id: string, arg: unknown): 
 				notice(player, d.Name .. " aplicado")
 			end
 		end)
-	elseif id == "Bateria" then
-		if Lamp.Battery(player) >= 0.99 then
-			return { ok = false, err = "BATTERY_FULL" }
-		end
-		Lamp.SetBattery(player, 1)
-		Inventory.RemoveAt(player, slot)
-		notice(player, "Linterna recargada")
 	elseif id == "Adrenalina" then
 		player:SetAttribute("StaminaRefill", true)
 		player:SetAttribute("FreeSprintUntil", os.clock() + d.FreeSprintSeconds)
@@ -244,7 +236,6 @@ end
 local function reset(player: Player)
 	Inventory.Reset(player)
 	Weapons.Reset(player)
-	Lamp.SetBattery(player, 1)
 end
 
 local function watch(player: Player)

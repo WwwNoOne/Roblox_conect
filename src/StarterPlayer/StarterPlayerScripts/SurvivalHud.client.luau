@@ -7,7 +7,6 @@
 --   * Ranuras (abajo al centro): 5 fijas por categoría (principal, secundaria, salud, 2 utilidades) con su tecla, su categoría
 --     y el código del objeto (iconos pendientes, docs/assets_recibidos.md).
 --   * Energía (arriba a la derecha): generadores, bobina/terminal, batería de la cabina y fondo común.
---   * Linterna: indicador y batería en la cabecera de la vida (atributos LampOn, LampBattery; tecla F).
 -- En táctil la vida y la estamina suben arriba a la izquierda para no chocar con el joystick.
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
@@ -97,7 +96,6 @@ local vitals = panel({ Name = "Vida", AnchorPoint = Vector2.new(0, 1), Position 
 scaleOf(vitals)
 text({ Text = "VIDA", TextSize = 13, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Position = UDim2.fromOffset(12, 8), Size = UDim2.fromOffset(100, 16) }, vitals)
 local healthValue = text({ Text = "100", TextSize = 17, FontFace = MONO_BOLD, TextXAlignment = Enum.TextXAlignment.Right, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 5), Size = UDim2.fromOffset(100, 20) }, vitals)
-local lampLabel = text({ Text = "", TextSize = 12, TextColor3 = DIM, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 9), Size = UDim2.fromOffset(170, 14) }, vitals)
 local healthTrack, healthGhost, healthFill = bar(vitals, -12, 12, PAPER)
 for i = 1, 9 do
 	new("Frame", { Position = UDim2.new(i / 10, -1, 0, 0), Size = UDim2.new(0, 2, 1, 0), BackgroundColor3 = INK, BackgroundTransparency = 0.25, BorderSizePixel = 0, ZIndex = 3 }, healthTrack)
@@ -316,7 +314,6 @@ end)
 local INVENTORY_ERRORS: { [string]: string } = {
 	NO_BATTERY = "Linterna sin batería",
 	FULL_HEALTH = "Ya tienes la vida al máximo",
-	BATTERY_FULL = "La batería ya está llena",
 	NOT_DROPPABLE = "No se puede soltar",
 	BUSY = "Ya lo estás usando",
 }
@@ -360,13 +357,6 @@ RunService.RenderStepped:Connect(function(dt)
 	healthValue.TextColor3 = if low then RED else PAPER
 	local shake = if now < shakeUntil then (shakeUntil - now) / 0.28 else 0
 	vitals.Rotation = if shake > 0 then math.sin(now * 70) * 1.2 * shake else 0
-
-	local lampOn = player:GetAttribute("LampOn") == true
-	local battery = player:GetAttribute("LampBattery")
-	local bat = if type(battery) == "number" then battery else 1
-	local lowBat = bat < Config.LampBattery.LowFraction
-	lampLabel.Text = string.format("LUZ %s %d%% [F]", if lampOn then "ON" else "OFF", math.floor(bat * 100 + 0.5))
-	lampLabel.TextColor3 = if lowBat and (lampOn or bat <= 0) then RED elseif lampOn then AMBER else DIM
 
 	-- Estamina
 	local st, stMax = player:GetAttribute("Stamina"), player:GetAttribute("StaminaMax")

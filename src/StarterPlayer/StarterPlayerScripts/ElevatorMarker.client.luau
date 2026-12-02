@@ -12,6 +12,7 @@ local Types = require(Shared:WaitForChild("Types"))
 local WorldRefs = require(Shared:WaitForChild("WorldRefs"))
 local updateHud = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("UpdateHUD") :: RemoteEvent
 local M = Config.ElevatorMarker
+local BOTTOM = 150 -- margen inferior al pegarlo al borde: no se mete bajo las ranuras ni la munición del HUD
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera :: Camera
@@ -89,19 +90,18 @@ RunService.RenderStepped:Connect(function()
 		pos = Vector2.new(view.X - pos.X, view.Y - pos.Y)
 		onScreen = false
 	end
-	if onScreen and pos.X > M.Margin and pos.X < view.X - M.Margin and pos.Y > M.Margin and pos.Y < view.Y - M.Margin then
+	if onScreen and pos.X > M.Margin and pos.X < view.X - M.Margin and pos.Y > M.Margin and pos.Y < view.Y - BOTTOM then
 		diamond.Visible = true
 	else
-		-- fuera de pantalla: lo pega al borde en la dirección del ascensor, con una flecha de texto
-		local center = view / 2
+		-- fuera de pantalla: lo pega al borde del rectángulo seguro en la dirección del ascensor, con una flecha de texto
+		local minP, maxP = Vector2.new(M.Margin, M.Margin), Vector2.new(view.X - M.Margin, view.Y - BOTTOM)
+		local center = (minP + maxP) / 2
+		local half = (maxP - minP) / 2
 		local dir = pos - center
 		if dir.Magnitude < 1 then
 			dir = Vector2.new(0, 1)
 		end
-		local scale = math.min(
-			(center.X - M.Margin) / math.max(math.abs(dir.X), 1e-3),
-			(center.Y - M.Margin) / math.max(math.abs(dir.Y), 1e-3)
-		)
+		local scale = math.min(half.X / math.max(math.abs(dir.X), 1e-3), half.Y / math.max(math.abs(dir.Y), 1e-3))
 		pos = center + dir * scale
 		local arrow = if math.abs(dir.X) > math.abs(dir.Y) then (if dir.X < 0 then "< " else " >") elseif dir.Y < 0 then "^ " else "v "
 		label = if arrow == " >" then label .. arrow else arrow .. label

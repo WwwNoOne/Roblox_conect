@@ -49,16 +49,10 @@ invLabel.Parent = frame
 
 local function refreshInfo(money: number?)
 	local moneyText = if money then string.format("$%d  ", money) else ""
-	local lamp = if player:GetAttribute("LampOn") then "ON" else "OFF"
-	invLabel.Text = string.format("%s[F] %s", moneyText, lamp)
+	invLabel.Text = moneyText
 end
 refreshInfo(nil)
 local lastMoney: number? = nil
-for _, attr in { "LampOn" } do
-	player:GetAttributeChangedSignal(attr):Connect(function()
-		refreshInfo(lastMoney)
-	end)
-end
 
 local quotaLabel = Instance.new("TextLabel")
 quotaLabel.BackgroundTransparency = 1

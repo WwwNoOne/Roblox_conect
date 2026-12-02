@@ -1,7 +1,7 @@
 --!strict
 -- Apaga (en todas las calidades; más cerca en la baja) las luces locales (PointLight/SpotLight) a más de Config.LowQualityLightCullDistance de la cámara
 -- y las restaura al volver a media/alta. Reduce la carga de luces dinámicas en móvil sin tocar el mapa.
--- Ignora el rig de linterna y las luces del personaje propio.
+-- Ignora las luces del personaje propio.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
 
@@ -30,9 +30,6 @@ workspace.DescendantAdded:Connect(track)
 workspace.DescendantRemoving:Connect(untrack)
 
 local function ignored(light: Light): boolean
-	if light:FindFirstAncestor("LampRigs") then
-		return true
-	end
 	local character = Players.LocalPlayer.Character
 	return character ~= nil and light:IsDescendantOf(character)
 end
