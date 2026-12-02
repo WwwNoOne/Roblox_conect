@@ -17,7 +17,7 @@
 | `submarine_A01_v2.*` (y `submarine_A01.*`, `submarine.fbx`) | **Se conserva como Ascensor.** Codex debe re-exportarlo con los nombres nuevos (tabla de abajo). Hasta entonces los archivos conservan el nombre antiguo. |
 | `treasure_small/medium/large.*`, `abismo_A03.blend` | Se conservan (tesoros genéricos). Revisar que no tengan motivos marinos. `abismo_A03.blend` se renombrará al re-exportar. |
 | `beacon.*` | Se conserva como candidato a salida/objetivo final **[POR DEFINIR]**. |
-| `lamp.fbx` | Se conserva (linterna). |
+| `lamp.fbx` | Sin uso: la linterna se retiró el 2026-12-02. |
 | `Kit_10_Salas_Vacias_16`, `Kit_Pasillos_Industriales_16`, `Kit_Pasillos_Verticales_16`, `Salas_02_10_Industriales`, `Sala_01_Planta_De_Filtrado`, `Sala_De_Bombeo_160`, `Caja_Industrial_Rectangular`, `Kit_Decoracion_Salas_Ligero`, `Kit_Objetos_De_Recoleccion`, `Kit_Tesoros_Minerales` | **Por revisar.** Posible reciclaje como kit modular liminal. Quitar o reemplazar todo detalle marino (algas, musgo, tuberías de agua, etc.). |
 | Todo lo demás (`archive_oceano/`) | Archivado. No usar. |
 
@@ -50,7 +50,7 @@ El resto de atributos (puntos de entrada/salida, `PromptAttachment`, escala 1.5 
 | `puzzle_chest` | Cofre/tesoro bloqueado por puzzle | 1500 tris |
 
 ## Prioridad 2 **[POR DEFINIR]**
-Más niveles, incluido un sustituto del pantano retirado (propuesta de temáticas: piscina vacía / almacén / hotel / estacionamiento), más tipos de criaturas, kit modular de pasillos y salas, props de puzzle (palancas, teclados, fusibles), lobby y traje/linterna del jugador.
+Más niveles, incluido un sustituto del pantano retirado (propuesta de temáticas: piscina vacía / almacén / hotel / estacionamiento), más tipos de criaturas, kit modular de pasillos y salas, props de puzzle (palancas, teclados, fusibles), lobby y traje del jugador.
 
 ## Lobby
 Escena simple con `LobbySpawn1…4` y `RoomTerminal` (+ `Screen`, `PromptAttachment`). El Ascensor real (`Workspace.Inicial.Elevator`) está encajado en la pared norte (`NorthWall_West` + `NorthWall_Lintel`) y se entra andando por su `Gate.Door` (26/11: sustituye al antiguo `ElevatorPreview` decorativo).

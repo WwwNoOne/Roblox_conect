@@ -33,13 +33,12 @@ El juego es cooperativo, así que una compra que ayuda a uno ayuda a todo el gru
 | --- | --- | --- |
 | Arsenal de inicio | Elegir el arma principal inicial entre varias, por ejemplo M4A1 o Benelli, en vez del subfusil | 199 R$ |
 | Ranura extra | Una ranura de utilidad más en el inventario | 149 R$ |
-| Linterna táctica | Haz más largo y de color a elegir; cosmético con una ligera ventaja | 99 R$ |
 | VIP | Etiqueta en el chat, más fondo común al empezar (+100 $), color del nombre | 249 R$ |
 
 ## 4. Cosméticos (sin ventaja; los más seguros a largo plazo)
 
 - **Acabados de arma:** colores y camuflajes aplicados a los modelos low poly cambiando colores y materiales. Son baratos de producir con Codex.
-- **Linterna y efectos:** colores del haz y estela al correr.
+- **Efectos:** estela al correr. (La linterna se retiró el 2026-12-02.)
 - **Lobby:** gestos y marcos de perfil.
 
 Se venden sueltos (25–75 R$) o en paquetes. Más adelante podrían venderse también por una moneda permanente que se gane jugando, como recoge el GDD §9.
